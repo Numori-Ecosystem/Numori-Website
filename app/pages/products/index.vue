@@ -6,7 +6,7 @@
       :subtitle="$t('products.index.subtitle', { count: total })"
     >
       <UiAlert color="gray" icon="mdi:information-outline" size="sm" class="mt-8 max-w-2xl">
-        {{ $t('status.honestNote') }}
+        {{ $t('status.honestNote', statusCounts) }}
       </UiAlert>
     </PageHeader>
 
@@ -78,7 +78,9 @@
  * result count sits in a polite live region so the change is announced.
  */
 const { t } = useI18n()
-const { grouped, statusOptions, total } = useProducts()
+// The honesty note quotes how many products sit at each status, so the counts
+// come from the catalogue rather than being written into the copy.
+const { grouped, statusOptions, statusCounts, total } = useProducts()
 
 usePageSeo({
   title: t('products.meta.title'),

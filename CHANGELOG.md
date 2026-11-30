@@ -8,6 +8,33 @@ deployed site, so changes land under **Unreleased** rather than versioned tags.
 
 ### Fixed
 
+- **The open-source page no longer counts empty repositories as open
+  source.** It said "19 repositories under the AGPL-3.0", but 13 of them were
+  empty and had no licence. A new `planned` status marks those 13 (Drive,
+  Calendar, Tasks, Chat, Marks, Sheets, Forms, Finance, PDF, Auth, Pulse,
+  Template and Updater). The page now counts the 6 repositories with code,
+  lists the planned ones in their own section without source links, and adds
+  this website to the table. On their product pages, the placeholder notice
+  and the "Read the source" box say there is no code yet.
+- **Numori UI and Numori CRDT are now alpha**, not "In development: not ready
+  to install yet". Numori UI is on npm and used by this site and Numori Notes;
+  Notes' real-time collaboration runs on CRDT. Each has its own status hint
+  (`products.<slug>.statusHint`), since the generic alpha hint is about an
+  app's exports.
+- **Copy elsewhere no longer describes unbuilt products as running.** Numori
+  Pulse "will" run the status page and monitor every service, rather than
+  already doing so. The About page names the servers that exist (the sync
+  servers in Notes and Clips, and Numori CRDT) instead of claiming every
+  server is public. The pricing FAQ no longer says "everything is
+  self-hostable", and the home page invites visitors to see "what already
+  works" rather than "what is finished". English and Spanish.
+- **Dated clarification on "Open source has to include the servers".** It
+  said `Numori-Auth` was "readable today"; its repository is empty. A note
+  says so and lists the servers that do exist, instead of the sentence being
+  quietly edited.
+- **The products-index note takes its status counts from the data.** It said
+  "one in alpha, one in pre-alpha, and the rest are still being built", which
+  stopped being true as soon as a status changed.
 - **Icons no longer go blank after a client-side navigation.** @nuxt/icon's
   scanner does not read `.js` files or `node_modules`, so the icons named in
   `app/data/` (products, donations) and several drawn inside numori-ui

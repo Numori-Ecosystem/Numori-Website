@@ -23,11 +23,13 @@ export const GITHUB_ORG = 'https://github.com/Numori-Ecosystem'
  * - `alpha`       — usable, and rough. Bugs and breaking changes expected.
  * - `preAlpha`    — runs, but incomplete and changing without warning.
  * - `development` — being built, not usable yet. The code is public regardless.
+ * - `planned`     — not started. The repository exists to reserve the name and
+ *   is empty, so the site must not describe it as code anyone can read.
  *
  * There is deliberately no `beta` or `stable` yet. Adding one is a claim about
  * quality, and it should be made when it is true rather than kept warm in an enum.
  */
-export const STATUSES = ['alpha', 'preAlpha', 'development']
+export const STATUSES = ['alpha', 'preAlpha', 'development', 'planned']
 
 /**
  * Statuses a visitor can actually install and use today. Drives whether a product
@@ -73,7 +75,7 @@ export const ACCESS_LEVELS = ['local', 'account', 'infrastructure']
  * @property {string} icon MDI icon name, rendered through @nuxt/icon.
  * @property {string} accent Accent palette key; see ACCENTS in app/utils/accents.js.
  * @property {'apps'|'platform'|'developer'} category
- * @property {'alpha'|'preAlpha'|'development'} status
+ * @property {'alpha'|'preAlpha'|'development'|'planned'} status
  * @property {'local'|'account'|'infrastructure'} access
  * @property {boolean} [syncsWithAccount] Whether a free Numori account adds key
  *   features — almost always cross-device sync. Distinct from `access: 'account'`,
@@ -146,7 +148,7 @@ export const products = [
     icon: 'mdi:cloud-lock-outline',
     accent: 'teal',
     category: 'apps',
-    status: 'development',
+    status: 'planned',
     // Drive is the storage quota itself, so it needs an account to attach it to.
     access: 'account',
     featured: true,
@@ -161,7 +163,7 @@ export const products = [
     icon: 'mdi:calendar-outline',
     accent: 'rose',
     category: 'apps',
-    status: 'development',
+    status: 'planned',
     access: 'local',
     syncsWithAccount: true,
     featured: true,
@@ -176,7 +178,7 @@ export const products = [
     icon: 'mdi:format-list-checks',
     accent: 'success',
     category: 'apps',
-    status: 'development',
+    status: 'planned',
     access: 'local',
     syncsWithAccount: true,
     featured: true,
@@ -191,7 +193,7 @@ export const products = [
     icon: 'mdi:chat-outline',
     accent: 'violet',
     category: 'apps',
-    status: 'development',
+    status: 'planned',
     // Messages have to be held for a recipient who is offline, so a server is
     // involved and it needs to know whose messages these are.
     access: 'account',
@@ -207,7 +209,7 @@ export const products = [
     icon: 'mdi:bookmark-outline',
     accent: 'orange',
     category: 'apps',
-    status: 'development',
+    status: 'planned',
     access: 'local',
     syncsWithAccount: true,
     featured: false,
@@ -222,7 +224,7 @@ export const products = [
     icon: 'mdi:table-large',
     accent: 'success',
     category: 'apps',
-    status: 'development',
+    status: 'planned',
     access: 'local',
     syncsWithAccount: true,
     featured: false,
@@ -237,7 +239,7 @@ export const products = [
     icon: 'mdi:form-select',
     accent: 'indigo',
     category: 'apps',
-    status: 'development',
+    status: 'planned',
     // A form is a public URL that has to stay up and collect replies for someone.
     access: 'account',
     featured: false,
@@ -252,7 +254,7 @@ export const products = [
     icon: 'mdi:wallet-outline',
     accent: 'teal',
     category: 'apps',
-    status: 'development',
+    status: 'planned',
     access: 'local',
     syncsWithAccount: true,
     featured: false,
@@ -267,7 +269,7 @@ export const products = [
     icon: 'mdi:file-pdf-box',
     accent: 'error',
     category: 'apps',
-    status: 'development',
+    status: 'planned',
     access: 'local',
     featured: false,
     platforms: ['web', 'macos', 'windows', 'linux'],
@@ -283,7 +285,7 @@ export const products = [
     icon: 'mdi:shield-key-outline',
     accent: 'sky',
     category: 'platform',
-    status: 'development',
+    status: 'planned',
     access: 'infrastructure',
     featured: false,
     platforms: ['service'],
@@ -297,7 +299,7 @@ export const products = [
     icon: 'mdi:sync',
     accent: 'violet',
     category: 'platform',
-    status: 'development',
+    status: 'alpha',
     access: 'infrastructure',
     featured: false,
     platforms: ['service', 'selfHosted'],
@@ -311,11 +313,11 @@ export const products = [
     icon: 'mdi:pulse',
     accent: 'success',
     // Categorised as an app rather than platform: it is a monitoring service
-    // subscribers use on their own sites, not only our internal health check. It
-    // happens to run our status page too, which is the honest way to demonstrate
-    // that a monitoring tool works.
+    // subscribers use on their own sites, not only our internal health check. Once
+    // built it will run our status page too, which is the honest way to
+    // demonstrate that a monitoring tool works.
     category: 'apps',
-    status: 'development',
+    status: 'planned',
     // Checks run while your machine is off, so a server does the work on your behalf.
     access: 'account',
     featured: false,
@@ -332,7 +334,7 @@ export const products = [
     icon: 'mdi:palette-swatch-outline',
     accent: 'primary',
     category: 'developer',
-    status: 'development',
+    status: 'alpha',
     access: 'infrastructure',
     featured: false,
     platforms: ['library'],
@@ -346,7 +348,7 @@ export const products = [
     icon: 'mdi:package-variant-closed',
     accent: 'gray',
     category: 'developer',
-    status: 'development',
+    status: 'planned',
     access: 'infrastructure',
     featured: false,
     platforms: ['library'],
@@ -363,7 +365,7 @@ export const products = [
     // over-the-air update dashboard, where the alternatives are a paid hosted
     // service or building the dashboard yourself.
     category: 'developer',
-    status: 'development',
+    status: 'planned',
     // Distributing updates needs a server that is always reachable. Self-hosting
     // is a first-class option, which is why 'selfHosted' is listed.
     // A free account is enough to use the hosted one.

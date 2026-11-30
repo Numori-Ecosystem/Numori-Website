@@ -169,7 +169,7 @@ Two steps, and the page builds itself.
   icon: 'mdi:image-outline',      // any MDI icon; @nuxt/icon bundles it
   accent: 'violet',               // key from app/utils/accents.js
   category: 'apps',               // apps | platform | developer
-  status: 'development',          // alpha | preAlpha | development
+  status: 'planned',              // alpha | preAlpha | development | planned
   access: 'local',                // local | account | infrastructure
   syncsWithAccount: true,         // does a free account add sync?
   featured: false,                // show on the home page?
@@ -202,10 +202,21 @@ messages on purpose: vue-i18n resolves a missing key to the key path itself, so
 looping blindly would print `products.photos.perks.5.title` on the page. Run
 `npm run check:locales` and it will tell you exactly which keys you missed.
 
-Statuses run `alpha` → `preAlpha` → `development`, most advanced first. That order
-drives the products-index filter and the ranking in `related()`, so it matters.
+Statuses run `alpha` → `preAlpha` → `development` → `planned`, most advanced
+first. That order drives the products-index filter and the ranking in
+`related()`, so it matters. `planned` means the repository exists but is empty:
+the open-source page lists those apart from the table and leaves them out of its
+repository count, and their product pages say there is no code yet. Move a
+product to `development` with its first real commit.
 There is deliberately no `beta` or `stable` yet — adding one is a claim about
 quality, to be made when it is true rather than kept warm in an enum.
+
+The status counts in the products-index note come from the data as well, so
+changing a status never leaves the copy behind.
+
+A status hint written for apps ("exports work") can read oddly on a library or a
+service. Add `products.<slug>.statusHint` in every locale to override it for one
+product, as `ui` and `crdt` do.
 
 `USABLE_STATUSES` (`alpha`, `preAlpha`) decides which notice a product page shows:
 an amber "installable, not dependable" alert, or the "this page is a placeholder"

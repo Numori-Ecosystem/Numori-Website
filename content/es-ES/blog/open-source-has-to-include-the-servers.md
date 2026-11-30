@@ -62,6 +62,16 @@ publicar también sus modificaciones. Si algún día nos compran y alguien decid
 el relé de sincronización debería empezar a guardar un poco más, la licencia lo
 hace visible.
 
+> **Aclaración, 30 de noviembre de 2026.** «Hoy mismo se pueden leer los dos»
+> solo era cierto a medias. `Numori-CRDT` es público y se puede leer.
+> `Numori-Auth` todavía no, porque aún no hemos empezado a trabajar en él: su
+> repositorio está reservado y vacío. Los servidores que existen hoy son los de
+> sincronización de Numori Notes y Numori Clips, y Numori CRDT, y todos son
+> públicos bajo la AGPL-3.0. Los demás se escribirán en público desde su primer
+> commit. La [página de código abierto](/es-ES/open-source) indica qué
+> repositorios tienen código. Hemos añadido esta nota en lugar de corregir la
+> frase en silencio.
+
 Esto no nos vuelve fiables. Nos vuelve comprobables, que es una propiedad más
 útil, porque no depende de que nuestras intenciones sigan siendo buenas.
 

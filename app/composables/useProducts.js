@@ -11,20 +11,26 @@ import { CATEGORIES, STATUSES, products as catalogue, findProduct, repoUrl } fro
  * const { featured, decorate, perksOf } = useProducts()
  */
 export const useProducts = () => {
-  const { t } = useI18n()
+  const { t, te } = useI18n()
   const localePath = useLocalePath()
 
   /**
    * Adds the translated strings and resolved links to a raw catalogue entry.
    *
    * @param {object} product Entry from the product catalogue.
-   * @returns {object} The entry plus `tagline`, `summary`, `to`, `repo` and `statusLabel`.
+   * @returns {object} The entry plus `tagline`, `summary`, `to`, `repoUrl`, `statusLabel` and `statusHint`.
    */
   const decorate = (product) => ({
     ...product,
     tagline: t(`products.${product.slug}.tagline`),
     summary: t(`products.${product.slug}.summary`),
     statusLabel: t(`status.${product.status}`),
+    // What the status means for this product. The generic hints are written for
+    // apps ("exports work"), which reads oddly on a library or a sync service, so
+    // a product may override its hint with `products.<slug>.statusHint`.
+    statusHint: te(`products.${product.slug}.statusHint`)
+      ? t(`products.${product.slug}.statusHint`)
+      : t(`status.${product.status}Hint`),
     accessLabel: t(`access.${product.access}`),
     categoryLabel: t(`categories.${product.category}.short`),
     to: localePath(`/products/${product.slug}`),
@@ -65,12 +71,20 @@ export const useProducts = () => {
     })).filter((group) => group.products.length > 0),
   )
 
+  /** How many products are at each status, e.g. `{ alpha: 3, planned: 13, … }`. */
+  const statusCounts = Object.fromEntries(
+    STATUSES.map((status) => [
+      status,
+      catalogue.filter((product) => product.status === status).length,
+    ]),
+  )
+
   /** Status keys with a translated label and a count, for the index filters. */
   const statusOptions = computed(() =>
     STATUSES.map((status) => ({
       value: status,
       label: t(`status.${status}`),
-      count: catalogue.filter((product) => product.status === status).length,
+      count: statusCounts[status],
     })),
   )
 
@@ -114,6 +128,7 @@ export const useProducts = () => {
     featured,
     grouped,
     statusOptions,
+    statusCounts,
     total: catalogue.length,
     decorate,
     perksOf,

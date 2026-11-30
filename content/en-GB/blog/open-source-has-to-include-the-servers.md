@@ -59,6 +59,15 @@ Numori as a service, but they have to publish their modifications too. If we are
 ever acquired and someone decides the sync relay should start keeping a little
 more, the licence makes that visible.
 
+> **Clarification, 30 November 2026.** Only half of "both are readable today"
+> was true. `Numori-CRDT` is public and readable. `Numori-Auth` is not readable
+> yet, because work on it has not started: its repository is reserved and empty.
+> The servers that exist today are the sync servers inside Numori Notes and
+> Numori Clips, and Numori CRDT, and all of them are public under the AGPL-3.0.
+> The rest will be written in public from their first commit. The
+> [open-source page](/open-source) lists which repositories have code. We have
+> added this note rather than quietly editing the sentence.
+
 This does not make us trustworthy. It makes us checkable, which is a more useful
 property, because it does not depend on our intentions staying good.
 

@@ -41,7 +41,7 @@
         </p>
 
         <UiAlert color="amber" icon="mdi:flask-outline" bordered size="md" class="mt-6" role="note">
-          {{ $t(`status.${product.status}Hint`) }}
+          {{ product.statusHint }}
         </UiAlert>
 
         <!-- ─── Install ───────────────────────────────────────────── -->

@@ -62,10 +62,12 @@
     "alpha": "Alfa",
     "preAlpha": "Pre-alfa",
     "development": "En desarrollo",
+    "planned": "Previsto",
     "alphaHint": "Ya se puede usar, y está en bruto. Espera errores, rincones sin terminar y algún cambio que rompa cosas. Tus datos están a salvo (la exportación funciona), pero todavía no lo dejes como única copia de nada.",
     "preAlphaHint": "Muy temprano. Funciona, pero faltan piezas y las cosas cambian sin avisar. Merece un vistazo si te gusta ver cómo se construye el software; todavía no merece que dependas de él.",
     "developmentHint": "En construcción. Aún no se puede instalar: el repositorio es público para que puedas seguirlo, y lo que describimos abajo es nuestra intención, no un producto terminado.",
-    "honestNote": "Nada de esto está terminado. Una aplicación está en alfa, otra en pre-alfa y el resto siguen construyéndose. Cada tarjeta dice en qué punto está, y ninguna dice «próximamente» para no decir «no hemos empezado»."
+    "plannedHint": "Aún no hemos empezado. El repositorio está reservado y vacío, y lo que describimos abajo es lo que queremos construir.",
+    "honestNote": "Nada de esto está terminado: {alpha} en alfa, {preAlpha} en pre-alfa, {development} en construcción y {planned} sin empezar. Cada tarjeta dice en qué punto está, y ninguna dice «próximamente» para no decir «no hemos empezado»."
   },
   "categories": {
     "label": "Categoría",
@@ -209,7 +211,7 @@
     },
     "cta": {
       "title": "Lee el código antes de creerte el discurso",
-      "body": "Todos los repositorios son públicos, incluido el de esta web. Echa un vistazo a lo que está acabado, lo que está a medias y lo que todavía es solo un plan.",
+      "body": "Todos los repositorios son públicos, incluido el de esta web. Echa un vistazo a lo que ya funciona, lo que está a medias y lo que todavía es solo un plan.",
       "primary": "Ver los repositorios",
       "secondary": "Ver qué está listo"
     }
@@ -221,7 +223,7 @@
     },
     "index": {
       "title": "Productos y servicios",
-      "subtitle": "{count} piezas, una cuenta y unas mismas reglas. Todo sigue en construcción, y cada tarjeta dice exactamente en qué punto está.",
+      "subtitle": "{count} piezas, una cuenta y unas mismas reglas. Nada está terminado, y cada tarjeta dice exactamente en qué punto está.",
       "filterLabel": "Filtrar por estado",
       "filterAll": "Todo",
       "countAll": "Mostrando los {count} productos",
@@ -234,8 +236,10 @@
       "related": "El resto del ecosistema",
       "sourceTitle": "Lee el código",
       "sourceBody": "{name} se publica bajo la licencia AGPL-3.0. Léelo, compílalo, audítalo o ejecuta tu propia copia.",
+      "sourcePlannedBody": "Todavía no hay código de {name}. Su repositorio está reservado, y el código se publicará ahí bajo la AGPL-3.0 desde el primer commit.",
       "placeholderTitle": "Esta página es provisional",
       "placeholderBody": "{name} sigue en construcción, así que lo que estás leyendo es nuestra intención y no la descripción de un producto que funcione. Lo sustituiremos por capturas y detalles concretos a medida que avance el trabajo.",
+      "plannedBody": "Aún no hemos empezado a trabajar en {name}, así que lo que estás leyendo es nuestra intención y no la descripción de un software. Por ahora su repositorio está reservado, pero vacío.",
       "notFound": "No encontramos ese producto",
       "notFoundBody": "Puede que le hayamos cambiado el nombre. Tienes la lista completa más abajo."
     },
@@ -536,6 +540,7 @@
     "crdt": {
       "tagline": "Colaboración en tiempo real para las aplicaciones de Numori",
       "summary": "El servicio de replicación sin conflictos que usan las aplicaciones de Numori para colaborar en tiempo real. Los documentos colaborativos todavía no tienen cifrado de extremo a extremo, así que el servidor los guarda en un formato legible. Nuestra instancia pública funciona con la visualización de contenido desactivada, y el objetivo es cifrar estos documentos de extremo a extremo.",
+      "statusHint": "Ya funciona: la colaboración en tiempo real de Numori Notes depende de él. Sigue en alfa: espera rincones sin pulir y cambios que rompan cosas.",
       "perks": {
         "1": {
           "title": "Lo que puede ver, dicho claramente",
@@ -557,7 +562,7 @@
     },
     "pulse": {
       "tagline": "Monitorización de disponibilidad, incluida en tu plan",
-      "summary": "Vigila tus propios sitios y servicios (HTTP, TCP, ping, certificados TLS y latidos de cron) con alertas que llegan donde tú digas. También hace funcionar la página pública de estado de todos los servicios de Numori, que es la forma honesta de demostrar que una herramienta de monitorización funciona de verdad. Incluida en la suscripción, o aloja la tuya.",
+      "summary": "Vigila tus propios sitios y servicios (HTTP, TCP, ping, certificados TLS y latidos de cron) con alertas que llegan donde tú digas. También hará funcionar la página pública de estado de todos los servicios de Numori, que es la forma honesta de demostrar que una herramienta de monitorización funciona de verdad. Incluida en la suscripción, o aloja la tuya.",
       "perks": {
         "1": {
           "title": "Tus monitores, sin coste añadido",
@@ -572,8 +577,8 @@
           "body": "Nada se edita en silencio más tarde. Las incidencias pasadas siguen publicadas, con qué se rompió y qué cambiamos: en nuestra página de estado y en la tuya."
         },
         "4": {
-          "title": "Nos vigilamos a nosotros con ella",
-          "body": "Todos los servicios de Numori están monitorizados con esto, así que si deja de funcionar nos enteramos antes que tú. Una herramienta de monitorización de la que nadie depende es una herramienta que nadie ha probado."
+          "title": "Nos vigilaremos a nosotros con ella",
+          "body": "Todos los servicios de Numori estarán monitorizados con ella, así que si alguno deja de funcionar nos enteraremos antes que tú. Una herramienta de monitorización de la que nadie depende es una herramienta que nadie ha probado."
         }
       }
     },
@@ -602,6 +607,7 @@
     "ui": {
       "tagline": "El sistema de diseño que hay detrás de todo",
       "summary": "La biblioteca de componentes en Tailwind 4 y Vue 3 con la que está construida cada interfaz de Numori. Accesible, tree-shakeable y utilizable en tus propios proyectos.",
+      "statusHint": "Publicado en npm y usado por esta web y por Numori Notes. Sigue en alfa: espera cambios que rompan cosas entre versiones 0.x, todos anotados en el registro de cambios.",
       "perks": {
         "1": {
           "title": "La accesibilidad no es una variante",
@@ -812,7 +818,7 @@
       },
       "9": {
         "q": "¿Qué pasa si Numori cierra?",
-        "a": "Todo es AGPL-3.0 y autoalojable, y todas las aplicaciones exportan a formatos abiertos. Si desaparecemos, puedes montar el sistema entero tú o llevarte tus datos a otro sitio. Para eso publicamos también los servidores."
+        "a": "Todo lo que publicamos es AGPL-3.0, y todas las aplicaciones están pensadas para exportar a formatos abiertos. Si desaparecemos, puedes montar tú los servidores o llevarte tus datos a otro sitio. Para eso los publicamos."
       },
       "10": {
         "q": "¿Añadiréis funciones de IA cuando salga caro no hacerlo?",
@@ -909,7 +915,7 @@
       },
       "2": {
         "title": "El código abierto tiene que incluir los servidores",
-        "body": "Publicar un cliente y dejar el servidor cerrado demuestra muy poco: las decisiones interesantes se toman donde no puedes verlas. Todos los servidores de Numori son públicos bajo la AGPL-3.0, y por eso podemos pedir que se confíe en nosotros, y por eso no hace falta que lo hagas."
+        "body": "Publicar un cliente y dejar el servidor cerrado demuestra muy poco: las decisiones interesantes se toman donde no puedes verlas. Todos los servidores de Numori se escriben en público bajo la AGPL-3.0: hoy, los servidores de sincronización de Notes y Clips, y Numori CRDT; Auth, Pulse y Updater, desde su primer commit. Por eso podemos pedir que se confíe en nosotros, y por eso no hace falta que lo hagas."
       },
       "3": {
         "title": "Renunciar a la IA es una función",
@@ -948,10 +954,10 @@
   "openSource": {
     "meta": {
       "title": "Código abierto",
-      "description": "Todos los repositorios del ecosistema Numori, con licencia AGPL-3.0: clientes, servidores, sistema de diseño y esta misma web."
+      "description": "Todos los repositorios de Numori con código, bajo la licencia AGPL-3.0, y los que están reservados para productos que aún no hemos empezado."
     },
     "title": "Todo, a la vista",
-    "subtitle": "{count} repositorios bajo la AGPL-3.0. Clientes, servidores, el sistema de diseño y la web que estás leyendo.",
+    "subtitle": "{count} repositorios con código, todos bajo la AGPL-3.0: clientes, servidores, el sistema de diseño y la web que estás leyendo. Otros {planned} están reservados para productos que aún no hemos empezado.",
     "licence": {
       "title": "Por qué la AGPL-3.0",
       "body": "La AGPL cierra el hueco que permite a un servicio alojado construir sobre código abierto sin devolver nada. Cualquiera puede ejecutar, modificar y ofrecer Numori como servicio; simplemente tiene que publicar también sus cambios. Así el ecosistema sigue abierto aunque ya no seamos nosotros quienes lo mantengamos."
@@ -962,11 +968,18 @@
       "cta": "Abrir la organización"
     },
     "table": {
-      "caption": "Todos los repositorios de Numori, con su estado",
+      "caption": "Todos los repositorios de Numori con código, y su estado",
       "name": "Repositorio",
       "what": "Qué es",
       "status": "Estado",
-      "link": "Código"
+      "link": "Código",
+      "websiteName": "Esta web",
+      "websiteWhat": "La web que estás leyendo",
+      "websiteStatus": "Publicada"
+    },
+    "planned": {
+      "title": "Reservados para lo que viene",
+      "body": "Estos repositorios guardan los nombres de productos que aún no hemos empezado. Por ahora están vacíos, así que todavía no hay nada que leer ni compilar. Cada uno pasará a la tabla de arriba cuando llegue su primer código."
     },
     "website": {
       "title": "Esta web incluida",

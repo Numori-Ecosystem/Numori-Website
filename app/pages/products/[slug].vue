@@ -49,7 +49,14 @@
             <PlaceholderNotice
               v-if="!isUsable"
               :title="$t('products.page.placeholderTitle')"
-              :body="$t('products.page.placeholderBody', { name: product.name })"
+              :body="
+                $t(
+                  product.status === 'planned'
+                    ? 'products.page.plannedBody'
+                    : 'products.page.placeholderBody',
+                  { name: product.name },
+                )
+              "
             />
 
             <!--
@@ -57,7 +64,7 @@
               not the same as dependable.
             -->
             <UiAlert v-else color="amber" icon="mdi:flask-outline" bordered size="md" role="note">
-              {{ $t(`status.${product.status}Hint`) }}
+              {{ product.statusHint }}
             </UiAlert>
           </div>
 
@@ -91,7 +98,14 @@
             </h2>
 
             <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
-              {{ $t('products.page.sourceBody', { name: product.name }) }}
+              {{
+                $t(
+                  product.status === 'planned'
+                    ? 'products.page.sourcePlannedBody'
+                    : 'products.page.sourceBody',
+                  { name: product.name },
+                )
+              }}
             </p>
 
             <div class="mt-5">
@@ -118,7 +132,7 @@
             </p>
 
             <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
-              {{ $t(`status.${product.status}Hint`) }}
+              {{ product.statusHint }}
             </p>
           </section>
 
