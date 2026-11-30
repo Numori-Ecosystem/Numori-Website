@@ -56,9 +56,9 @@
             {{ $t('ui.overview.installNuxt') }}
           </p>
           <div class="mt-4 flex flex-col gap-4">
-            <UiCodeBlock :copy-label="$t('ui.copy')" :copied-label="$t('ui.copied')" :code="snippets.installNuxtDeps" label="Terminal" />
-            <UiCodeBlock :copy-label="$t('ui.copy')" :copied-label="$t('ui.copied')" :code="snippets.nuxtConfig" label="nuxt.config.ts" />
-            <UiCodeBlock :copy-label="$t('ui.copy')" :copied-label="$t('ui.copied')" :code="snippets.cssImport" label="assets/css/main.css" />
+            <CodeSnippet :code="snippets.installNuxtDeps" lang="bash" label="Terminal" />
+            <CodeSnippet :code="snippets.nuxtConfig" lang="ts" label="nuxt.config.ts" />
+            <CodeSnippet :code="snippets.cssImport" lang="css" label="assets/css/main.css" />
           </div>
           <p class="mt-4 text-sm text-gray-600 dark:text-gray-400">
             {{ $t('ui.overview.installNuxtDone') }}
@@ -69,7 +69,7 @@
             {{ $t('ui.overview.installVite') }}
           </p>
           <div class="mt-4">
-            <UiCodeBlock :copy-label="$t('ui.copy')" :copied-label="$t('ui.copied')" :code="snippets.viteConfig" label="vite.config.js" />
+            <CodeSnippet :code="snippets.viteConfig" lang="js" label="vite.config.js" />
           </div>
 
           <h3 class="mt-10 text-lg font-semibold">{{ $t('ui.overview.anyVue') }}</h3>
@@ -77,7 +77,7 @@
             {{ $t('ui.overview.installPlain') }}
           </p>
           <div class="mt-4">
-            <UiCodeBlock :copy-label="$t('ui.copy')" :copied-label="$t('ui.copied')" :code="snippets.plainVue" label="main.js" />
+            <CodeSnippet :code="snippets.plainVue" lang="js" label="main.js" />
           </div>
         </section>
 
@@ -93,7 +93,7 @@
             <li>{{ $t('ui.overview.stylingOverride') }}</li>
           </ul>
           <div class="mt-4">
-            <UiCodeBlock :copy-label="$t('ui.copy')" :copied-label="$t('ui.copied')" :code="snippets.override" label="assets/css/main.css" />
+            <CodeSnippet :code="snippets.override" lang="css" label="assets/css/main.css" />
           </div>
         </section>
 
@@ -104,7 +104,7 @@
             {{ $t('ui.overview.iconsIntro') }}
           </p>
           <div class="mt-4">
-            <UiCodeBlock :copy-label="$t('ui.copy')" :copied-label="$t('ui.copied')" :code="snippets.icons" label="nuxt.config.ts" />
+            <CodeSnippet :code="snippets.icons" lang="ts" label="nuxt.config.ts" />
           </div>
         </section>
 
@@ -150,9 +150,8 @@
  * of every component. It lives at `/products/ui`, taking precedence over the
  * generic `products/[slug].vue` for this one slug.
  *
- * Getting-started prose is intentionally in English — it is developer
- * documentation quoting code and config — while the section chrome is
- * translated through the `ui.*` keys, matching the rest of the site.
+ * Getting-started prose is translated through the `ui.overview.*` keys; the
+ * code snippets are shared by every locale and highlighted by `CodeSnippet`.
  */
 const localePath = useLocalePath()
 const { find, total } = useProducts()

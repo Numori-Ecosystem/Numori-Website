@@ -1,0 +1,1592 @@
+{
+  "categories": {
+    "actions": {
+      "title": "Acciones",
+      "description": "Disparadores y superficies de comandos."
+    },
+    "forms": {
+      "title": "Formularios",
+      "description": "Campos y controles para recoger datos."
+    },
+    "overlays": {
+      "title": "Capas superpuestas",
+      "description": "Capas que se sitúan por encima de la página."
+    },
+    "feedback": {
+      "title": "Respuesta",
+      "description": "Estado, mensajes y progreso."
+    },
+    "display": {
+      "title": "Diseño y presentación",
+      "description": "Primitivas de estructura y presentación."
+    },
+    "application": {
+      "title": "Aplicación y panel de control",
+      "description": "El marco de una aplicación y las piezas que forman las pantallas de administración."
+    },
+    "lists": {
+      "title": "Diseño y listas",
+      "description": "Paneles redimensionables, listas largas, árboles y marcadores de carga."
+    }
+  },
+  "components": {
+    "button": {
+      "summary": "Botón versátil con variantes, colores, tamaños y formas.",
+      "description": "Se renderiza como cualquier elemento (button, anchor, div) con ocho variantes visuales, seis temas de color, cinco tamaños y tres formas. Incluye un estado de carga, un modo solo icono y todos los atributos de accesibilidad. Las clases de Tailwind externas se fusionan con tailwind-merge, así que sobrescriben las internas.",
+      "props": {
+        "tag": "Elemento HTML (o componente) con el que se renderiza.",
+        "nativeType": "`type` nativo; solo se aplica cuando la etiqueta es 'button'.",
+        "variant": "Estilo visual que controla el fondo, el borde y el hover.",
+        "color": "Tema de color.",
+        "size": "Relleno, tamaño de fuente y separación.",
+        "shape": "Forma del border-radius. Para un botón de icono circular, usa pill con icon-only.",
+        "disabled": "Atenúa el botón y bloquea la interacción.",
+        "loading": "Muestra un spinner y desactiva el botón.",
+        "loadingStyle": "'spinner' sustituye el contenido; 'icon' lo mantiene y expone una slot prop `spinning`.",
+        "spinner": "Icono MDI que se usa como spinner.",
+        "block": "Diseño a todo el ancho.",
+        "iconOnly": "Relleno igual para un botón de icono cuadrado o circular.",
+        "href": "URL; solo se aplica cuando la etiqueta es 'a'.",
+        "title": "Tooltip nativo `title`.",
+        "ariaLabel": "Etiqueta accesible para lectores de pantalla.",
+        "ariaChecked": "Estado ARIA checked para botones de tipo interruptor.",
+        "role": "Sustituye el rol ARIA (p. ej. 'switch', 'tab').",
+        "tabindex": "Orden de navegación con teclado."
+      },
+      "events": {},
+      "slots": {
+        "default": "Contenido del botón: texto de la etiqueta, iconos o cualquier elemento hijo."
+      },
+      "examples": [
+        {
+          "title": "Variantes",
+          "description": "Ocho estilos visuales, desde relleno hasta enlace en línea."
+        },
+        {
+          "title": "Colores",
+          "description": "Cada variante incluye el conjunto completo de colores."
+        },
+        {
+          "title": "Tamaños",
+          "description": "Cinco tamaños, de xs a xl."
+        },
+        {
+          "title": "Iconos y carga",
+          "description": "Coloca un icono en el slot por defecto; haz clic para activar o desactivar el estado de carga."
+        },
+        {
+          "title": "Formas",
+          "description": "Tres formas: round, pill y square. Para un botón de icono circular, combina pill con icon-only."
+        },
+        {
+          "title": "Bloque",
+          "description": "block estira el botón hasta todo el ancho de su contenedor."
+        },
+        {
+          "title": "Filas de menú y de lista",
+          "description": "Las variantes menu-item y list-item son filas a todo el ancho y alineadas a la izquierda para desplegables y listas de ajustes."
+        }
+      ]
+    },
+    "input": {
+      "summary": "Campo de texto, número, contraseña, correo electrónico, teléfono y área de texto.",
+      "description": "Un único control que cubre texto, número (con botones de incremento), contraseña (con un botón para mostrarla u ocultarla), correo electrónico, teléfono y área de texto, además de iconos opcionales al principio o al final, un botón para borrar y validación integrada.",
+      "props": {
+        "modelValue": "El valor del campo (v-model).",
+        "type": "Tipo de campo.",
+        "placeholder": "Texto del marcador de posición.",
+        "required": "Marca el campo como obligatorio para la validación.",
+        "disabled": "Desactiva el campo.",
+        "readonly": "Hace que el campo sea de solo lectura.",
+        "autocomplete": "Pista nativa de autocompletado.",
+        "minlength": "Longitud mínima.",
+        "maxlength": "Longitud máxima.",
+        "rows": "Filas del área de texto.",
+        "resize": "Comportamiento de redimensionado del área de texto.",
+        "minHeight": "Altura mínima (área de texto).",
+        "maxHeight": "Altura máxima (área de texto).",
+        "minWidth": "Ancho mínimo.",
+        "maxWidth": "Ancho máximo.",
+        "pattern": "Patrón de validación nativo.",
+        "showToggle": "Muestra el botón para mostrar u ocultar la contraseña.",
+        "min": "Valor mínimo (número).",
+        "max": "Valor máximo (número).",
+        "step": "Incremento del paso (número).",
+        "stepperLayout": "Dónde se colocan los botones de incremento del número.",
+        "clearable": "Muestra un botón para borrar cuando hay un valor.",
+        "iconLeft": "Icono MDI al principio.",
+        "iconRight": "Icono MDI al final.",
+        "validate": "Activa la validación integrada.",
+        "validationPattern": "Patrón de validación personalizado.",
+        "validationMessage": "Mensaje que se muestra cuando falla la validación."
+      },
+      "events": {
+        "update:modelValue": "Se emite al escribir; en el tipo number los valores se convierten a número.",
+        "validation": "Se emite cuando cambia el estado de validación."
+      },
+      "slots": {
+        "left": "Contenido personalizado en el slot izquierdo (sustituye a iconLeft).",
+        "right": "Contenido personalizado en el slot derecho (sustituye a iconRight)."
+      },
+      "examples": [
+        {
+          "title": "Tipos",
+          "description": "Texto, correo electrónico y teléfono en un solo control. El correo y el teléfono se validan al perder el foco."
+        },
+        {
+          "title": "Contraseña y borrado",
+          "description": "El modo contraseña añade un botón para mostrarla u ocultarla; clearable añade un botón para borrar mientras hay un valor."
+        },
+        {
+          "title": "Disposiciones de los botones de incremento",
+          "description": "El modo número coloca los controles +/- de cuatro formas con stepper-layout: both-sides, stacked-left, stacked-right o none."
+        },
+        {
+          "title": "Iconos",
+          "description": "Un icono al principio con icon-left y un icono al final con icon-right."
+        },
+        {
+          "title": "Área de texto",
+          "description": "Campo de varias líneas; resize puede ser none, vertical, horizontal o both."
+        },
+        {
+          "title": "Validación",
+          "description": "Validación integrada para email/phone/number, o un validation-pattern personalizado con un mensaje. Los errores aparecen bajo el campo al perder el foco."
+        }
+      ]
+    },
+    "chips-input": {
+      "summary": "Un campo de texto que convierte lo que escribes en chips: destinatarios, etiquetas, categorías.",
+      "description": "Una coma, un punto y coma o Enter terminan un chip, igual que Tab y salir del campo. Al pegar una lista se crea un chip por entrada, sin partir `\"Smith, Ana\" <ana@example.com>` por su coma. Backspace en un campo vacío elimina el último chip, y los duplicados se ignoran. Los chips que no superan `validate` se conservan y se marcan, y un lector de pantalla los anuncia como no válidos, así que una errata sigue a la vista en lugar de desaparecer. Las sugerencias siguen el patrón combobox de WAI-ARIA: Up y Down las recorren, Enter o Tab eligen una y Escape cierra la lista. `suggest` puede devolver una promesa, y los resultados de una consulta anterior se descartan cuando ya ha empezado una más reciente. Los chips pueden ser cadenas u objetos; con objetos, proporciona `parse`, `chipLabel` y `chipKey`.",
+      "props": {
+        "modelValue": "Los chips, cadenas u objetos, para `v-model`.",
+        "parse": "Convierte el texto escrito en un chip: `(text) => chip`, o `null` para rechazarlo.",
+        "validate": "Si un chip es válido: `(chip) => boolean`. Los chips no válidos se conservan y se marcan.",
+        "suggest": "Sugerencias para el texto actual: `(text) => Array`, o una promesa de uno. Los chips ya añadidos se excluyen.",
+        "chipLabel": "Etiqueta de un chip o de una sugerencia: `(chip) => string`.",
+        "chipDetail": "Texto secundario bajo una sugerencia; también se usa como tooltip del chip.",
+        "chipKey": "Identidad de un chip, para eliminar duplicados. Proporciónala cuando los chips sean objetos.",
+        "separators": "Caracteres que terminan un chip mientras escribes. Enter y Tab siempre lo hacen.",
+        "label": "Nombre accesible del campo y de su lista de sugerencias.",
+        "placeholder": "Se muestra mientras no hay chips.",
+        "inputmode": "Pista para el teclado virtual, p. ej. `email`.",
+        "removeLabel": "Nombre accesible del botón para eliminar cada chip; `{chip}` se sustituye por su etiqueta.",
+        "invalidLabel": "Se lee después de un chip no válido.",
+        "id": "Id del campo de texto, para que un `<label for>` o UiFormField puedan nombrarlo.",
+        "disabled": "Desactiva el campo y oculta los botones para eliminar."
+      },
+      "events": {
+        "update:modelValue": "Los chips han cambiado.",
+        "add": "Se ha añadido un chip.",
+        "remove": "Se ha eliminado un chip."
+      },
+      "slots": {
+        "suggestion": "Una fila de la lista de sugerencias. Ámbito: `{ item, active }`."
+      },
+      "examples": [
+        {
+          "title": "Etiquetas",
+          "description": "Chips de cadenas simples. Escribe una palabra y pulsa coma o Enter, pega \"one, two, three\" o pulsa Backspace en el campo vacío para eliminar el último chip."
+        },
+        {
+          "title": "Destinatarios con sugerencias",
+          "description": "Chips de objetos con un analizador, un validador y sugerencias. Escribe \"a\" y usa las flechas, o escribe una dirección sin @ y pulsa coma para ver un chip no válido."
+        }
+      ]
+    },
+    "select": {
+      "summary": "Selector personalizado con búsqueda, grupos, iconos y carga.",
+      "description": "Un selector desplegable con un cuadro de búsqueda opcional, opciones agrupadas o en lista plana, iconos por opción y un estado de carga. Las opciones pueden ser primitivos u objetos `{ value, label, icon?, group? }`. El panel se teletransporta para que no lo recorte el overflow.",
+      "props": {
+        "modelValue": "El valor seleccionado (v-model).",
+        "options": "Primitivos u objetos `{ value, label, icon?, subtitle?, group? }`. Una clave `group` cambia el panel a secciones agrupadas.",
+        "placeholder": "Se muestra cuando no hay nada seleccionado.",
+        "searchable": "Muestra un cuadro de búsqueda dentro del panel.",
+        "disabled": "Desactiva el control.",
+        "size": "Tamaño del control.",
+        "block": "Todo el ancho.",
+        "ariaLabel": "Etiqueta accesible.",
+        "loading": "Muestra un spinner en lugar del valor.",
+        "loadingText": "Texto que se muestra durante la carga.",
+        "spinner": "Icono MDI del spinner de carga."
+      },
+      "events": {
+        "update:modelValue": "Se emite al elegir una opción."
+      },
+      "slots": {},
+      "examples": [
+        {
+          "title": "Con búsqueda y agrupado",
+          "description": "Opciones agrupadas en secciones con iconos por opción."
+        },
+        {
+          "title": "Valores simples",
+          "description": "Una lista plana creada a partir de cadenas primitivas."
+        },
+        {
+          "title": "Subtítulos e iconos",
+          "description": "Cada opción puede llevar un icono y una línea secundaria de subtítulo."
+        },
+        {
+          "title": "Tamaños",
+          "description": "Tres tamaños de disparador: xs, sm y md."
+        },
+        {
+          "title": "Carga y desactivado",
+          "description": "Un spinner con texto personalizado mientras cargan las opciones, y un disparador desactivado."
+        }
+      ]
+    },
+    "checkbox": {
+      "summary": "Una casilla de verificación individual.",
+      "description": "Una casilla de verificación en tres tamaños. Solo renderiza el control, así que acompáñala con tu propio texto de etiqueta (envuelve ambos en un `<label>`) o úsala dentro de UiFormField.",
+      "props": {
+        "modelValue": "Estado marcado (v-model).",
+        "checked": "Estado marcado inicial no controlado.",
+        "disabled": "Desactiva el control.",
+        "size": "Tamaño del control."
+      },
+      "events": {
+        "update:modelValue": "Se emite con el nuevo estado marcado.",
+        "change": "Se emite con el evento change nativo."
+      },
+      "slots": {},
+      "examples": [
+        {
+          "title": "Básico",
+          "description": "Envuelve el control y su etiqueta en un `<label>`."
+        },
+        {
+          "title": "Tamaños",
+          "description": "Tres tamaños: sm, md y lg."
+        }
+      ]
+    },
+    "radio": {
+      "summary": "Un botón de opción individual para un grupo de opciones excluyentes.",
+      "description": "Una opción de radio. Da a todas las opciones de un grupo el mismo v-model y un `value` distinto. Como la casilla de verificación, solo renderiza el control, así que pon tu propia etiqueta.",
+      "props": {
+        "modelValue": "El valor seleccionado compartido por el grupo (v-model).",
+        "value": "El valor de esta opción.",
+        "name": "Nombre nativo del grupo.",
+        "disabled": "Desactiva la opción.",
+        "size": "Tamaño del control (comparte la escala de la casilla de verificación)."
+      },
+      "events": {
+        "update:modelValue": "Se emite con el valor de esta opción al seleccionarla."
+      },
+      "slots": {},
+      "examples": [
+        {
+          "title": "Grupo",
+          "description": "Las opciones comparten un v-model y cada una lleva su propio valor."
+        },
+        {
+          "title": "Tamaños",
+          "description": "Tres tamaños: sm, md y lg, iguales que los de UiCheckbox."
+        }
+      ]
+    },
+    "toggle": {
+      "summary": "Un interruptor de encendido/apagado.",
+      "description": "Un interruptor para ajustes booleanos, en dos tamaños y tres colores, con un modo de solo lectura.",
+      "props": {
+        "modelValue": "Estado de encendido/apagado (v-model).",
+        "disabled": "Desactiva el interruptor.",
+        "readonly": "Impide los cambios, pero mantiene el estilo normal.",
+        "size": "Tamaño del interruptor.",
+        "color": "Color activo."
+      },
+      "events": {
+        "update:modelValue": "Se emite con el nuevo estado."
+      },
+      "slots": {},
+      "examples": [
+        {
+          "title": "Colores",
+          "description": "Tres colores activos: primary, green y red."
+        },
+        {
+          "title": "Tamaños y estados",
+          "description": "Dos tamaños (sm, md), además de desactivado y de solo lectura. El modo de solo lectura mantiene el estilo normal pero ignora los toques; el desactivado lo atenúa."
+        }
+      ]
+    },
+    "slider": {
+      "summary": "Un control deslizante nativo con el color de acento de Numori.",
+      "description": "Un input range de HTML con estilo. Define min, max y step, y vincula el valor con v-model.",
+      "props": {
+        "modelValue": "Valor actual (v-model).",
+        "min": "Valor mínimo.",
+        "max": "Valor máximo.",
+        "step": "Incremento del paso.",
+        "disabled": "Desactiva el control deslizante.",
+        "width": "Ancho del diseño."
+      },
+      "events": {
+        "update:modelValue": "Se emite con el nuevo valor numérico.",
+        "input": "Se emite con el evento input nativo."
+      },
+      "slots": {},
+      "examples": [
+        {
+          "title": "Básico",
+          "description": "Un control deslizante de 0 a 100 que muestra su valor en directo."
+        },
+        {
+          "title": "Paso fraccionario",
+          "description": "Un paso de 0,01 en un rango de 0 a 1 da un control fino y fraccionario. Arrástralo para ver cómo se actualiza el valor."
+        },
+        {
+          "title": "Desactivado",
+          "description": "Un control deslizante desactivado mantiene su valor e ignora la interacción."
+        }
+      ]
+    },
+    "file-input": {
+      "summary": "Un selector de archivos que envuelve cualquier contenido como disparador.",
+      "description": "Envuelve un disparador (un botón, un icono) y abre el selector de archivos nativo al hacer clic. Aplica un tamaño máximo de archivo opcional y emite un evento error cuando un archivo es demasiado grande.",
+      "props": {
+        "accept": "Tipos de archivo aceptados (`accept` nativo).",
+        "multiple": "Permite seleccionar varios archivos.",
+        "disabled": "Desactiva el selector.",
+        "maxSize": "Tamaño máximo en bytes; 0 desactiva la comprobación."
+      },
+      "events": {
+        "select": "Se emite con los archivos elegidos.",
+        "error": "Se emite cuando un archivo supera maxSize."
+      },
+      "slots": {
+        "default": "Contenido del disparador que abre el selector."
+      },
+      "examples": [
+        {
+          "title": "Básico",
+          "description": "El slot por defecto es el disparador visible; el nombre del archivo elegido se muestra al lado. Fíjate en que el disparador se renderiza como un span (tag=\"span\"): un <button> real anidado en la etiqueta se quedaría con el clic y nunca abriría el selector."
+        },
+        {
+          "title": "Varios archivos, con límite de tamaño",
+          "description": "Acepta varios archivos y rechaza los que superen max-size (aquí, 2 MB) mediante el evento error."
+        }
+      ]
+    },
+    "form-field": {
+      "summary": "Contenedor con etiqueta, ayuda y error para un control.",
+      "description": "Envuelve un control de formulario con una etiqueta, un texto de ayuda opcional y un mensaje de error, y marca el campo como opcional si se lo pides. Coloca cualquier campo en su slot por defecto. La etiqueta, la ayuda y el error se vinculan a los controles de Numori UI, así que al hacer clic en la etiqueta el control recibe el foco y los lectores de pantalla anuncian los tres.",
+      "props": {
+        "label": "Etiqueta del campo.",
+        "optional": "Muestra un indicador de \"opcional\".",
+        "hint": "Texto de ayuda bajo el control.",
+        "error": "Mensaje de error; sustituye a la ayuda cuando se define.",
+        "inline": "Coloca la etiqueta junto al control.",
+        "for": "Id del control al que apunta la etiqueta. Déjalo vacío para UiInput, UiSelect, UiToggle, UiCheckbox y UiSegmented, que toman automáticamente un id generado (con aria-describedby para la ayuda y el error)."
+      },
+      "events": {},
+      "slots": {
+        "default": "El control de formulario (UiInput, UiSelect, UiToggle, …)."
+      },
+      "examples": [
+        {
+          "title": "Con ayuda",
+          "description": "Un campo con etiqueta y texto de ayuda."
+        },
+        {
+          "title": "Con error",
+          "description": "Un mensaje de error sustituye a la ayuda."
+        },
+        {
+          "title": "Indicador de opcional",
+          "description": "optional añade una nota “(opcional)” a la etiqueta."
+        },
+        {
+          "title": "En línea, para filas con interruptor",
+          "description": "inline quita el margen inferior de la etiqueta, lo que encaja con una etiqueta junto a un control."
+        }
+      ]
+    },
+    "numpad": {
+      "summary": "Un teclado numérico para introducir un PIN.",
+      "description": "Un teclado del 0 al 9 con tecla de borrar, para introducir un PIN o un código de acceso. Emite un evento digit o delete; el valor lo guardas tú. Opcionalmente puede capturar la entrada del teclado físico.",
+      "props": {
+        "disabled": "Desactiva todas las teclas.",
+        "canDelete": "Activa la tecla de borrar.",
+        "captureKeyboard": "Gestiona también la entrada del teclado físico."
+      },
+      "events": {
+        "digit": "Se emite con el dígito pulsado.",
+        "delete": "Se emite al pulsar la tecla de borrar."
+      },
+      "slots": {
+        "bottom-left": "Contenido para la celda inferior izquierda, que de otro modo queda vacía (p. ej. un botón de biometría)."
+      },
+      "examples": [
+        {
+          "title": "Introducción de PIN",
+          "description": "El valor lo guardas tú; el teclado numérico emite digit y delete. can-delete activa la tecla de retroceso, y capture-keyboard permite que también lo controlen las teclas numéricas físicas y Backspace. Prueba a escribir."
+        },
+        {
+          "title": "Slot inferior izquierdo",
+          "description": "Rellena la celda vacía junto al 0 con tu propio control, como un desbloqueo biométrico."
+        }
+      ]
+    },
+    "stepper": {
+      "summary": "Un indicador de pasos con puntos.",
+      "description": "Una fila de puntos que marca el progreso a lo largo de un número fijo de pasos. Al hacer clic en un punto se selecciona ese paso.",
+      "props": {
+        "modelValue": "El paso activo (v-model).",
+        "steps": "Número total de pasos."
+      },
+      "events": {
+        "update:modelValue": "Se emite con el índice del paso pulsado."
+      },
+      "slots": {},
+      "examples": [
+        {
+          "title": "Básico",
+          "description": "Cuatro pasos con botones para moverse entre ellos."
+        }
+      ]
+    },
+    "modal": {
+      "summary": "Un diálogo accesible, teletransportado y adaptado a móvil.",
+      "description": "Un diálogo centrado que se teletransporta al body, ocupa toda la pantalla en móvil por defecto y respeta los márgenes de área segura. Controla su visibilidad con la prop `show` y escucha el evento `close`. El panel es un `role=\"dialog\"` real con `aria-modal`: el foco pasa a su interior al abrirse, Tab y Shift+Tab circulan dentro de él, Escape lo cierra y el foco vuelve al elemento que lo abrió. Con modales apilados, solo responde el superior.",
+      "props": {
+        "show": "Si el modal está abierto.",
+        "maxWidth": "Ancho máximo del panel.",
+        "fullscreenMobile": "Ocupa toda la pantalla en viewports pequeños.",
+        "persistent": "Ignora los clics en el fondo y los gestos de retroceso.",
+        "panelClass": "Clases adicionales para el panel.",
+        "z": "Clase de apilamiento (z-index).",
+        "padding": "Clases de relleno del fondo.",
+        "label": "Nombre accesible del diálogo. Usa mejor `labelledby` cuando haya un encabezado visible.",
+        "labelledby": "Id del elemento que da nombre al diálogo, normalmente su encabezado.",
+        "closeOnEscape": "Si Escape cierra el modal. Se ignora cuando `persistent` está activado."
+      },
+      "events": {
+        "close": "Se emite al hacer clic en el fondo, pulsar Escape o hacer el gesto de retroceso (salvo con persistent)."
+      },
+      "slots": {
+        "default": "Contenido del modal."
+      },
+      "examples": [
+        {
+          "title": "Abrir al hacer clic",
+          "description": "Alterna la prop show y cierra con el evento emitido. Pulsa Escape o recorre los botones con Tab: el foco se queda dentro hasta que el diálogo se cierra y luego vuelve al botón que lo abrió."
+        },
+        {
+          "title": "Anchos",
+          "description": "Diez anchos máximos predefinidos, de xs a 5xl, además de pantalla completa."
+        },
+        {
+          "title": "Persistente y centrado en móvil",
+          "description": "persistent ignora los clics en el fondo y Escape; fullscreen-mobile false lo mantiene como un diálogo centrado en pantallas pequeñas en lugar de ocuparlas por completo."
+        }
+      ]
+    },
+    "drawer": {
+      "summary": "Una hoja inferior o un panel lateral que funciona como un diálogo modal completo.",
+      "description": "Un panel que se desliza desde el borde inferior, izquierdo o derecho, en cuatro tamaños. Es un diálogo modal en todo salvo en su posición: `role=\"dialog\"` con `aria-modal`, con nombre dado por `label` o `labelledby`. El foco pasa a su interior al abrirse, Tab se queda dentro, Escape, el fondo y el botón Atrás de Android lo cierran (salvo con `persistent`), y el foco vuelve al elemento que lo abrió. Si se apila con UiModal, solo responde la capa superior. Una hoja inferior deja libre el indicador de inicio y un panel lateral, los notches. El contenido y su desplazamiento son cosa tuya: pon un encabezado en el slot y dale al cuerpo `min-h-0 flex-1 overflow-y-auto`.",
+      "props": {
+        "show": "Si el panel está abierto.",
+        "side": "El borde desde el que se desliza.",
+        "size": "La altura de una hoja inferior o el ancho de un panel lateral.",
+        "persistent": "Ignora el fondo, Escape y el botón Atrás.",
+        "handle": "Muestra un tirador en la parte superior de una hoja inferior.",
+        "label": "Nombre accesible del panel. Usa mejor `labelledby` cuando haya un encabezado visible.",
+        "labelledby": "Id del elemento que da nombre al panel, normalmente su encabezado.",
+        "panelClass": "Clases adicionales para el panel.",
+        "z": "Clase de apilamiento (z-index) para el fondo y el panel."
+      },
+      "events": {
+        "close": "Se emite al hacer clic en el fondo, pulsar Escape o el botón Atrás (salvo con persistent)."
+      },
+      "slots": {
+        "default": "Contenido del panel. Ámbito: `{ close }`."
+      },
+      "examples": [
+        {
+          "title": "Hoja inferior",
+          "description": "El patrón de móvil: una hoja con tirador, un encabezado que le da nombre y un cuerpo con desplazamiento. Pulsa Escape o haz clic en el fondo para cerrarla; el foco vuelve al botón."
+        },
+        {
+          "title": "Panel lateral",
+          "description": "side=\"right\" o \"left\" crea un panel de altura completa; size define su ancho. La función close del slot lo cierra desde dentro."
+        }
+      ]
+    },
+    "prompt": {
+      "summary": "Un diálogo de confirmar/cancelar.",
+      "description": "Un diálogo de confirmación listo para usar, basado en el modal, con título, cuerpo, icono y botones de confirmar/cancelar. Emite confirm o close y muestra un estado de carga en el botón de confirmar.",
+      "props": {
+        "show": "Si el diálogo está abierto.",
+        "title": "Texto del encabezado.",
+        "icon": "Icono MDI opcional.",
+        "body": "Texto del cuerpo.",
+        "confirmLabel": "Etiqueta del botón de confirmar.",
+        "cancelLabel": "Etiqueta del botón de cancelar.",
+        "confirmColor": "Color del botón de confirmar (y del icono del encabezado).",
+        "loading": "Muestra un indicador de carga en confirmar e impide cerrar.",
+        "confirmOnEnter": "Confirma al pulsar Enter.",
+        "fullscreenMobile": "Ocupa toda la pantalla en móvil.",
+        "panelClass": "Clases adicionales para el panel."
+      },
+      "events": {
+        "confirm": "Se emite al pulsar el botón de confirmar.",
+        "close": "Se emite al cancelar o descartar."
+      },
+      "slots": {
+        "default": "Contenido enriquecido del cuerpo, que sustituye a la prop body de texto plano.",
+        "actions": "Botones de acción personalizados, que sustituyen al par predeterminado de cancelar/confirmar."
+      },
+      "examples": [
+        {
+          "title": "Confirmar una acción",
+          "description": "Una confirmación destructiva con un botón de confirmar rojo."
+        },
+        {
+          "title": "Cuerpo enriquecido",
+          "description": "Pon marcado en el slot por defecto en lugar de usar la prop body de texto plano."
+        },
+        {
+          "title": "Acciones personalizadas",
+          "description": "Sobrescribe el slot #actions para tener un conjunto de botones a medida."
+        }
+      ]
+    },
+    "dropdown": {
+      "summary": "Un menú con activador y panel.",
+      "description": "Un menú que se abre desde un activador que tú proporcionas y se cierra al hacer clic fuera. El slot trigger recibe `{ open, toggle }` y el slot por defecto recibe `{ close }`. Rellénalo con filas UiDropdownItem.",
+      "props": {
+        "width": "Clase de ancho del panel.",
+        "align": "Alineación horizontal respecto al activador.",
+        "drop": "Abrir hacia arriba o hacia abajo.",
+        "panelClass": "Clases adicionales para el panel."
+      },
+      "events": {
+        "open": "Se emite cuando el menú se abre.",
+        "close": "Se emite cuando el menú se cierra."
+      },
+      "slots": {
+        "trigger": "El elemento que lo abre. Recibe { open: boolean, toggle: Function }.",
+        "default": "Contenido del menú. Recibe { close: Function }."
+      },
+      "examples": [
+        {
+          "title": "Menú de acciones",
+          "description": "Un botón como activador con un conjunto de elementos."
+        },
+        {
+          "title": "Alineado a la derecha y hacia arriba",
+          "description": "align y drop posicionan el panel; aquí se alinea con el borde derecho del activador y se abre hacia arriba."
+        }
+      ]
+    },
+    "dropdown-item": {
+      "summary": "Una fila dentro de un desplegable.",
+      "description": "Una fila de menú con icono, etiqueta, un atajo de teclado opcional y un color para acciones destructivas.",
+      "props": {
+        "icon": "Icono MDI inicial.",
+        "label": "Etiqueta de la fila.",
+        "shortcut": "Indicación del atajo de teclado que se muestra a la derecha.",
+        "disabled": "Desactiva la fila.",
+        "color": "Color de la fila."
+      },
+      "events": {
+        "click": "Se emite cuando se activa la fila (salvo si está desactivada)."
+      },
+      "slots": {},
+      "examples": [
+        {
+          "title": "Filas",
+          "description": "Elementos mostrados dentro de un panel de estilo menú."
+        }
+      ]
+    },
+    "dropdown-row": {
+      "summary": "Una fila horizontal de acciones de desplegable.",
+      "description": "Coloca varios botones de acción (y separadores opcionales) uno junto a otro dentro de un panel desplegable.",
+      "props": {},
+      "events": {},
+      "slots": {
+        "default": "Botones de acción (y separadores opcionales) que se colocan en horizontal."
+      },
+      "examples": [
+        {
+          "title": "Acciones con icono",
+          "description": "Una fila de botones de icono ghost dentro de un panel."
+        }
+      ]
+    },
+    "dropdown-submenu": {
+      "summary": "Un submenú anidado dentro de un desplegable.",
+      "description": "Una fila que muestra un conjunto anidado de elementos al pasar el cursor o recibir el foco. Dale un icono y una etiqueta, y pon filas UiDropdownItem en su slot por defecto.",
+      "props": {
+        "icon": "Icono MDI inicial.",
+        "label": "Etiqueta de la fila.",
+        "disabled": "Desactiva el submenú.",
+        "alignLeft": "Abre el submenú hacia la izquierda."
+      },
+      "events": {},
+      "slots": {
+        "default": "Elementos del submenú (normalmente componentes UiDropdownItem)."
+      },
+      "examples": [
+        {
+          "title": "Menú anidado",
+          "description": "Un submenú abierto desde un desplegable."
+        }
+      ]
+    },
+    "popup": {
+      "summary": "Un panel anclado a unas coordenadas.",
+      "description": "Un panel flotante colocado en unas coordenadas x/y concretas, con un fondo invisible que lo cierra al hacer clic fuera. Útil para menús contextuales en la posición del puntero.",
+      "props": {
+        "show": "Si el popup está visible.",
+        "x": "Coordenada izquierda en píxeles.",
+        "y": "Coordenada superior en píxeles.",
+        "offsetY": "Desplazamiento vertical adicional.",
+        "width": "Clase de ancho del panel.",
+        "panelZ": "Clase de apilamiento del panel.",
+        "backdropZ": "Clase de apilamiento del fondo."
+      },
+      "events": {
+        "close": "Se emite al hacer clic en el fondo."
+      },
+      "slots": {
+        "default": "Contenido del popup."
+      },
+      "examples": [
+        {
+          "title": "Menú anclado",
+          "description": "x/y se miden desde el ancestro posicionado más cercano, así que un contenedor relative ancla el panel a un activador. Aquí y = 40 lo sitúa justo debajo del botón; haz clic fuera para cerrarlo."
+        }
+      ]
+    },
+    "tooltip": {
+      "summary": "Un tooltip al pasar el cursor o recibir el foco, que envuelve un activador.",
+      "description": "Muestra una pequeña etiqueta al pasar el cursor o al recibir el foco el elemento que envuelve, en cuatro posiciones y con una flecha opcional. Usa el slot content para contenido enriquecido en lugar de la prop text.",
+      "props": {
+        "text": "Etiqueta del tooltip.",
+        "position": "Dónde aparece el tooltip.",
+        "width": "Clase de ancho del tooltip.",
+        "arrow": "Muestra la flecha indicadora.",
+        "inline": "Renderiza el contenedor en línea."
+      },
+      "events": {},
+      "slots": {
+        "default": "El elemento activador que envuelve el tooltip.",
+        "content": "Contenido enriquecido del tooltip (alternativa a la prop text)."
+      },
+      "examples": [
+        {
+          "title": "Posiciones",
+          "description": "Pasa el cursor por los botones para ver tooltips en cada lado."
+        },
+        {
+          "title": "Sin flecha y con contenido enriquecido",
+          "description": "Oculta la flecha con arrow false o aporta marcado mediante el slot #content en lugar de la prop text."
+        }
+      ]
+    },
+    "alert": {
+      "summary": "Un aviso de mensaje en línea.",
+      "description": "Un bloque de mensaje con color, icono y borde opcionales, en tres tamaños. Pon el mensaje en el slot por defecto.",
+      "props": {
+        "color": "Color semántico.",
+        "icon": "Icono MDI inicial.",
+        "bordered": "Añade un borde.",
+        "size": "Relleno y tamaño del texto."
+      },
+      "events": {},
+      "slots": {
+        "default": "Contenido de la alerta.",
+        "icon": "Elemento de icono personalizado (sustituye a la prop icon)."
+      },
+      "examples": [
+        {
+          "title": "Colores",
+          "description": "Cinco colores: red, amber, green, blue y gray, cada uno con icono y borde."
+        },
+        {
+          "title": "Tamaños y contenido estructurado",
+          "description": "Tres tamaños (xs, sm, md); el slot por defecto admite contenido estructurado de varias líneas."
+        }
+      ]
+    },
+    "badge": {
+      "summary": "Una pequeña píldora de estado.",
+      "description": "Una etiqueta compacta para estados y recuentos, en cinco colores y tres tamaños, con un icono inicial opcional.",
+      "props": {
+        "color": "Color del badge.",
+        "size": "Tamaño del badge.",
+        "icon": "Icono MDI inicial."
+      },
+      "events": {},
+      "slots": {
+        "default": "Texto o contenido del badge."
+      },
+      "examples": [
+        {
+          "title": "Colores",
+          "description": "Cinco colores, con y sin icono inicial."
+        },
+        {
+          "title": "Tamaños",
+          "description": "Tres tamaños: xs (por defecto), sm y md."
+        }
+      ]
+    },
+    "progress-bar": {
+      "summary": "Una barra de progreso horizontal.",
+      "description": "Muestra el progreso de current sobre total, con etiqueta y lectura del valor opcionales, cuatro colores y tres alturas.",
+      "props": {
+        "current": "Valor actual.",
+        "total": "Valor que representa el 100 %.",
+        "label": "Etiqueta encima de la barra.",
+        "showValue": "Muestra el valor numérico.",
+        "color": "Color de la barra.",
+        "height": "Grosor de la barra."
+      },
+      "events": {},
+      "slots": {},
+      "examples": [
+        {
+          "title": "Con etiqueta",
+          "description": "Una barra con etiqueta que muestra su valor sobre el total."
+        },
+        {
+          "title": "Colores y alturas",
+          "description": "Cuatro colores (primary, green, red, amber) y tres alturas (xs, sm, md)."
+        }
+      ]
+    },
+    "list-menu": {
+      "summary": "Un contenedor de lista agrupada.",
+      "description": "Un contenedor que agrupa filas UiListMenuItem bajo una etiqueta opcional, con redondeo y un preset de ajustes.",
+      "props": {
+        "label": "Encabezado del grupo.",
+        "danger": "Aplica al grupo el estilo destructivo.",
+        "rounded": "Redondeo de las esquinas.",
+        "preset": "Preset visual."
+      },
+      "events": {},
+      "slots": {
+        "default": "Elementos de la lista (normalmente componentes UiListMenuItem)."
+      },
+      "examples": [
+        {
+          "title": "Lista de ajustes",
+          "description": "Una lista agrupada de filas con iconos."
+        }
+      ]
+    },
+    "list-menu-item": {
+      "summary": "Una fila dentro de un menú de lista.",
+      "description": "Una fila de lista con icono, etiqueta, una indicación opcional y una zona final. Puede comportarse como un enlace (con chevron), una fila de interruptor o una fila de selección, y admite un estilo destructivo.",
+      "props": {
+        "icon": "Icono MDI inicial.",
+        "iconClass": "Clase para el icono.",
+        "clickable": "Hace que la fila se active al hacer clic.",
+        "toggle": "Renderiza una fila de interruptor vinculada a este valor.",
+        "selectRef": "Una ref de UiSelect que se abre al tocar la fila.",
+        "chevron": "Muestra el chevron final.",
+        "danger": "Estilo destructivo.",
+        "disabled": "Desactiva la fila.",
+        "hint": "Texto secundario.",
+        "size": "Tamaño de la fila."
+      },
+      "events": {
+        "click": "Se emite cuando se activa una fila clicable.",
+        "update:toggle": "Se emite con el nuevo valor al tocar una fila de interruptor."
+      },
+      "slots": {
+        "default": "Texto de la etiqueta.",
+        "suffix": "Contenido final (interruptor, select, badge, …)."
+      },
+      "examples": [
+        {
+          "title": "Tipos de fila",
+          "description": "Una fila clicable (con chevron), una fila de interruptor (tocar en cualquier punto lo alterna), una fila con indicación y una fila destructiva."
+        },
+        {
+          "title": "Contenido final",
+          "description": "El slot #suffix admite cualquier control final: un badge, un valor, un select."
+        }
+      ]
+    },
+    "divider": {
+      "summary": "Una línea separadora.",
+      "description": "Una línea horizontal o vertical para separar menús, barras de herramientas y contenido, en tres intensidades.",
+      "props": {
+        "direction": "Orientación.",
+        "color": "Intensidad/color de la línea."
+      },
+      "events": {},
+      "slots": {},
+      "examples": [
+        {
+          "title": "Orientaciones",
+          "description": "Una línea horizontal y una línea vertical entre elementos."
+        },
+        {
+          "title": "Intensidades",
+          "description": "Tres intensidades de color: light, medium y dark."
+        }
+      ]
+    },
+    "avatar": {
+      "summary": "Un avatar circular con iniciales o un icono de respaldo.",
+      "description": "Muestra una imagen; si no hay, las iniciales, y si tampoco, un icono de respaldo, en cinco tamaños con dos colores y un anillo opcional. Si una imagen no carga, se usa el respaldo en lugar de mostrar un glifo roto. Sin imagen, el avatar es un `role=\"img\"` con el nombre dado por `alt`, así que pasa ahí el nombre de la persona.",
+      "props": {
+        "src": "URL de la imagen.",
+        "alt": "Texto alternativo de la imagen y nombre accesible cuando no la hay.",
+        "initials": "Se muestran cuando no hay imagen. Se recortan a dos caracteres y se pasan a mayúsculas.",
+        "size": "Tamaño del avatar.",
+        "fallbackIcon": "Icono que se muestra cuando no hay imagen.",
+        "color": "Color de fondo del respaldo.",
+        "ring": "Añade un anillo alrededor del avatar."
+      },
+      "events": {},
+      "slots": {},
+      "examples": [
+        {
+          "title": "Tamaños y respaldo",
+          "description": "Cinco tamaños, de xs a xl. Sin src se muestra el icono de respaldo; añade ring para destacarlo o usa un tema gray. Pasa src para una foto."
+        },
+        {
+          "title": "Iniciales",
+          "description": "Las iniciales están entre la imagen y el icono, y son lo que se muestra cuando una imagen falla."
+        }
+      ]
+    },
+    "kbd": {
+      "summary": "Un badge de tecla.",
+      "description": "Muestra una tecla o combinación de teclas como un pequeño badge, para documentar atajos. Pon el texto de la tecla en el slot por defecto.",
+      "props": {},
+      "events": {},
+      "slots": {
+        "default": "Texto de la tecla o combinación que se muestra."
+      },
+      "examples": [
+        {
+          "title": "Atajos",
+          "description": "Combina varios para mostrar una combinación de teclas."
+        }
+      ]
+    },
+    "icon": {
+      "summary": "Renderiza un icono por su nombre.",
+      "description": "Dibuja un icono del subconjunto incluido de Material Design Icons, o delega en un componente de iconos del host cuando se proporciona uno (en este sitio se renderiza mediante @nuxt/icon, así que funciona cualquier nombre mdi:). El color se hereda del texto mediante currentColor; el tamaño lo dan las clases.",
+      "props": {
+        "name": "Nombre del icono, p. ej. 'mdi:check'. Un nombre sin prefijo se trata como MDI."
+      },
+      "events": {},
+      "slots": {},
+      "examples": [
+        {
+          "title": "Nombres y color",
+          "description": "Los iconos heredan el color del texto actual y se dimensionan con clases."
+        }
+      ]
+    },
+    "segmented": {
+      "summary": "Control segmentado de selección única con un indicador deslizante animado.",
+      "description": "Elige una de unas pocas opciones con nombre en una fila de segmentos, con un indicador que se desliza hasta la opción activa. Es un grupo de botones conmutables con aria-pressed, no un interruptor, porque se elige entre opciones con nombre y no entre activado y desactivado. Su prop variant replica la de UiButton (solid, outline y ghost) para que ambos se lean como una misma familia, y cubre tanto diseños de tipo pestañas como barras de herramientas de iconos (la función que antes tenía el grupo de botones independiente). Vincula la selección con v-model y ponle nombre con aria-label o aria-labelledby.",
+      "props": {
+        "modelValue": "El valor de la opción seleccionada (v-model).",
+        "options": "Opciones como `{ value, label?, icon?, disabled?, title? }`. Indica label para segmentos de texto, icon para segmentos solo de icono, o ambos; title define el tooltip nativo.",
+        "variant": "Aspecto del segmento activo, igual que en UiButton: solid rellena el indicador (etiqueta blanca), outline y ghost lo tiñen (etiqueta de color de acento).",
+        "size": "Tamaño del control.",
+        "shape": "Forma de las esquinas de la pista, el indicador y los segmentos (igual que UiButton).",
+        "block": "Modo de ancho completo; el control llena su contenedor y los segmentos se reparten el ancho por igual.",
+        "ariaLabel": "Nombre accesible del grupo (omítelo si se etiqueta con aria-labelledby)."
+      },
+      "events": {
+        "update:modelValue": "Se emite con el valor de la opción elegida."
+      },
+      "slots": {},
+      "examples": [
+        {
+          "title": "Periodo de facturación",
+          "description": "Dos opciones con nombre; el indicador se desliza hasta la activa."
+        },
+        {
+          "title": "Variantes",
+          "description": "solid, outline y ghost replican las variantes equivalentes de UiButton."
+        },
+        {
+          "title": "Barra de herramientas de iconos",
+          "description": "Segmentos solo de icono con un title en cada uno; las esquinas cuadradas encajan en una barra de herramientas. Las opciones pueden llevar icono y no llevar etiqueta."
+        },
+        {
+          "title": "Tamaños, formas y una opción desactivada",
+          "description": "Dos tamaños (sm, md), tres formas (pill, round, square) y disabled por opción."
+        },
+        {
+          "title": "Ancho completo",
+          "description": "block estira el control para llenar su contenedor."
+        }
+      ]
+    },
+    "card": {
+      "summary": "La primitiva de superficie: un contenedor con borde, esquinas redondeadas y elevación.",
+      "description": "La base común de las tarjetas de producto, blog, precios y enlaces. Distribuye los slots opcionales header, default y footer, pero no impone nada sobre su contenido. Se renderiza como cualquier elemento mediante tag (así una tarjeta entera puede ser un enlace), con los estados interactive (se eleva al pasar el ratón), highlighted (borde de acento) y focus-ring (para el patrón de enlace extendido). Las clases externas se combinan mediante tailwind-merge, así que quien la usa puede sobrescribir el tono.",
+      "props": {
+        "tag": "Elemento (o componente registrado globalmente) que se renderiza.",
+        "padding": "Relleno interior.",
+        "radius": "Radio de las esquinas.",
+        "shadow": "Sombra base.",
+        "bordered": "Dibuja el borde de la superficie.",
+        "interactive": "Se eleva al pasar el ratón y refuerza la sombra; añade una clase hover:border-* para teñir el borde.",
+        "highlighted": "Borde de acento y sombra elevada, para la tarjeta destacada de un grupo.",
+        "focusRing": "Lleva el anillo de foco a la tarjeta para el patrón de enlace extendido."
+      },
+      "events": {},
+      "slots": {
+        "default": "Cuerpo de la tarjeta.",
+        "header": "Cabecera opcional, dibujada encima del cuerpo con un separador.",
+        "footer": "Pie opcional, dibujado debajo del cuerpo con un separador."
+      },
+      "examples": [
+        {
+          "title": "Básica",
+          "description": "Una superficie con relleno y borde."
+        },
+        {
+          "title": "Interactiva y destacada",
+          "description": "Pasa el ratón para elevarla; la tarjeta destacada lleva el borde de acento."
+        },
+        {
+          "title": "Cabecera y pie",
+          "description": "Los slots header y footer añaden separadores alrededor del cuerpo."
+        }
+      ]
+    },
+    "icon-tile": {
+      "summary": "Una baldosa redondeada y tintada que contiene un único icono.",
+      "description": "El motivo que sustituye al logotipo de un producto o señala una característica junto a un encabezado. Es decorativa por defecto (el icono se oculta a las tecnologías de asistencia). El tono usa la paleta semántica; pasa clases bg-*/text-* para sobrescribirlo con cualquier color mediante tailwind-merge.",
+      "props": {
+        "icon": "Nombre del icono de MDI.",
+        "color": "Tono de la paleta semántica.",
+        "size": "Tamaño de la baldosa; el radio se ajusta con él."
+      },
+      "events": {},
+      "slots": {},
+      "examples": [
+        {
+          "title": "Colores",
+          "description": "Los tonos semánticos."
+        },
+        {
+          "title": "Tamaños",
+          "description": "Cuatro tamaños, de sm a xl."
+        },
+        {
+          "title": "Color personalizado",
+          "description": "Pasa clases bg-*/text-* para usar un color fuera del conjunto semántico."
+        }
+      ]
+    },
+    "section-heading": {
+      "summary": "Antetítulo, encabezado y entradilla para una página o sección.",
+      "description": "El trío de antetítulo, encabezado y entradilla que se usa al principio de una página o de una sección. La etiqueta del encabezado (level) sigue la estructura del documento, mientras que el tamaño visual se define por separado, así que no se sacrifica uno por el otro. No impone maquetación: quien lo usa controla el espaciado y el ancho de línea.",
+      "props": {
+        "eyebrow": "Etiqueta pequeña en mayúsculas encima del encabezado.",
+        "title": "Texto del encabezado (omítelo si usas el slot title).",
+        "subtitle": "Párrafo de apoyo debajo del encabezado.",
+        "level": "Etiqueta del encabezado, elegida según la estructura del documento.",
+        "size": "Tamaño visual del encabezado, independiente de level.",
+        "align": "Alineación horizontal.",
+        "id": "id opcional del encabezado, para aria-labelledby."
+      },
+      "events": {},
+      "slots": {
+        "title": "Sustituye a la prop title para un encabezado con contenido enriquecido.",
+        "subtitle": "Sustituye a la prop subtitle.",
+        "default": "Contenido adicional debajo de la entradilla, p. ej. una llamada a la acción."
+      },
+      "examples": [
+        {
+          "title": "Encabezado de sección",
+          "description": "Antetítulo, encabezado y entradilla, alineados a la izquierda."
+        },
+        {
+          "title": "Hero centrado",
+          "description": "Un encabezado más grande y centrado con un level anidado."
+        }
+      ]
+    },
+    "breadcrumb": {
+      "summary": "La ruta desde la raíz del sitio hasta la página actual.",
+      "description": "Una ruta de navegación cuyo último elemento siempre se renderiza como texto con aria-current=\"page\" en lugar de como enlace. Los separadores son iconos decorativos. Los enlaces se renderizan con linkTag, así que un componente de enlace del router puede sustituir al ancla simple; el slot con ámbito item permite controlar por completo cada entrada.",
+      "props": {
+        "items": "Entradas `{ label, to?, href? }`, empezando por la raíz; la última se renderiza como texto.",
+        "ariaLabel": "Nombre accesible del nav que la contiene.",
+        "linkTag": "Elemento o componente usado para las entradas con enlace (p. ej. NuxtLink).",
+        "separatorIcon": "Icono de MDI dibujado entre las entradas."
+      },
+      "events": {},
+      "slots": {
+        "item": "Sustituye una entrada concreta. Ámbito: `{ item, index, isLast }`."
+      },
+      "examples": [
+        {
+          "title": "Enlaces de ancla",
+          "description": "La última entrada es texto simple; las anteriores son enlaces."
+        },
+        {
+          "title": "Separador personalizado",
+          "description": "Cualquier icono de MDI puede separar las entradas."
+        }
+      ]
+    },
+    "theme-toggle": {
+      "summary": "Un botón sin estado para alternar entre claro y oscuro.",
+      "description": "Un botón de icono que alterna entre claro y oscuro. No tiene estado a propósito: muestra el estado que le pasas en isDark y emite toggle, y deja la persistencia en manos de la aplicación (@nuxtjs/color-mode, VueUse o dos líneas escritas a mano). El sol y la luna comparten celda y se funden entre sí con un cuarto de giro. Como el modo oscuro depende de una preferencia que solo existe en el cliente, envuélvelo en <ClientOnly> al renderizar en el servidor para evitar un desajuste de hidratación.",
+      "props": {
+        "isDark": "Si el tema oscuro está activo; decide qué glifo se muestra.",
+        "label": "Nombre accesible y tooltip; describe la acción, p. ej. \"Cambiar a modo oscuro\"."
+      },
+      "events": {
+        "toggle": "Se emite al pulsar el botón; el componente padre cambia el tema."
+      },
+      "slots": {},
+      "examples": [
+        {
+          "title": "Claro / oscuro",
+          "description": "Muestra el estado que le das y emite toggle para que tú lo cambies."
+        }
+      ]
+    },
+    "spinner": {
+      "summary": "Un icono giratorio para estados de carga.",
+      "description": "El glifo de carga que usa UiButton, como primitiva independiente. El color se hereda mediante text-*, como en cualquier icono. Es decorativo por defecto y se oculta a las tecnologías de asistencia; dale un label y se convierte en una región de estado en directo que se anuncia por sí sola.",
+      "props": {
+        "size": "Diámetro del spinner.",
+        "label": "Etiqueta accesible; si se define, el spinner se anuncia como una región de estado en directo.",
+        "icon": "Glifo de MDI que gira; pasa otro (p. ej. mdi:sync) para cambiar el aspecto."
+      },
+      "events": {},
+      "slots": {},
+      "examples": [
+        {
+          "title": "Tamaños",
+          "description": "Cinco tamaños, de xs a xl; el color se hereda del color del texto."
+        },
+        {
+          "title": "Con etiqueta",
+          "description": "Un label lo convierte en una región de estado en directo para cuando aparece solo."
+        }
+      ]
+    },
+    "toast": {
+      "summary": "Una pila de mensajes temporales que se cierran solos.",
+      "description": "Renderiza y anima una lista de mensajes, teletransportada para que flote por encima de todo. Es solo de presentación: la aplicación es dueña de la lista y de sus tiempos, y modifica un array reactivo. Cada entrada es { id, message, type?, icon?, action?, dismissible? }; type elige el color y, por defecto, es una píldora neutra. `action` pone texto a un botón, normalmente \"Deshacer\", que emite `action`; `dismissible` añade un botón de cierre que emite `dismiss`. Quitar la notificación sigue siendo cosa tuya. Mantén en pantalla durante cinco segundos o más una notificación con acción y ofrece el mismo comando en otro sitio: una notificación nunca debe ser la única forma de hacer algo. El contenedor ignora los eventos de puntero para no bloquear nunca la interfaz, cada píldora es una región de estado educada (polite), una pila inferior deja libre el indicador de inicio y las transiciones se detienen para quien prefiere movimiento reducido.",
+      "props": {
+        "toasts": "Mensajes que se muestran, cada uno `{ id, message, type?, icon?, action?, dismissible? }` con un id estable y único.",
+        "position": "Dónde se ancla la pila en la pantalla.",
+        "dismissLabel": "Nombre accesible del botón de cierre en las notificaciones que se pueden cerrar."
+      },
+      "events": {
+        "action": "Se ha pulsado el botón de acción de una notificación (la entrada de la notificación).",
+        "dismiss": "Se ha pulsado el botón de cierre de una notificación (la entrada de la notificación)."
+      },
+      "slots": {},
+      "examples": [
+        {
+          "title": "Tipos de mensaje",
+          "description": "La pila se teletransporta a la parte superior de la pantalla. Activa y desactiva un conjunto de los cuatro tipos."
+        },
+        {
+          "title": "Deshacer y cerrar",
+          "description": "Un texto de acción y un botón de cierre en una notificación anclada abajo. La aplicación decide qué hace cada uno; aquí Deshacer restaura el mensaje y el botón de cierre quita la notificación."
+        }
+      ]
+    },
+    "banner": {
+      "summary": "Una franja de estado a todo el ancho que se desliza por encima del contenido.",
+      "description": "La forma común del aviso de sin conexión, la solicitud de verificación del correo y el aviso de actualización: una barra fina de borde a borde que se despliega a la vista, comunica una sola cosa con un icono opcional y se recoge cuando la condición desaparece. Se controla con show, con un color semántico, un slot opcional para el mensaje, relleno para la zona segura superior por defecto y opciones para hacerla pulsable o cerrable que emiten click y dismiss.",
+      "props": {
+        "show": "Si se muestra el banner; al cambiarlo se ejecuta la animación de entrada deslizante o de recogida.",
+        "color": "Color de la barra.",
+        "icon": "Icono de MDI opcional que se muestra antes del mensaje.",
+        "message": "Texto del mensaje; se ignora si se usa el slot default.",
+        "clickable": "Convierte toda la barra en un botón que emite click.",
+        "dismissible": "Añade un control de cierre que emite dismiss.",
+        "dismissLabel": "Etiqueta accesible del control de cierre.",
+        "safeArea": "Añade relleno para el margen de la zona segura superior, para un banner fijado en la parte superior de la pantalla."
+      },
+      "events": {
+        "click": "Se emite al pulsar un banner pulsable.",
+        "dismiss": "Se emite al pulsar el control de cierre de un banner cerrable."
+      },
+      "slots": {
+        "default": "Contenido del banner, en lugar de la prop message."
+      },
+      "examples": [
+        {
+          "title": "Colores",
+          "description": "Franjas a todo el ancho en los colores semánticos."
+        },
+        {
+          "title": "Pulsable y cerrable",
+          "description": "Emite click al pulsarlo y dismiss desde el control de cierre."
+        }
+      ]
+    },
+    "code-block": {
+      "summary": "Un fragmento de código estático que se puede copiar.",
+      "description": "Para código que se documenta a sí mismo en lugar de ejecutarse: comandos de instalación, configuración, importaciones. Un botón de copiar aparece al pasar el ratón o con el foco del teclado y lo confirma con una marca de verificación. Un label opcional muestra un nombre de archivo o de lenguaje en la parte superior. La copia usa la API asíncrona del portapapeles y falla en silencio donde no está disponible; los textos del botón son props, así que no hay ningún idioma incrustado.",
+      "props": {
+        "code": "Texto del fragmento.",
+        "label": "Nombre de archivo o lenguaje opcional que se muestra encima del bloque.",
+        "copyLabel": "Texto del botón de copiar en reposo.",
+        "copiedLabel": "Texto que se muestra brevemente tras copiar correctamente."
+      },
+      "events": {},
+      "slots": {},
+      "examples": [
+        {
+          "title": "Con título",
+          "description": "Un label opcional indica el archivo o el lenguaje."
+        },
+        {
+          "title": "Sin adornos",
+          "description": "Sin label, solo el fragmento y un botón de copiar al pasar el ratón."
+        }
+      ]
+    },
+    "table": {
+      "summary": "Una tabla de datos con ordenación, estados vacío y de carga, y un modo de comparación.",
+      "description": "Una tabla de datos general y accesible controlada por columns y rows: cada columna indica una clave y cada fila es un objeto con esas claves. Renderiza una <table> real (caption, encabezados con scope) que se desplaza en horizontal en pantallas estrechas en lugar de aplastar sus columnas. La comparación es una configuración y no un componente aparte: marca la columna de etiquetas con header, da highlight a la columna destacada y asigna un icon a cada columna de valores, y obtendrás la antigua tabla de comparación. El slot con ámbito #cell se encarga de cualquier celda.",
+      "props": {
+        "columns": "Definiciones de columnas, de izquierda a derecha, cada una `{ key, label?, align?, header?, highlight?, icon?, width? }`. header renderiza la columna como encabezados de fila (`<th scope=\"row\">`); highlight la tiñe con el color de acento; icon muestra un icono de MDI delante de cada valor; align es left/center/right.",
+        "rows": "Objetos de fila, cada uno con las `key` de las columnas como claves.",
+        "caption": "Título de la tabla, renderizado como un `<caption>` real. Visible por defecto.",
+        "hideCaption": "Mantiene el título para las tecnologías de asistencia pero lo oculta visualmente.",
+        "rowKey": "Campo de la fila usado como clave del v-for; si no, se usa el índice de la fila.",
+        "sortKey": "Clave de la columna ordenada. La ordenación es controlada: marca las columnas como sortable y reordena tú las filas en el evento sort.",
+        "sortDirection": "Dirección de la ordenación actual, reflejada en aria-sort.",
+        "loading": "Muestra un spinner en lugar de las filas, o atenúa las filas existentes mientras se actualizan.",
+        "loadingText": "Texto para el lector de pantalla durante la carga.",
+        "emptyText": "Se muestra cuando rows está vacío.",
+        "clickableRows": "Hace que las filas puedan recibir el foco y emitan row-click al hacer clic o pulsar Enter."
+      },
+      "events": {
+        "sort": "Se ha hecho clic en un encabezado ordenable.",
+        "row-click": "Se ha hecho clic en una fila o se ha activado (clickableRows)."
+      },
+      "slots": {
+        "caption": "Contenido enriquecido del título (sustituye a la prop caption).",
+        "cell": "Contenido personalizado de la celda. Ámbito: `{ row, column, value }`.",
+        "empty": "Contenido que se muestra cuando no hay filas."
+      },
+      "examples": [
+        {
+          "title": "Tabla de datos",
+          "description": "Las columnas indican una clave; las filas son objetos con esas claves. Alinea una columna a la derecha."
+        },
+        {
+          "title": "Modo de comparación",
+          "description": "Marca la columna de etiquetas con header y la columna destacada con highlight, y asigna un icon a cada columna de valores: la antigua tabla de comparación como configuración."
+        },
+        {
+          "title": "Celdas personalizadas",
+          "description": "El slot con ámbito #cell renderiza cualquier celda; aquí, un badge para una columna de estado."
+        },
+        {
+          "title": "Ordenable, con estados de carga y vacío",
+          "description": "La ordenación es controlada: la tabla informa del clic y tú proporcionas las filas en orden. Activa loading para ver el estado de actualización."
+        }
+      ]
+    },
+    "app-shell": {
+      "summary": "Barra lateral, barra superior fija y área de contenido para una aplicación.",
+      "description": "El marco de página de una aplicación. A partir del breakpoint lg, la barra lateral queda fijada junto al contenido; por debajo, se convierte en un panel lateral fuera del lienzo que se abre con un botón de menú que el shell añade a la barra superior y se cierra con el fondo, con Escape o al elegir un UiSidebarItem. Mientras el panel lateral está cerrado, la barra lateral es inert, así que quien usa el teclado no tabula hasta enlaces que no puede ver. Un enlace para saltar al contenido es la primera parada de tabulación.",
+      "props": {
+        "open": "Estado del panel lateral en pantallas pequeñas, para v-model:open. Déjalo sin definir para que lo gestione el shell.",
+        "sidebarWidth": "Ancho de la barra lateral.",
+        "maxWidth": "Ancho máximo de la columna de contenido.",
+        "padded": "Añade relleno al área de contenido. Desactívalo para páginas a sangre.",
+        "menuLabel": "Etiqueta accesible del botón de menú.",
+        "skipLabel": "Texto del enlace para saltar al contenido, visible solo cuando tiene el foco."
+      },
+      "events": {
+        "update:open": "El panel lateral se ha abierto o cerrado."
+      },
+      "slots": {
+        "sidebar": "Contenido de la barra lateral, normalmente un UiSidebar. Ámbito: `{ close }`.",
+        "header": "Contenido de la barra superior junto al botón de menú. Ámbito: `{ toggle, open }`.",
+        "default": "Contenido de la página.",
+        "footer": "Pie opcional debajo del contenido."
+      },
+      "examples": [
+        {
+          "title": "Un shell completo",
+          "description": "Aquí está dentro de una caja; en una aplicación ocupa todo el viewport. Estrecha la ventana para ver el panel lateral."
+        }
+      ]
+    },
+    "sidebar": {
+      "summary": "Navegación vertical con una cabecera de marca y un pie fijo.",
+      "description": "Un landmark <nav> con etiqueta que ocupa toda la altura de su contenedor: una cabecera de la misma altura que la barra superior del shell, una lista desplazable de elementos y grupos, y un pie fijo para la cuenta o la versión. Normalmente va en el slot #sidebar de UiAppShell.",
+      "props": {
+        "label": "Nombre accesible del landmark de navegación. Dale uno distinto a cada nav de la página."
+      },
+      "events": {},
+      "slots": {
+        "default": "Hijos UiSidebarItem y UiSidebarGroup.",
+        "header": "Zona de marca en la parte superior.",
+        "footer": "Contenido fijo en la parte inferior."
+      },
+      "examples": [
+        {
+          "title": "Cabecera, elementos y pie",
+          "description": "Se muestra con una altura fija para que se vea el pie fijo."
+        }
+      ]
+    },
+    "sidebar-group": {
+      "summary": "Una sección con etiqueta de una barra lateral.",
+      "description": "Agrupa UiSidebarItems relacionados bajo un pequeño encabezado en mayúsculas, que también es el nombre accesible del grupo.",
+      "props": {
+        "label": "Encabezado que se muestra sobre los elementos."
+      },
+      "events": {},
+      "slots": {
+        "default": "Los elementos del grupo."
+      },
+      "examples": [
+        {
+          "title": "Dos grupos",
+          "description": "Los grupos añaden espacio y un encabezado entre conjuntos de elementos."
+        }
+      ]
+    },
+    "sidebar-item": {
+      "summary": "Una entrada de navegación independiente del router.",
+      "description": "Se renderiza mediante un RouterLink registrado globalmente cuando recibe `to` (o cualquier componente mediante `tag`, como NuxtLink), como enlace con `href` y, si no, como botón. `active` marca la página actual y establece aria-current; el elemento nunca inspecciona la ruta, así que funciona con cualquier router. Dentro de UiAppShell, elegir un elemento cierra el panel lateral en móvil.",
+      "props": {
+        "tag": "Elemento o componente que se renderiza. Por defecto, RouterLink con to, a con href y button en los demás casos.",
+        "to": "Ubicación del router.",
+        "href": "Destino de enlace simple.",
+        "icon": "Icono MDI antes de la etiqueta.",
+        "active": "Marcar como página actual.",
+        "badge": "Contador o etiqueta corta al final de la fila.",
+        "disabled": "Atenuar e ignorar los clics."
+      },
+      "events": {
+        "click": "Se ha elegido el elemento."
+      },
+      "slots": {
+        "default": "Etiqueta.",
+        "suffix": "Contenido final, que sustituye al badge."
+      },
+      "examples": [
+        {
+          "title": "Estados",
+          "description": "Activo, con badge y desactivado."
+        }
+      ]
+    },
+    "page-header": {
+      "summary": "Título, badges, descripción y acciones en la parte superior de una página.",
+      "description": "El bloque de título de una página de la aplicación. Las acciones quedan a la derecha en pantallas anchas y pasan debajo del título en las estrechas. El encabezado es un h1 por defecto; bájalo con `level` dentro de una sección que ya tenga uno.",
+      "props": {
+        "title": "Título de la página.",
+        "description": "Una línea que explica la página.",
+        "level": "Nivel de encabezado del título.",
+        "bordered": "Dibujar una línea bajo la cabecera."
+      },
+      "events": {},
+      "slots": {
+        "title": "Contenido enriquecido del título.",
+        "meta": "Contenido en línea tras el título, como badges.",
+        "description": "Descripción enriquecida.",
+        "breadcrumb": "Contenido sobre el título, normalmente un UiBreadcrumb.",
+        "actions": "Botones para las acciones principales de la página."
+      },
+      "examples": [
+        {
+          "title": "Con breadcrumb, badge y una acción",
+          "description": "La forma habitual de una página de detalle."
+        }
+      ]
+    },
+    "tabs": {
+      "summary": "Pestañas accesibles con navegación por teclado.",
+      "description": "El patrón de pestañas de WAI-ARIA: roles tablist, tab y tabpanel, una sola parada de tabulación, y las teclas de flecha, Home y End para moverte entre pestañas, saltándose las desactivadas. El panel renderiza el slot por defecto con el valor activo; usa `:panel=\"false\"` cuando las pestañas solo sirven para navegar y el contenido se renderiza en otro sitio, por ejemplo con un router.",
+      "props": {
+        "modelValue": "Valor de la pestaña activa.",
+        "tabs": "Pestañas, cada una `{ value, label, icon?, badge?, disabled? }`.",
+        "ariaLabel": "Nombre accesible de la lista de pestañas.",
+        "variant": "Estilo visual.",
+        "panel": "Renderizar un tabpanel que contiene el slot por defecto.",
+        "panelClass": "Clases para el panel."
+      },
+      "events": {
+        "update:modelValue": "El valor de la pestaña seleccionada."
+      },
+      "slots": {
+        "default": "Contenido del panel. Ámbito: `{ active }`."
+      },
+      "examples": [
+        {
+          "title": "Pestañas de línea",
+          "description": "Pon el foco en una pestaña y usa las teclas de flecha. La pestaña desactivada se salta."
+        },
+        {
+          "title": "Pestañas tipo píldora como interruptor",
+          "description": "Sin panel: las pestañas controlan otra cosa de la página."
+        }
+      ]
+    },
+    "stat-card": {
+      "summary": "Una cifra destacada para un panel de control.",
+      "description": "Etiqueta, valor, un icono teñido opcional, una variación de tendencia y una pista, sobre una UiCard. Mientras carga, un marcador de posición de la misma altura evita que una cuadrícula de tarjetas dé saltos. La variación es verde cuando sube y roja cuando baja, salvo que deltaColor indique otra cosa, para métricas en las que subir es malo.",
+      "props": {
+        "label": "Lo que mide la cifra.",
+        "value": "La cifra.",
+        "hint": "Línea secundaria.",
+        "icon": "Icono MDI en un recuadro teñido.",
+        "color": "Tono del recuadro del icono.",
+        "delta": "Variación que se muestra, p. ej. \"+12%\".",
+        "trend": "Dirección de la variación.",
+        "deltaColor": "Color de la variación; auto sigue la tendencia.",
+        "loading": "Mostrar un marcador de posición."
+      },
+      "events": {},
+      "slots": {
+        "value": "Contenido enriquecido del valor.",
+        "default": "Contenido adicional en la línea del pie."
+      },
+      "examples": [
+        {
+          "title": "Una fila de estadísticas",
+          "description": "Incluye una métrica en la que subir es malo y una tarjeta cargando."
+        }
+      ]
+    },
+    "empty-state": {
+      "summary": "Lo que muestra una lista cuando todavía no tiene nada.",
+      "description": "Un icono, un título breve, una línea de explicación y la acción que lo resuelve. Di por qué está vacía y qué hacer a continuación, no solo que está vacía.",
+      "props": {
+        "title": "Descripción breve del estado.",
+        "description": "Por qué, o qué hacer.",
+        "icon": "Icono MDI.",
+        "compact": "Relleno más ajustado, para tarjetas y tablas.",
+        "bordered": "Contorno discontinuo.",
+        "headingTag": "Elemento usado para el título."
+      },
+      "events": {},
+      "slots": {
+        "default": "Acciones.",
+        "icon": "Contenido de icono personalizado.",
+        "description": "Descripción enriquecida."
+      },
+      "examples": [
+        {
+          "title": "Con una acción",
+          "description": "Independiente en una página, con contorno discontinuo."
+        }
+      ]
+    },
+    "description-list": {
+      "summary": "Pares de etiqueta y valor como un <dl> de verdad.",
+      "description": "Para los detalles de un registro o los ajustes de un servicio. En línea (etiqueta junto al valor), apilado o en una cuadrícula de dos columnas. Los valores vacíos muestran emptyText, así que un ajuste ausente se lee como intencionado. El slot #value renderiza badges, enlaces o campos de copia.",
+      "props": {
+        "items": "Pares, cada uno `{ label, value, key?, hint?, mono? }`.",
+        "layout": "Disposición de cada par.",
+        "divided": "Separadores entre filas.",
+        "emptyText": "Se muestra en lugar de un valor vacío."
+      },
+      "events": {},
+      "slots": {
+        "value": "Contenido de valor personalizado. Ámbito: `{ item, value }`."
+      },
+      "examples": [
+        {
+          "title": "Ajustes con un valor personalizado",
+          "description": "Monoespaciado para los ids, una pista bajo una etiqueta y un badge mediante el slot."
+        }
+      ]
+    },
+    "pagination": {
+      "summary": "Controles de página con un resumen \"21–40 de 134\".",
+      "description": "Muestra la primera y la última página, la página actual y sus vecinas, y agrupa el resto en huecos, de modo que el control mantiene el mismo ancho tenga las páginas que tenga. Enlaza v-model:page; cada etiqueta es una prop para la localización.",
+      "props": {
+        "page": "Página actual, empezando por 1.",
+        "pageSize": "Elementos por página.",
+        "total": "Total de elementos.",
+        "siblings": "Páginas mostradas a cada lado de la actual.",
+        "showSummary": "Mostrar el texto de resumen.",
+        "formatSummary": "Construye el texto de resumen.",
+        "formatPageLabel": "Etiqueta accesible de cada página.",
+        "previousLabel": "Etiqueta del botón anterior.",
+        "nextLabel": "Etiqueta del botón siguiente.",
+        "ariaLabel": "Nombre del landmark."
+      },
+      "events": {
+        "update:page": "La página solicitada."
+      },
+      "slots": {},
+      "examples": [
+        {
+          "title": "Muchas páginas",
+          "description": "Ve haciendo clic; los huecos se mueven con la página actual."
+        }
+      ]
+    },
+    "copy-field": {
+      "summary": "Un valor de solo lectura con botón de copiar y enmascarado para secretos.",
+      "description": "Para URLs de conexión, ids, claves de API y secretos generados. Con `secret`, el valor queda enmascarado hasta que se revela, y el texto real no está en la página mientras está oculto, así que compartir pantalla no lo filtra. Copiar funciona en ambos casos.",
+      "props": {
+        "value": "El texto que se muestra y se copia.",
+        "secret": "Enmascarar hasta que se revele.",
+        "revealed": "Para v-model:revealed.",
+        "mono": "Texto monoespaciado.",
+        "wrap": "Ajustar los valores largos.",
+        "size": "Tamaño del control.",
+        "showCopyText": "Mostrar la etiqueta de copiar junto al icono.",
+        "copyLabel": "Etiqueta del botón de copiar.",
+        "copiedLabel": "Etiqueta tras copiar.",
+        "revealLabel": "Etiqueta del botón de mostrar.",
+        "hideLabel": "Etiqueta del botón de ocultar.",
+        "hiddenLabel": "Se lee en lugar de un valor enmascarado."
+      },
+      "events": {
+        "copy": "Se ha copiado el valor.",
+        "update:revealed": "Se ha mostrado u ocultado el secreto."
+      },
+      "slots": {},
+      "examples": [
+        {
+          "title": "Una URL y un secreto",
+          "description": "El secreto está enmascarado hasta que pulsas el ojo."
+        }
+      ]
+    },
+    "split-pane": {
+      "summary": "Dos paneles con un divisor que se puede arrastrar y manejar con el teclado.",
+      "description": "El panel inicial tiene un tamaño en píxeles y el panel final ocupa el resto. Arrastra el divisor, o ponle el foco y usa las teclas de flecha (Shift para cinco pasos), Home y End para los límites, y Enter para contraerlo a `min` y volver; con doble clic se restablece. Sigue el patrón de divisor de ventana de WAI-ARIA, así que las tecnologías de asistencia pueden leer y cambiar la división. El componente ocupa todo su padre, así que dale un tamaño al padre. Los paneles se pueden anidar.",
+      "props": {
+        "modelValue": "Tamaño del panel inicial en píxeles, para `v-model`. Déjalo sin definir para gestionarlo internamente.",
+        "defaultSize": "Tamaño inicial cuando no está controlado, y el tamaño al que vuelve con doble clic.",
+        "min": "Tamaño mínimo del panel inicial.",
+        "max": "Tamaño máximo del panel inicial.",
+        "endMin": "Tamaño mínimo al que se puede reducir el panel final.",
+        "direction": "Uno al lado del otro, o apilados.",
+        "step": "Paso de las teclas de flecha en píxeles. Shift lo multiplica por cinco.",
+        "label": "Nombre accesible del divisor."
+      },
+      "events": {
+        "update:modelValue": "El panel inicial ha cambiado de tamaño, en cada cambio mientras se arrastra.",
+        "resize-end": "Ha terminado un arrastre o una pulsación de tecla. Guarda el tamaño aquí, no en cada píxel."
+      },
+      "slots": {
+        "start": "El panel con tamaño. Ámbito: `{ size }`.",
+        "end": "El panel flexible."
+      },
+      "examples": [
+        {
+          "title": "Una lista junto a un lector",
+          "description": "Arrastra el divisor, o llega a él con Tab y pulsa las teclas de flecha, Home, End o Enter."
+        },
+        {
+          "title": "Anidado, tres paneles",
+          "description": "Una división vertical dentro del panel final de una horizontal."
+        }
+      ]
+    },
+    "virtual-list": {
+      "summary": "Una lista larga que solo renderiza las filas cercanas a la zona visible.",
+      "description": "Las filas tienen una altura fija, así que cada posición es una multiplicación y no una medición: el desplazamiento nunca da saltos y `scrollToIndex` es exacto. Con diez mil filas, solo hay unas treinta en el DOM. Cada fila renderizada lleva `aria-setsize` y `aria-posinset`, así que un lector de pantalla sigue anunciando \"elemento 412 de 9000\". La navegación por teclado entre filas queda en tus manos, porque significa cosas distintas en un selector y en una bandeja de entrada.",
+      "props": {
+        "items": "Las filas que se renderizan.",
+        "itemHeight": "Altura de cada fila en píxeles.",
+        "itemKey": "Propiedad clave de la fila, o `(item, index) => key`. Si no, se usa el índice.",
+        "overscan": "Filas adicionales renderizadas por encima y por debajo de la zona visible.",
+        "initialHeight": "Altura de la zona visible que se asume antes de medir y en el servidor.",
+        "endThreshold": "A cuántas filas del final se dispara `end-reached`.",
+        "role": "Rol ARIA del contenedor de desplazamiento. Usa `listbox` para la selección.",
+        "itemRole": "Rol ARIA del envoltorio de cada fila. Usa `option` con un listbox.",
+        "label": "Nombre accesible de la lista.",
+        "multiselectable": "Con `role=\"listbox\"`, anuncia que se pueden seleccionar varias filas.",
+        "focusable": "Convierte el contenedor de desplazamiento en una parada de tabulación para que se pueda desplazar con el teclado."
+      },
+      "events": {
+        "range": "Ha cambiado el rango de índices renderizado (el final no se incluye). Úsalo para precargar.",
+        "end-reached": "Se ha desplazado hasta `endThreshold` filas del final. Úsalo para paginar.",
+        "scroll": "Se ha desplazado la lista."
+      },
+      "slots": {
+        "default": "Una fila. Ámbito: `{ item, index }`.",
+        "empty": "Se muestra cuando `items` está vacío."
+      },
+      "examples": [
+        {
+          "title": "Diez mil filas",
+          "description": "Desplázate todo lo que quieras: solo existen en la página las filas que están en pantalla. Los botones llaman al scrollToIndex expuesto."
+        },
+        {
+          "title": "Vacía",
+          "description": "El slot empty sustituye a la lista cuando no hay nada que mostrar."
+        }
+      ]
+    },
+    "tree": {
+      "summary": "Un árbol anidado, plegable y navegable con el teclado.",
+      "description": "La vista de árbol de WAI-ARIA, para carpetas, esquemas y exploradores de archivos. Todo el árbol es una sola parada de tabulación. Up y Down se mueven entre las filas visibles, Right expande o entra en una rama, Left la contrae o va al padre, Home y End saltan a los extremos, Enter o Space seleccionan, `*` expande todos los hermanos, y al escribir se salta a una etiqueta que coincida. Arrastrar y soltar es opcional: las filas se pueden arrastrar y pueden aceptar elementos soltados desde el árbol o desde otro sitio. El árbol emite `drop` y te deja a ti mover los datos.",
+      "props": {
+        "nodes": "Nodos raíz: `{ id, label, icon?, badge?, disabled?, children? }`.",
+        "modelValue": "Id del nodo seleccionado, para `v-model`.",
+        "expanded": "Ids expandidos, para `v-model:expanded`. Déjalo sin definir para gestionarlo internamente.",
+        "defaultExpanded": "Ids expandidos inicialmente cuando `expanded` no está enlazado.",
+        "label": "Nombre accesible del árbol.",
+        "indent": "Sangría por nivel, en píxeles.",
+        "draggable": "Permitir arrastrar las filas.",
+        "droppable": "Permitir que las filas acepten elementos soltados: `true`, o un predicado `(node, event) => boolean`."
+      },
+      "events": {
+        "update:modelValue": "Se ha seleccionado un nodo (su id).",
+        "update:expanded": "Ha cambiado el conjunto de ids expandidos.",
+        "select": "Se ha seleccionado un nodo (el nodo).",
+        "drop": "Se ha soltado algo sobre una fila. `sourceId` se establece cuando era una fila de este árbol.",
+        "contextmenu": "Se ha hecho clic derecho en una fila."
+      },
+      "slots": {
+        "item": "Sustituye el icono, la etiqueta y el badge de una fila (la flecha de despliegue se mantiene). Ámbito: `{ node, level, expanded, selected }`."
+      },
+      "examples": [
+        {
+          "title": "Carpetas",
+          "description": "Haz clic en una fila y prueba las teclas de flecha, Home, End, `*`, o escribe las primeras letras de una carpeta."
+        },
+        {
+          "title": "Arrastrar y soltar",
+          "description": "Arrastra una carpeta sobre otra. Al pasar por encima de una rama cerrada, se abre. El árbol informa de dónde se ha soltado; no mueve nada por sí mismo."
+        }
+      ]
+    },
+    "skeleton": {
+      "summary": "Un marcador de posición con la forma del contenido que está a punto de cargarse.",
+      "description": "Líneas de texto (la última más corta), rectángulos y círculos, dimensionados con clases normales. La pulsación se detiene para quien prefiera reducir el movimiento. Los esqueletos de carga están ocultos para las tecnologías de asistencia por defecto; si le das un `label` a uno, pasa a ser un mensaje de estado discreto. Pon etiqueta a uno por región, no a cada línea.",
+      "props": {
+        "variant": "Forma del marcador de posición.",
+        "lines": "Número de líneas para `variant=\"text\"`.",
+        "gap": "Espacio entre las líneas de texto.",
+        "animated": "Pulsar mientras espera. Siempre desactivado con `prefers-reduced-motion`.",
+        "label": "Anunciar el marcador de posición como estado de carga con este texto."
+      },
+      "events": {},
+      "slots": {},
+      "examples": [
+        {
+          "title": "Filas mientras se cargan",
+          "description": "Un círculo para el avatar, dos líneas de texto al lado y una región con etiqueta."
+        }
+      ]
+    }
+  }
+}

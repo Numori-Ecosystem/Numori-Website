@@ -1,18 +1,44 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 
-// Icons used by the UI-manual live previews. Those demos are compiled and mounted
-// on the client, so their `<UiIcon>`s must be in the client bundle — but they live
-// as strings inside `app/data/ui-components.js`, which @nuxt/icon's scanner does
-// not read. Extract them here so the list stays in step with the catalogue and no
-// preview icon 404s on the static (server-less) deploy.
-const previewIcons = [
-  ...new Set(
-    readFileSync(new URL('./app/data/ui-components.js', import.meta.url), 'utf8').match(
-      /mdi:[a-z0-9-]+/g,
-    ) ?? [],
-  ),
-]
+/**
+ * Every `mdi:*` icon name written anywhere under `dir` (.vue and .js files).
+ *
+ * @nuxt/icon's scanner only reads this app's templates and markdown, so it
+ * misses icons named in the two places below, and they would be absent from
+ * the client bundle. On a client-side navigation the browser then asks the icon
+ * server endpoint for them, which does not exist on this static deploy, so they
+ * stay blank until a full page load renders them server-side.
+ * - `app/data/*.js`: product, donation and component icons, bound dynamically
+ *   (`:icon="product.icon"`), plus the UI manual's live examples, which are
+ *   template strings compiled on the client;
+ * - numori-ui's own components (spinner, copy button, chevrons, sort arrows…),
+ *   which live in node_modules.
+ * Reading them straight from source keeps the list in step with the catalogue
+ * and with numori-ui upgrades. A few names only appear in JSDoc examples; they
+ * cost a few hundred bytes each.
+ */
+const mdiIconsIn = (dir: string) =>
+  readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && /\.(vue|m?js)$/.test(entry.name))
+    .flatMap(
+      (entry) =>
+        readFileSync(join(entry.parentPath, entry.name), 'utf8').match(/\bmdi:[a-z0-9-]+/g) ?? [],
+    )
+
+const numoriUiSource = join(
+  dirname(createRequire(import.meta.url).resolve('numori-ui/package.json')),
+  'src',
+)
+const bundledIcons = [
+  ...new Set([
+    ...mdiIconsIn(fileURLToPath(new URL('./app/data', import.meta.url))),
+    ...mdiIconsIn(numoriUiSource),
+  ]),
+].sort()
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -108,44 +134,18 @@ export default defineNuxtConfig({
     // icon API — that would leak visitor IPs, which defeats the point of the site.
     provider: 'server',
     serverBundle: 'local',
+    // The default (true) silently falls back to api.iconify.design whenever an
+    // icon is missing from the client bundle. Off, so a gap shows up as a
+    // missing icon in testing rather than as a request to a third party.
+    fallbackToApi: false,
     clientBundle: {
+      // Icons named literally in the app's templates and markdown.
       scan: true,
       includeCustomCollections: true,
-      // The scanner only sees this app's own source, not node_modules, so the
-      // glyphs that live *inside* numori-ui components (their loading spinner,
-      // copy button, comparison ticks, theme toggle, the shell's menu button,
-      // table sort arrows, pagination chevrons, stat-card trends, the copy
-      // field's reveal toggle, the empty state's default icon) are listed
-      // explicitly.
-      // Without this they render server-side but would be missing from the
-      // live component previews, which mount on the client. `previewIcons` adds
-      // every icon the manual's examples reference (see the note above).
-      icons: [
-        'mdi:loading',
-        'mdi:content-copy',
-        'mdi:check',
-        'mdi:check-circle',
-        'mdi:minus-circle-outline',
-        'mdi:weather-sunny',
-        'mdi:weather-night',
-        'mdi:close',
-        'mdi:menu',
-        'mdi:chevron-left',
-        'mdi:chevron-right',
-        'mdi:arrow-up',
-        'mdi:arrow-down',
-        'mdi:unfold-more-horizontal',
-        'mdi:inbox-outline',
-        'mdi:trending-up',
-        'mdi:trending-down',
-        'mdi:trending-neutral',
-        'mdi:eye-outline',
-        'mdi:eye-off-outline',
-        ...previewIcons,
-      ],
+      // Icons the scanner cannot see; see `bundledIcons` above.
+      icons: bundledIcons,
     },
   },
-
   i18n: {
     defaultLocale: 'en-GB',
     // Distinct URLs per language, so each locale is independently indexable.

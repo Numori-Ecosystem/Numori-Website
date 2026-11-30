@@ -23,8 +23,10 @@
 
       <aside class="hidden lg:block">
         <nav
+          ref="rail"
           :aria-label="$t('ui.nav.title')"
-          class="sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto pb-8 pr-2"
+          class="sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain pb-8 pr-2"
+          @scroll.passive="railScroll = $event.target.scrollTop"
         >
           <UiDocsNav :groups="componentGroups" :getting-started="gettingStarted" />
         </nav>
@@ -62,4 +64,37 @@ watch(
     if (disclosure.value) disclosure.value.open = false
   },
 )
+
+// Every manual page renders its own shell, so following a sidebar link mounts a
+// fresh rail scrolled to the top. Remember how far it was scrolled and restore
+// that on mount, so the rail stays where the reader left it while the page
+// content changes beside it.
+const rail = ref(null)
+const railScroll = useState('ui-docs-rail-scroll', () => 0)
+onMounted(() => {
+  const el = rail.value
+  // Hidden below lg (the disclosure is used instead), so there is nothing to restore.
+  if (!el || !el.offsetParent) return
+  el.scrollTop = railScroll.value
+  // Arriving some other way (prev/next links, a deep link) can leave the current
+  // page's link out of view. Scroll the rail itself, since scrollIntoView would
+  // also scroll the window: a link clipped at an edge is nudged just into view,
+  // one entirely out of view is centred.
+  const active = el.querySelector('a[aria-current="page"]')
+  if (!active) return
+  const railBox = el.getBoundingClientRect()
+  const linkBox = active.getBoundingClientRect()
+  const above = linkBox.top < railBox.top
+  const below = linkBox.bottom > railBox.bottom
+  if (!above && !below) return
+  const clipped = linkBox.bottom > railBox.top && linkBox.top < railBox.bottom
+  if (!clipped) {
+    el.scrollTop += linkBox.top - railBox.top - (railBox.height - linkBox.height) / 2
+  } else if (above) {
+    el.scrollTop += linkBox.top - railBox.top
+  } else {
+    el.scrollTop += linkBox.bottom - railBox.bottom
+  }
+  railScroll.value = el.scrollTop
+})
 </script>

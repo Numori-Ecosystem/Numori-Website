@@ -227,11 +227,7 @@
  * The examples are rendered live by `CodePreview`, which compiles the very
  * string it displays, so the demo can never fall out of step with the snippet.
  */
-import {
-  UI_COMPONENT_CATEGORIES,
-  UI_REPO,
-  findUiComponent,
-} from '~/data/ui-components'
+import { UI_REPO } from '~/data/ui-components'
 import { GITHUB_ORG } from '~/data/products'
 
 // No page fade between component pages: with a persistent sidebar the fade
@@ -240,10 +236,10 @@ definePageMeta({ pageTransition: false, layoutTransition: false })
 
 const route = useRoute()
 const localePath = useLocalePath()
-const { overviewPath, indexPath, neighbours } = useUiDocs()
+const { overviewPath, indexPath, neighbours, findComponent, categoryTitle: titleOf } = useUiDocs()
 
 const slug = computed(() => String(route.params.component))
-const component = computed(() => findUiComponent(slug.value))
+const component = computed(() => findComponent(slug.value))
 
 // Prerendering must fail loudly on an unknown component rather than emit a blank
 // page, matching how the product detail page handles an unknown slug.
@@ -251,11 +247,7 @@ if (!component.value) {
   throw createError({ statusCode: 404, statusMessage: 'Unknown component', fatal: true })
 }
 
-const categoryTitle = computed(
-  () =>
-    UI_COMPONENT_CATEGORIES.find((category) => category.key === component.value.category)?.title ??
-    component.value.category,
-)
+const categoryTitle = computed(() => titleOf(component.value.category))
 
 /** The component's source file on GitHub. The icon lives outside components/. */
 const sourceUrl = computed(() => {

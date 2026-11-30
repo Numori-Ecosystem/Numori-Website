@@ -8,6 +8,30 @@ deployed site, so changes land under **Unreleased** rather than versioned tags.
 
 ### Fixed
 
+- **Icons no longer go blank after a client-side navigation.** @nuxt/icon's
+  scanner does not read `.js` files or `node_modules`, so the icons named in
+  `app/data/` (products, donations) and several drawn inside numori-ui
+  (`UiInput`'s stepper and clear buttons, `UiNumpad`'s backspace, …) were
+  missing from the client bundle. Navigating to a page that used them asked
+  the icon server endpoint, which the static deploy does not have, and then
+  quietly asked the public Iconify API. `nuxt.config.ts` now collects every
+  `mdi:*` name from `app/data/` and numori-ui's source, replacing the
+  hand-kept list, and `fallbackToApi` is off so no icon request ever leaves
+  the site.
+- **UI manual: the sidebar keeps its scroll position.** Following a link in
+  the sidebar used to reset it to the top. It now stays where it was, and
+  when you arrive by the prev/next links or a deep link, it scrolls only
+  itself to bring the current page's link into view.
+- **UI manual: the overview's code blocks are syntax-highlighted**, like the
+  component examples. The highlighting moved into a shared
+  `useHighlightedCode` composable, used by `CodePreview` and the new
+  `CodeSnippet`.
+- **UI manual in Spanish.** Category names, component summaries,
+  descriptions, prop, event and slot descriptions and example titles were
+  English on `/es-ES`. They are now translated in
+  `i18n/ui-catalogue/es-ES.json`, and `npm run check:locales` reports any
+  component, prop, event, slot or example missing from it.
+
 - **UI manual overlays no longer sit under the site header.** The sticky
   banner and header shared Numori UI's overlay z-index (`z-50`) and come later
   in the page than teleported overlays, so they covered the backdrop of every

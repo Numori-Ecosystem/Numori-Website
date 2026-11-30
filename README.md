@@ -68,6 +68,7 @@ app/
 ├── components/              Site components, auto-imported
 ├── composables/             useProducts, useBlog, usePageSeo, useNavigation
 ├── data/products.js         The product catalogue (language-independent facts)
+├── data/ui-components.js    The Numori UI manual's component reference (English)
 ├── pages/                   File-based routes
 └── utils/                   site.js (locale helpers), accents.js (palette)
 
@@ -78,6 +79,8 @@ content/
 i18n/locales/
 ├── en-GB.json               British English — the reference locale
 └── es-ES.json               Spanish (Spain)
+i18n/ui-catalogue/
+└── es-ES.json               Spanish prose for data/ui-components.js
 ```
 
 This project uses the Nuxt 4 `app/` directory. Note that `numori-notes` and
@@ -530,7 +533,14 @@ Pass a function instead of an object when the values depend on fetched data, as
 3. Optionally add `content/<code>/blog/` posts. The collection name is derived
    from the language subtag, so `pt-BR` reads from a `blog_pt` collection —
    register it in `content.config.ts`.
-4. `npm run check:locales` to confirm no keys were dropped.
+4. Copy `i18n/ui-catalogue/es-ES.json` to `<code>.json`, translate it, and
+   register it in `CATALOGUE_TRANSLATIONS` in `app/composables/useUiDocs.js`.
+   It holds the UI manual's component prose. It is kept out of the message
+   files because the prose quotes code (`{ key }`, `@click`) that vue-i18n
+   would try to parse. Examples are matched by position, so keep them in the
+   catalogue's order.
+5. `npm run check:locales` to confirm no keys were dropped. It checks the UI
+   catalogue translations against `app/data/ui-components.js` too.
 
 Please translate rather than machine-translate. It is a stated commitment on the
 site's own about page.

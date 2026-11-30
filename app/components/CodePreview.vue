@@ -25,19 +25,7 @@
     <div
       class="code-source relative overflow-hidden rounded-b-2xl border-t border-gray-200 dark:border-gray-800"
     >
-      <button
-        type="button"
-        class="absolute right-2 top-2 z-10 inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white/80 px-2.5 py-1.5 text-xs font-medium text-gray-600 backdrop-blur transition-colors hover:bg-white hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800/80 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-100"
-        @click="copy"
-      >
-        <Icon
-          :name="copied ? 'mdi:check' : 'mdi:content-copy'"
-          class="size-3.5"
-          :class="copied ? 'text-success-600 dark:text-success-400' : ''"
-          aria-hidden="true"
-        />
-        {{ copied ? $t('ui.copied') : $t('ui.copy') }}
-      </button>
+      <CodeCopyButton :code="code" />
 
       <!-- Highlighted markup, produced by Shiki at prerender time. The plain
            <pre> is the fallback when highlighting is unavailable. The v-html is
@@ -103,7 +91,6 @@ const props = defineProps({
   center: { type: Boolean, default: false },
 })
 
-const copied = ref(false)
 const failed = ref(false)
 
 /**
@@ -127,50 +114,8 @@ onErrorCaptured(() => {
 })
 
 /**
- * Syntax-highlight the source with Shiki. This runs once on the server during
- * prerender; the result is serialised into the page payload, so the highlighter
- * never loads on the client and the hydrated markup matches the server's. A dual
- * light/dark theme with `defaultColor: false` emits both palettes as CSS
- * variables, and `assets/css/main.css` switches to the dark one under `.dark`.
+ * Syntax-highlighted source, produced by Shiki at prerender time (see
+ * `useHighlightedCode`).
  */
-const { data: highlighted } = await useAsyncData(
-  `code-preview-${hashCode(props.code)}`,
-  async () => {
-    // Guarded so Vite dead-code-eliminates the Shiki import from the client
-    // build: the branch is unreachable there, so the highlighter (and its wasm
-    // engine) never ships to the browser. On the client the extracted payload
-    // supplies the already-highlighted markup, so this handler never runs anyway.
-    if (import.meta.server) {
-      const { codeToHtml } = await import('shiki')
-      return codeToHtml(props.code, {
-        lang: 'vue-html',
-        themes: { light: 'github-light', dark: 'github-dark' },
-        defaultColor: false,
-      })
-    }
-    return null
-  },
-)
-
-/** Small stable hash so the async-data key stays short and per-snippet. */
-function hashCode(str) {
-  let hash = 0
-  for (let i = 0; i < str.length; i++) {
-    hash = (Math.imul(31, hash) + str.charCodeAt(i)) | 0
-  }
-  return (hash >>> 0).toString(36)
-}
-
-async function copy() {
-  try {
-    await navigator.clipboard.writeText(props.code)
-    copied.value = true
-    setTimeout(() => {
-      copied.value = false
-    }, 1600)
-  } catch {
-    // Clipboard can be unavailable (insecure context, denied permission).
-    // Silently no-op rather than throwing in a docs preview.
-  }
-}
+const { data: highlighted } = await useHighlightedCode(props.code, 'vue-html')
 </script>
