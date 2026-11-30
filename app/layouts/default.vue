@@ -11,8 +11,11 @@
       Banner and header are pinned together as one block. The stickiness lives here
       rather than on TheHeader so the two cannot fight over `top-0` — separately
       sticky siblings would overlap, with the header sliding under the banner.
+      z-40 keeps it below Numori UI's overlay layer (z-50): teleported modals and
+      drawers land before #__nuxt in <body>, so at an equal z-index this block
+      would paint over their backdrop and the top of their panel.
     -->
-    <div class="sticky top-0 z-50">
+    <div class="sticky top-0 z-40">
       <TheStatusBanner />
       <TheHeader />
     </div>

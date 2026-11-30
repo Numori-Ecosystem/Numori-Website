@@ -585,6 +585,179 @@ export const uiComponents = [
     ],
   },
   {
+    slug: 'chips-input',
+    base: 'ChipsInput',
+    name: 'UiChipsInput',
+    category: 'forms',
+    icon: 'mdi:tag-multiple-outline',
+    summary: 'A text field that turns what you type into chips: recipients, tags, labels.',
+    description:
+      'A comma, semicolon or Enter finishes a chip, as do Tab and leaving the field. Pasting a list makes one chip per entry, without splitting `"Smith, Ana" <ana@example.com>` at its comma. Backspace in an empty field removes the last chip, and duplicates are ignored. Chips that fail `validate` are kept and marked, and a screen reader hears them as invalid, so a typo stays visible instead of vanishing. Suggestions follow the WAI-ARIA combobox pattern: Up and Down move through them, Enter or Tab picks one, Escape closes the list. `suggest` may return a promise, and results from an older query are discarded when a newer one has started. Chips can be strings or objects; for objects, supply `parse`, `chipLabel` and `chipKey`.',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'Array',
+        default: '[]',
+        values: null,
+        description: 'The chips, strings or objects, for `v-model`.',
+      },
+      {
+        name: 'parse',
+        type: 'Function',
+        default: 'trimmed text',
+        values: null,
+        description: 'Turns typed text into a chip: `(text) => chip`, or `null` to reject it.',
+      },
+      {
+        name: 'validate',
+        type: 'Function',
+        default: '() => true',
+        values: null,
+        description:
+          'Whether a chip is valid: `(chip) => boolean`. Invalid chips are kept and marked.',
+      },
+      {
+        name: 'suggest',
+        type: 'Function',
+        default: 'null',
+        values: null,
+        description:
+          'Suggestions for the current text: `(text) => Array`, or a promise of one. Chips already added are left out.',
+      },
+      {
+        name: 'chipLabel',
+        type: 'Function',
+        default: 'String(chip)',
+        values: null,
+        description: 'Label of a chip or suggestion: `(chip) => string`.',
+      },
+      {
+        name: 'chipDetail',
+        type: 'Function',
+        default: "() => ''",
+        values: null,
+        description: 'Secondary text under a suggestion, also used as the chip’s tooltip.',
+      },
+      {
+        name: 'chipKey',
+        type: 'Function',
+        default: 'lower-cased String(chip)',
+        values: null,
+        description: 'Identity of a chip, for de-duplication. Supply it when chips are objects.',
+      },
+      {
+        name: 'separators',
+        type: 'string[]',
+        default: "[',', ';']",
+        values: null,
+        description: 'Characters that finish a chip as you type. Enter and Tab always do.',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Accessible name of the field and its suggestion list.',
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Shown while there are no chips.',
+      },
+      {
+        name: 'inputmode',
+        type: 'string',
+        default: "'text'",
+        values: null,
+        description: 'Virtual keyboard hint, e.g. `email`.',
+      },
+      {
+        name: 'removeLabel',
+        type: 'string',
+        default: "'Remove {chip}'",
+        values: null,
+        description:
+          'Accessible name of each chip’s remove button; `{chip}` is replaced by its label.',
+      },
+      {
+        name: 'invalidLabel',
+        type: 'string',
+        default: "'invalid'",
+        values: null,
+        description: 'Read out after an invalid chip.',
+      },
+      {
+        name: 'id',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Id of the text field, so a `<label for>` or UiFormField can name it.',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Disable the field and hide the remove buttons.',
+      },
+    ],
+    events: [
+      {
+        name: 'update:modelValue',
+        payload: 'Array',
+        description: 'The chips changed.',
+      },
+      { name: 'add', payload: 'string | object', description: 'A chip was added.' },
+      { name: 'remove', payload: 'string | object', description: 'A chip was removed.' },
+    ],
+    slots: [
+      {
+        name: 'suggestion',
+        description: 'One row of the suggestion list. Scope: `{ item, active }`.',
+      },
+    ],
+    examples: [
+      {
+        title: 'Tags',
+        description:
+          'Plain string chips. Type a word and press comma or Enter, paste "one, two, three", or press Backspace in the empty field to remove the last chip.',
+        code: `<UiChipsInput
+  :model-value="state.tags || ['privacy', 'offline']"
+  label="Tags"
+  placeholder="Add a tag"
+  class="w-full max-w-md"
+  @update:model-value="state.tags = $event"
+/>`,
+      },
+      {
+        title: 'Recipients with suggestions',
+        description:
+          'Object chips with a parser, a validator and suggestions. Type "a" and use the arrow keys, or type an address without an @ and press comma to see an invalid chip.',
+        code: `<div class="w-full max-w-md space-y-3">
+  <UiChipsInput
+    v-model="state.to"
+    label="To"
+    placeholder="Name or address"
+    inputmode="email"
+    :parse="(text) => ({ name: '', address: text.trim() })"
+    :validate="(chip) => chip.address.includes('@')"
+    :suggest="(text) => [
+      { name: 'Ana Smith', address: 'ana@example.com' },
+      { name: 'Ben Okafor', address: 'ben@example.org' },
+      { name: 'Chloé Martin', address: 'chloe@example.net' },
+    ].filter((c) => (c.name + ' ' + c.address).toLowerCase().includes(text.toLowerCase()))"
+    :chip-label="(chip) => chip.name || chip.address"
+    :chip-detail="(chip) => chip.address"
+    :chip-key="(chip) => chip.address.toLowerCase()"
+  />
+  <p class="text-xs text-gray-500 dark:text-gray-400">{{ (state.to || []).length }} recipients</p>
+</div>`,
+      },
+    ],
+  },
+  {
     slug: 'select',
     base: 'Select',
     name: 'UiSelect',
@@ -1490,6 +1663,129 @@ export const uiComponents = [
       <div class="mt-6 flex justify-end"><UiButton @click="state.p = false">Got it</UiButton></div>
     </div>
   </UiModal>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: 'drawer',
+    base: 'Drawer',
+    name: 'UiDrawer',
+    category: 'overlays',
+    icon: 'mdi:dock-bottom',
+    summary: 'A bottom sheet or side panel that is a full modal dialog.',
+    description:
+      'A panel that slides in from the bottom, left or right edge, in four sizes. It is a modal dialog in every respect but its position: `role="dialog"` with `aria-modal`, named by `label` or `labelledby`. Focus moves inside when it opens, Tab stays inside, Escape, the backdrop and the Android back button close it (unless `persistent`), and focus returns to whatever opened it. Stacked with UiModal, only the top layer responds. A bottom sheet keeps clear of the home indicator and a side panel of notches. The content and its scrolling are yours: put a header in the slot and give the body `min-h-0 flex-1 overflow-y-auto`.',
+    props: [
+      {
+        name: 'show',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Whether the drawer is open.',
+      },
+      {
+        name: 'side',
+        type: 'string',
+        default: "'bottom'",
+        values: ['bottom', 'left', 'right'],
+        description: 'The edge it slides in from.',
+      },
+      {
+        name: 'size',
+        type: 'string',
+        default: "'md'",
+        values: ['sm', 'md', 'lg', 'full'],
+        description: 'The height of a bottom sheet, or the width of a side panel.',
+      },
+      {
+        name: 'persistent',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Ignore the backdrop, Escape and the back button.',
+      },
+      {
+        name: 'handle',
+        type: 'boolean',
+        default: 'true',
+        values: null,
+        description: 'Show a grab handle at the top of a bottom sheet.',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        values: null,
+        description:
+          'Accessible name for the drawer. Prefer `labelledby` when there is a visible heading.',
+      },
+      {
+        name: 'labelledby',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Id of the element that names the drawer, usually its heading.',
+      },
+      {
+        name: 'panelClass',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Extra classes for the panel.',
+      },
+      {
+        name: 'z',
+        type: 'string',
+        default: "'z-50'",
+        values: null,
+        description: 'Stacking (z-index) class for the backdrop and panel.',
+      },
+    ],
+    events: [
+      {
+        name: 'close',
+        payload: 'void',
+        description: 'Emitted on backdrop click, Escape or the back button (unless persistent).',
+      },
+    ],
+    slots: [{ name: 'default', description: 'Drawer content. Scope: `{ close }`.' }],
+    examples: [
+      {
+        title: 'Bottom sheet',
+        description:
+          'The phone pattern: a sheet with a grab handle, a heading that names it, and a scrolling body. Press Escape or click the backdrop to close it; focus returns to the button.',
+        code: `<div>
+  <UiButton @click="state.open = true">Open sheet</UiButton>
+  <UiDrawer :show="state.open" labelledby="sheet-title" @close="state.open = false">
+    <h3 id="sheet-title" class="px-5 pt-2 pb-3 text-lg font-semibold">Move to folder</h3>
+    <div class="min-h-0 flex-1 overflow-y-auto px-3 pb-4">
+      <UiButton v-for="folder in ['Inbox', 'Work', 'Receipts', 'Travel', 'Archive']" :key="folder" variant="list-item" class="w-full" @click="state.open = false">
+        {{ folder }}
+      </UiButton>
+    </div>
+  </UiDrawer>
+</div>`,
+      },
+      {
+        title: 'Side panel',
+        description:
+          'side="right" or "left" makes a full-height panel; size sets its width. The slot’s close function closes it from inside.',
+        code: `<div class="flex flex-wrap gap-3">
+  <UiButton variant="outline" @click="state.side = 'right'">Filters</UiButton>
+  <UiButton variant="outline" @click="state.side = 'left'">Open from the left</UiButton>
+  <UiDrawer :show="!!state.side" :side="state.side || 'right'" size="sm" label="Filters" @close="state.side = null">
+    <template #default="{ close }">
+      <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4 dark:border-gray-800">
+        <h3 class="font-semibold">Filters</h3>
+        <UiButton size="sm" variant="ghost" color="gray" @click="close">Done</UiButton>
+      </div>
+      <div class="min-h-0 flex-1 space-y-3 overflow-y-auto p-5">
+        <label class="flex items-center gap-2"><UiCheckbox v-model="state.unread" /> Unread only</label>
+        <label class="flex items-center gap-2"><UiCheckbox v-model="state.attachments" /> Has attachments</label>
+      </div>
+    </template>
+  </UiDrawer>
 </div>`,
       },
     ],
@@ -3186,7 +3482,7 @@ export const uiComponents = [
     icon: 'mdi:message-badge-outline',
     summary: 'A stack of transient, self-dismissing messages.',
     description:
-      'Renders and animates a list of messages, teleported to the top of the screen so it floats above everything. Presentational only: the host owns the list and its timing and mutates a reactive array. Each entry is { id, message, type?, icon? }; type picks the colour, defaulting to a neutral pill. The container ignores pointer events so it never blocks the UI, and each pill is a polite status region.',
+      'Renders and animates a list of messages, teleported so it floats above everything. Presentational only: the host owns the list and its timing and mutates a reactive array. Each entry is { id, message, type?, icon?, action?, dismissible? }; type picks the colour, defaulting to a neutral pill. `action` labels one button, typically "Undo", that emits `action`; `dismissible` adds a close button that emits `dismiss`. Removing the toast is still up to you. Keep a toast with an action on screen for five seconds or more, and offer the same command elsewhere: a toast should never be the only way to do something. The container ignores pointer events so it never blocks the UI, each pill is a polite status region, a bottom stack clears the home indicator, and the transitions stop for anyone who prefers reduced motion.',
     props: [
       {
         name: 'toasts',
@@ -3194,7 +3490,7 @@ export const uiComponents = [
         default: '[]',
         values: null,
         description:
-          'Messages to show, each `{ id, message, type?, icon? }` with a stable, unique id.',
+          'Messages to show, each `{ id, message, type?, icon?, action?, dismissible? }` with a stable, unique id.',
       },
       {
         name: 'position',
@@ -3203,8 +3499,26 @@ export const uiComponents = [
         values: ['top', 'bottom'],
         description: 'Where the stack anchors on screen.',
       },
+      {
+        name: 'dismissLabel',
+        type: 'string',
+        default: "'Dismiss'",
+        values: null,
+        description: 'Accessible name of the close button on dismissible toasts.',
+      },
     ],
-    events: [],
+    events: [
+      {
+        name: 'action',
+        payload: 'object',
+        description: 'A toast’s action button was pressed (the toast entry).',
+      },
+      {
+        name: 'dismiss',
+        payload: 'object',
+        description: 'A toast’s close button was pressed (the toast entry).',
+      },
+    ],
     slots: [],
     examples: [
       {
@@ -3223,6 +3537,23 @@ export const uiComponents = [
     Toggle toasts
   </UiButton>
   <UiToast :toasts="state.toasts || []" />
+</div>`,
+      },
+      {
+        title: 'Undo and dismiss',
+        description:
+          'An action label and a close button on a bottom-anchored toast. The host decides what each one does; here Undo restores the message and the close button removes the toast.',
+        code: `<div class="space-y-3">
+  <UiButton :disabled="state.archived" @click="state.archived = true; state.toasts = [{ id: 1, message: 'Moved to Archive', icon: 'mdi:archive-outline', action: 'Undo', dismissible: true }]">
+    Archive message
+  </UiButton>
+  <p class="text-xs text-gray-500 dark:text-gray-400">{{ state.archived ? 'Message is in Archive' : 'Message is in Inbox' }}</p>
+  <UiToast
+    position="bottom"
+    :toasts="state.toasts || []"
+    @action="state.archived = false; state.toasts = []"
+    @dismiss="state.toasts = state.toasts.filter((toast) => toast.id !== $event.id)"
+  />
 </div>`,
       },
     ],

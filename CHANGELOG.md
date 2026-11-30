@@ -8,6 +8,11 @@ deployed site, so changes land under **Unreleased** rather than versioned tags.
 
 ### Fixed
 
+- **UI manual overlays no longer sit under the site header.** The sticky
+  banner and header shared Numori UI's overlay z-index (`z-50`) and come later
+  in the page than teleported overlays, so they covered the backdrop of every
+  modal and the top of a side drawer, including its close button. They now sit
+  at `z-40`.
 - **Numori CRDT is no longer described as a zero-knowledge relay.** The product
   page said it "relays encrypted changes … without ever holding a key" and that
   it has "no view of your content". Collaborative documents in fact reach it
@@ -26,6 +31,11 @@ deployed site, so changes land under **Unreleased** rather than versioned tags.
 
 ### Added
 
+- **UI manual: the Numori UI 0.7.0 components** — `UiChipsInput` (under Forms)
+  and `UiDrawer` (under Overlays), each with live examples: tags and email
+  recipients with suggestions and invalid chips, a bottom sheet and a side panel.
+  `UiToast`'s page gains the `action` and `dismissible` entry fields, the
+  `dismiss-label` prop, the `action` and `dismiss` events, and an undo example.
 - **UI manual: the Numori UI 0.6.0 components** — `UiSplitPane`,
   `UiVirtualList`, `UiTree` and `UiSkeleton` — in a new "Layout & lists"
   category, each with live, keyboard-operable examples. `UiAvatar`'s page gains
@@ -41,6 +51,10 @@ deployed site, so changes land under **Unreleased** rather than versioned tags.
 
 ### Changed
 
+- **Upgraded to Numori UI 0.7.0** (dependency now `"numori-ui": "^0.7.0"`). No
+  breaking changes. The new components draw only `mdi:close` internally, which
+  was already in the client icon bundle; the toast example's
+  `mdi:archive-outline` is picked up from the catalogue.
 - **Upgraded to Numori UI 0.6.0** (dependency now `"numori-ui": "^0.6.0"`). No
   breaking changes. `UiModal` now traps focus and closes on Escape, so the
   README's "known gap" note is replaced. `UiTree`'s disclosure chevron was

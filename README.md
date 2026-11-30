@@ -14,7 +14,7 @@ cookie banner.
   build step. See [Content database](#content-database) if you would rather use
   the default driver.
 - [`numori-ui`](https://www.npmjs.com/package/numori-ui) — the design system. It
-  is consumed from the npm registry (`"numori-ui": "^0.6.0"`), so a plain
+  is consumed from the npm registry (`"numori-ui": "^0.7.0"`), so a plain
   `npm install` pulls it in; no sibling checkout is required.
 
 To work on the design system and this site together, link a local checkout:
