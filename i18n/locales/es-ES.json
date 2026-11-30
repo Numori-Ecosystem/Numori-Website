@@ -423,7 +423,7 @@
     },
     "sheets": {
       "tagline": "Hojas de cálculo sin copiloto",
-      "summary": "Una hoja de cálculo rápida y colaborativa, con un lenguaje de fórmulas familiar, documentos cifrados y ningún asistente adivinando qué querías hacer.",
+      "summary": "Una hoja de cálculo rápida y colaborativa, con un lenguaje de fórmulas familiar y ningún asistente adivinando qué querías hacer.",
       "perks": {
         "1": {
           "title": "Las fórmulas que ya conoces",
@@ -431,7 +431,7 @@
         },
         "2": {
           "title": "Colaborar sin intermediarios",
-          "body": "Edición en tiempo real sobre la misma capa de sincronización cifrada que usa el resto de la suite."
+          "body": "Edición en tiempo real a través de Numori CRDT, el servicio de sincronización que usa el resto de la suite. Allí los documentos colaborativos todavía no tienen cifrado de extremo a extremo; cifrarlos es el plan."
         },
         "3": {
           "title": "Rápida con hojas grandes",
@@ -534,12 +534,12 @@
       }
     },
     "crdt": {
-      "tagline": "La capa de sincronización, y no puede leer nada",
-      "summary": "El servicio de replicación sin conflictos por el que sincroniza cada aplicación de Numori. Transmite cambios cifrados entre tus dispositivos sin tener nunca una clave.",
+      "tagline": "Colaboración en tiempo real para las aplicaciones de Numori",
+      "summary": "El servicio de replicación sin conflictos que usan las aplicaciones de Numori para colaborar en tiempo real. Los documentos colaborativos todavía no tienen cifrado de extremo a extremo, así que el servidor los guarda en un formato legible. Nuestra instancia pública funciona con la visualización de contenido desactivada, y el objetivo es cifrar estos documentos de extremo a extremo.",
       "perks": {
         "1": {
-          "title": "Retransmisión de conocimiento cero",
-          "body": "El servidor mueve operaciones cifradas. No tiene claves y, por tanto, no ve tu contenido."
+          "title": "Lo que puede ver, dicho claramente",
+          "body": "Hoy los documentos colaborativos llegan al servidor sin cifrar. En el servicio público de Numori la interfaz de administración no puede mostrarlos; esa configuración se publica en /transparency, y el código que la aplica es público bajo la AGPL. El cifrado de extremo a extremo de los documentos colaborativos está previsto, no disponible."
         },
         "2": {
           "title": "Fusiona sin perder ediciones",
@@ -551,7 +551,7 @@
         },
         "4": {
           "title": "Monta el tuyo",
-          "body": "Un solo contenedor, configuración documentada y clientes que apuntarán encantados a tu servidor en lugar de al nuestro."
+          "body": "Un solo contenedor con un panel de administración: añade aplicaciones, rota claves y mira quién está conectado, desde el navegador. En tu propio servidor, decides tú si los administradores pueden ver el contenido de los documentos, y cada consulta queda registrada."
         }
       }
     },
@@ -705,7 +705,7 @@
       "2": "Dispositivos y sincronización sin límite",
       "3": "Monitorización de disponibilidad y panel de actualizaciones, incluidos",
       "4": "Historial de versiones completo y sin caducidad",
-      "5": "Cifrado de extremo a extremo en todo",
+      "5": "Sincronización cifrada de extremo a extremo, con la colaboración en tiempo real como excepción por ahora",
       "6": "Exportación completa en formatos abiertos, cuando quieras",
       "7": "Compartición, colaboración y uso sin conexión",
       "8": "Soporte por correo directo, idéntico a cualquier precio",
@@ -733,7 +733,7 @@
       "features": {
         "1": "Todas las aplicaciones que funcionan en tu dispositivo, completas",
         "2": "Sincronización alojada en dispositivos ilimitados",
-        "3": "Cifrado de extremo a extremo en todo",
+        "3": "Sincronización cifrada de extremo a extremo, con la colaboración en tiempo real como excepción por ahora",
         "4": "Exportación completa en formatos abiertos",
         "5": "Documentación y el foro de la comunidad",
         "6": "Sin caducidad, sin tarjeta y sin insistencias"

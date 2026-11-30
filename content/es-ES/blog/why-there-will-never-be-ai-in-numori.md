@@ -28,6 +28,16 @@ descargar en tu portátil un modelo lo bastante grande para ser útil. Lo primer
 rompe la arquitectura. Lo segundo son 4 GB de descarga para ahorrarte leer tu
 propia lista de la compra.
 
+> **Aclaración, 30 de noviembre de 2026.** «Un relé que no tiene claves» es
+> cierto para la sincronización normal de Numori Notes, que está cifrada de
+> extremo a extremo. No lo era para las notas colaborativas, que esta frase
+> también incluía: la edición compartida en tiempo real pasa por
+> [Numori CRDT](/es-ES/products/crdt), que hoy recibe esas notas sin cifrar. La
+> instancia pública no permite a sus operadores verlas, pero el servidor podría
+> leerlas. El plan es cifrar las notas colaborativas de extremo a extremo. El
+> argumento del artículo no cambia; la frase decía más de lo que era cierto, así
+> que hemos añadido esta nota en lugar de corregirla en silencio.
+
 **Alguien tiene que pagar la inferencia.** La inferencia no es gratis y no se
 abarata por usuario a medida que creces: escala con el uso, al contrario que el
 almacenamiento, que cuesta menos por gigabyte cada año. Una empresa que añade

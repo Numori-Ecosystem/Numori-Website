@@ -27,6 +27,15 @@ shipping your notes to a server that can decrypt them, or shipping a model large
 enough to be useful onto your laptop. The first breaks the architecture. The
 second is a 4 GB download to save you reading your own shopping list.
 
+> **Clarification, 30 November 2026.** "A relay that holds no keys" is true of
+> Numori Notes' ordinary sync, which is end-to-end encrypted. It was not true of
+> collaborative notes, which this sentence also covered: real-time shared editing
+> goes through [Numori CRDT](/products/crdt), which today receives those notes
+> unencrypted. The public instance does not let its operators view them, but the
+> server could read them. Encrypting collaborative notes end to end is the plan.
+> The argument of this post is unchanged; the sentence said more than was true,
+> so we have added this note rather than quietly editing it.
+
 **Someone has to pay for the inference.** Inference is not free and it does not
 get cheaper per user as you grow — it scales with usage, unlike storage, which
 gets cheaper per gigabyte every year. A company that adds AI features to a

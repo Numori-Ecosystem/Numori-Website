@@ -8,6 +8,43 @@ deployed site, so changes land under **Unreleased** rather than versioned tags.
 
 ### Fixed
 
+- **Numori CRDT is no longer described as a zero-knowledge relay.** The product
+  page said it "relays encrypted changes … without ever holding a key" and that
+  it has "no view of your content". Collaborative documents in fact reach it
+  unencrypted today. The page now says so, says what the public instance does
+  about it (the admin interface cannot display content, published at
+  `/transparency`), and labels end-to-end encryption of collaborative documents
+  as planned rather than shipped. English and Spanish.
+- **Encryption claims elsewhere brought in line.** The pricing lists said
+  "End-to-end encryption throughout" and "on everything"; they now name
+  real-time collaboration as the current exception. Numori Sheets no longer
+  claims "encrypted documents" or an "encrypted sync layer" it does not have.
+- **Dated clarification on "Why there will never be AI in Numori".** Its line
+  about "a relay that holds no keys" is true of Notes' ordinary sync but not of
+  collaborative notes. A note explains this instead of the sentence being
+  quietly edited.
+
+### Added
+
+- **UI manual: the eleven Numori UI 0.5.0 components** — `UiAppShell`,
+  `UiSidebar`, `UiSidebarGroup`, `UiSidebarItem`, `UiPageHeader`, `UiTabs`,
+  `UiStatCard`, `UiEmptyState`, `UiDescriptionList`, `UiPagination` and
+  `UiCopyField` — in a new "Application & dashboard" category, plus `UiTable`'s
+  sorting, loading and empty states and `UiFormField`'s `for` prop.
+- The comparison-table example no longer lists "Sync: End-to-end encrypted" as a
+  blanket claim; it compares server licences instead.
+
+### Changed
+
+- **Upgraded to Numori UI 0.5.0** (dependency now `"numori-ui": "^0.5.0"`). A
+  drop-in upgrade with no breaking changes. The icons the new components draw
+  internally (the shell's menu button, table sort arrows, pagination chevrons,
+  stat-card trends, the copy field's reveal toggle) are added to the client icon
+  bundle so the live previews render them on the static deploy. Stale version
+  references in the README and Dockerfile updated.
+
+### Fixed
+
 - **UI manual code samples are now syntax-highlighted.** `CodePreview` rendered
   its source as plain text; it now highlights with Shiki (a dual light/dark theme
   switched under the `.dark` class). Highlighting runs once at prerender time and

@@ -57,7 +57,7 @@ export default defineNuxtConfig({
   numoriUi: {
     prefix: 'Ui',
     // Delegate icon rendering to @nuxt/icon: the design system only bundles the
-    // ~36 MDI glyphs its own components need, and a marketing site needs far more.
+    // few dozen MDI glyphs its own components need, and a marketing site needs far more.
     icons: {
       component: 'Icon',
     },
@@ -113,7 +113,10 @@ export default defineNuxtConfig({
       includeCustomCollections: true,
       // The scanner only sees this app's own source, not node_modules, so the
       // glyphs that live *inside* numori-ui components (their loading spinner,
-      // copy button, comparison ticks, theme toggle) are listed explicitly.
+      // copy button, comparison ticks, theme toggle, the shell's menu button,
+      // table sort arrows, pagination chevrons, stat-card trends, the copy
+      // field's reveal toggle, the empty state's default icon) are listed
+      // explicitly.
       // Without this they render server-side but would be missing from the
       // live component previews, which mount on the client. `previewIcons` adds
       // every icon the manual's examples reference (see the note above).
@@ -126,6 +129,18 @@ export default defineNuxtConfig({
         'mdi:weather-sunny',
         'mdi:weather-night',
         'mdi:close',
+        'mdi:menu',
+        'mdi:chevron-left',
+        'mdi:chevron-right',
+        'mdi:arrow-up',
+        'mdi:arrow-down',
+        'mdi:unfold-more-horizontal',
+        'mdi:inbox-outline',
+        'mdi:trending-up',
+        'mdi:trending-down',
+        'mdi:trending-neutral',
+        'mdi:eye-outline',
+        'mdi:eye-off-outline',
         ...previewIcons,
       ],
     },

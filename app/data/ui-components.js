@@ -35,6 +35,11 @@ export const UI_COMPONENT_CATEGORIES = [
     title: 'Layout & display',
     description: 'Structure and presentational primitives.',
   },
+  {
+    key: 'application',
+    title: 'Application & dashboard',
+    description: 'The frame of an app and the pieces admin screens are made of.',
+  },
 ]
 
 /**
@@ -1142,7 +1147,7 @@ export const uiComponents = [
     icon: 'mdi:form-select',
     summary: 'Label, hint and error wrapper for a control.',
     description:
-      'Wraps a form control with a label, an optional hint and an error message, and marks the field optional when asked. Place any input in its default slot.',
+      'Wraps a form control with a label, an optional hint and an error message, and marks the field optional when asked. Place any input in its default slot. The label, hint and error are linked to Numori UI controls, so clicking the label focuses the control and screen readers announce all three.',
     props: [
       { name: 'label', type: 'string', default: "''", values: null, description: 'Field label.' },
       {
@@ -1172,6 +1177,14 @@ export const uiComponents = [
         default: 'false',
         values: null,
         description: 'Lay the label beside the control.',
+      },
+      {
+        name: 'for',
+        type: 'string',
+        default: "''",
+        values: null,
+        description:
+          'Id of the control the label points at. Leave empty for UiInput, UiSelect, UiToggle, UiCheckbox and UiSegmented, which pick up a generated id (with aria-describedby for the hint and error) automatically.',
       },
     ],
     events: [],
@@ -3341,7 +3354,7 @@ export const uiComponents = [
     name: 'UiTable',
     category: 'display',
     icon: 'mdi:table',
-    summary: 'A data table with a built-in comparison mode.',
+    summary: 'A data table with sorting, empty and loading states, and a comparison mode.',
     description:
       'A general, accessible data table driven by columns and rows: each column names a key, and each row is an object keyed by those keys. It renders a real <table> (caption, scope headers) that scrolls horizontally on narrow screens rather than crushing its columns. Comparison is a configuration rather than a separate component — mark the label column header, give the featured column highlight, and hand each value column an icon — which reproduces the old comparison table. The #cell scoped slot takes over any cell.',
     props: [
@@ -3383,11 +3396,66 @@ export const uiComponents = [
         values: null,
         description: 'Row field used as the v-for key; falls back to the row index.',
       },
+      {
+        name: 'sortKey',
+        type: 'string',
+        default: "''",
+        values: null,
+        description:
+          'Key of the sorted column. Sorting is controlled: mark columns sortable and reorder rows yourself on the sort event.',
+      },
+      {
+        name: 'sortDirection',
+        type: 'string',
+        default: "'asc'",
+        values: ['asc', 'desc'],
+        description: 'Direction of the current sort, reflected in aria-sort.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Show a spinner in place of rows, or dim existing rows while they refresh.',
+      },
+      {
+        name: 'loadingText',
+        type: 'string',
+        default: "'Loading'",
+        values: null,
+        description: 'Screen-reader text while loading.',
+      },
+      {
+        name: 'emptyText',
+        type: 'string',
+        default: "'Nothing to show'",
+        values: null,
+        description: 'Shown when rows is empty.',
+      },
+      {
+        name: 'clickableRows',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Make rows focusable and emit row-click on click or Enter.',
+      },
     ],
-    events: [],
+    events: [
+      {
+        name: 'sort',
+        payload: "{ key: string, direction: 'asc' | 'desc' }",
+        description: 'A sortable header was clicked.',
+      },
+      {
+        name: 'row-click',
+        payload: 'row',
+        description: 'A row was clicked or activated (clickableRows).',
+      },
+    ],
     slots: [
       { name: 'caption', description: 'Rich caption content (overrides the caption prop).' },
       { name: 'cell', description: 'Custom cell content. Scope: `{ row, column, value }`.' },
+      { name: 'empty', description: 'Content shown when there are no rows.' },
     ],
     examples: [
       {
@@ -3421,7 +3489,7 @@ export const uiComponents = [
   ]"
   :rows="[
     { key: 'oss', feature: 'Open source', numori: 'The whole ecosystem', usual: 'The client, sometimes' },
-    { key: 'sync', feature: 'Sync', numori: 'End-to-end encrypted', usual: 'Readable on the server' },
+    { key: 'licence', feature: 'Server licence', numori: 'AGPL-3.0, published', usual: 'Proprietary' },
     { key: 'ai', feature: 'AI training', numori: 'Never', usual: 'On by default' },
   ]"
 />`,
@@ -3447,6 +3515,848 @@ export const uiComponents = [
     <template v-else>{{ value }}</template>
   </template>
 </UiTable>`,
+      },
+      {
+        title: 'Sortable, with loading and empty states',
+        description:
+          'Sorting is controlled: the table reports the click, you supply rows in order. Toggle loading to see the refresh state.',
+        code: `<div class="space-y-3">
+  <UiTable
+    caption="Documents"
+    hide-caption
+    :columns="[
+      { key: 'id', label: 'Document', sortable: true },
+      { key: 'size', label: 'Size (KB)', align: 'right', sortable: true },
+    ]"
+    :rows="(state.dir === 'asc'
+      ? [{ key: 'a', id: 'notes-a', size: 4 }, { key: 'c', id: 'notes-c', size: 12 }, { key: 'b', id: 'notes-b', size: 48 }]
+      : [{ key: 'b', id: 'notes-b', size: 48 }, { key: 'c', id: 'notes-c', size: 12 }, { key: 'a', id: 'notes-a', size: 4 }])"
+    sort-key="size"
+    :sort-direction="state.dir || 'desc'"
+    :loading="!!state.loading"
+    clickable-rows
+    @sort="state.dir = $event.direction"
+  />
+  <UiTable caption="Empty" hide-caption :columns="[{ key: 'a', label: 'Document' }]" :rows="[]" empty-text="No documents yet." />
+  <UiButton size="sm" variant="outline" color="gray" @click="state.loading = !state.loading">Toggle loading</UiButton>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: 'app-shell',
+    base: 'AppShell',
+    name: 'UiAppShell',
+    category: 'application',
+    icon: 'mdi:page-layout-sidebar-left',
+    summary: 'Sidebar, sticky top bar and content area for an application.',
+    description:
+      'The page frame for an app. From the lg breakpoint the sidebar is pinned beside the content; below it, it becomes an off-canvas drawer opened by a menu button the shell adds to the top bar, closed by the backdrop, by Escape or by choosing a UiSidebarItem. While the drawer is closed the sidebar is inert, so keyboard users do not tab into links they cannot see. A skip link to the content is the first tab stop.',
+    props: [
+      {
+        name: 'open',
+        type: 'boolean',
+        default: 'undefined',
+        values: null,
+        description:
+          'Drawer state on small screens, for v-model:open. Leave unset to let the shell manage it.',
+      },
+      {
+        name: 'sidebarWidth',
+        type: 'string',
+        default: "'md'",
+        values: ['sm', 'md', 'lg'],
+        description: 'Sidebar width.',
+      },
+      {
+        name: 'maxWidth',
+        type: 'string',
+        default: "'7xl'",
+        values: ['none', '4xl', '5xl', '6xl', '7xl'],
+        description: 'Maximum width of the content column.',
+      },
+      {
+        name: 'padded',
+        type: 'boolean',
+        default: 'true',
+        values: null,
+        description: 'Pad the content area. Turn off for full-bleed pages.',
+      },
+      {
+        name: 'menuLabel',
+        type: 'string',
+        default: "'Open navigation'",
+        values: null,
+        description: 'Accessible label of the menu button.',
+      },
+      {
+        name: 'skipLabel',
+        type: 'string',
+        default: "'Skip to content'",
+        values: null,
+        description: 'Text of the skip link, visible only when focused.',
+      },
+    ],
+    events: [
+      { name: 'update:open', payload: 'boolean', description: 'The drawer opened or closed.' },
+    ],
+    slots: [
+      { name: 'sidebar', description: 'Sidebar content, usually a UiSidebar. Scope: `{ close }`.' },
+      {
+        name: 'header',
+        description: 'Top bar content beside the menu button. Scope: `{ toggle, open }`.',
+      },
+      { name: 'default', description: 'Page content.' },
+      { name: 'footer', description: 'Optional footer below the content.' },
+    ],
+    examples: [
+      {
+        title: 'A complete shell',
+        description:
+          'Contained in a box here; in an app it fills the viewport. Narrow the window to see the drawer.',
+        code: `<div class="h-96 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800 [transform:translateZ(0)]">
+  <UiAppShell max-width="none">
+    <template #sidebar>
+      <UiSidebar label="Demo">
+        <template #header><strong class="text-sm">Numori CRDT</strong></template>
+        <UiSidebarItem icon="mdi:view-grid" :active="(state.nav || 'apps') === 'home'" @click="state.nav = 'home'">Dashboard</UiSidebarItem>
+        <UiSidebarGroup label="Manage">
+          <UiSidebarItem icon="mdi:sync" :badge="3" :active="(state.nav || 'apps') === 'apps'" @click="state.nav = 'apps'">Apps</UiSidebarItem>
+          <UiSidebarItem icon="mdi:account-group" :active="state.nav === 'users'" @click="state.nav = 'users'">Users</UiSidebarItem>
+        </UiSidebarGroup>
+      </UiSidebar>
+    </template>
+    <template #header><span class="text-sm text-gray-500">Top bar</span></template>
+    <UiPageHeader title="Apps" description="Every application that syncs through this service." />
+  </UiAppShell>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: 'sidebar',
+    base: 'Sidebar',
+    name: 'UiSidebar',
+    category: 'application',
+    icon: 'mdi:dock-left',
+    summary: 'Vertical navigation with a brand header and pinned footer.',
+    description:
+      'A labelled <nav> landmark that fills the height of its container: a header the same height as the shell’s top bar, a scrolling list of items and groups, and a pinned footer for the account or version. Usually placed in UiAppShell’s #sidebar slot.',
+    props: [
+      {
+        name: 'label',
+        type: 'string',
+        default: "'Main'",
+        values: null,
+        description:
+          'Accessible name of the navigation landmark. Give each nav on a page a distinct one.',
+      },
+    ],
+    events: [],
+    slots: [
+      { name: 'default', description: 'UiSidebarItem and UiSidebarGroup children.' },
+      { name: 'header', description: 'Brand area at the top.' },
+      { name: 'footer', description: 'Pinned content at the bottom.' },
+    ],
+    examples: [
+      {
+        title: 'Header, items and footer',
+        description: 'Shown at a fixed height so the pinned footer is visible.',
+        code: `<div class="h-80 w-64 rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+  <UiSidebar label="Example">
+    <template #header><strong class="text-sm">Acme</strong></template>
+    <UiSidebarItem icon="mdi:view-grid" active>Overview</UiSidebarItem>
+    <UiSidebarItem icon="mdi:account-group">Members</UiSidebarItem>
+    <template #footer><p class="px-3 text-xs text-gray-500">Signed in as ada</p></template>
+  </UiSidebar>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: 'sidebar-group',
+    base: 'SidebarGroup',
+    name: 'UiSidebarGroup',
+    category: 'application',
+    icon: 'mdi:format-list-group',
+    summary: 'A labelled section of a sidebar.',
+    description:
+      'Groups related UiSidebarItems under a small uppercase heading, which is also the group’s accessible name.',
+    props: [
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Heading shown above the items.',
+      },
+    ],
+    events: [],
+    slots: [{ name: 'default', description: 'The group’s items.' }],
+    examples: [
+      {
+        title: 'Two groups',
+        description: 'Groups add spacing and a heading between sets of items.',
+        code: `<div class="w-64 space-y-1">
+  <UiSidebarGroup label="Manage">
+    <UiSidebarItem icon="mdi:sync">Apps</UiSidebarItem>
+    <UiSidebarItem icon="mdi:account-group">Users</UiSidebarItem>
+  </UiSidebarGroup>
+  <UiSidebarGroup label="Service">
+    <UiSidebarItem icon="mdi:cog-outline">Settings</UiSidebarItem>
+  </UiSidebarGroup>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: 'sidebar-item',
+    base: 'SidebarItem',
+    name: 'UiSidebarItem',
+    category: 'application',
+    icon: 'mdi:menu-right',
+    summary: 'One router-agnostic navigation entry.',
+    description:
+      'Renders through a globally registered RouterLink when given `to` (or any component via `tag`, such as NuxtLink), as an anchor with `href`, and as a button otherwise. `active` marks the current page and sets aria-current; the item never inspects the route, so any router works. Inside UiAppShell, choosing an item closes the mobile drawer.',
+    props: [
+      {
+        name: 'tag',
+        type: 'string',
+        default: "''",
+        values: null,
+        description:
+          'Element or component to render. Defaults to RouterLink with to, a with href, button otherwise.',
+      },
+      {
+        name: 'to',
+        type: 'string | object',
+        default: 'undefined',
+        values: null,
+        description: 'Router location.',
+      },
+      {
+        name: 'href',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Plain link target.',
+      },
+      {
+        name: 'icon',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'MDI icon before the label.',
+      },
+      {
+        name: 'active',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Mark as the current page.',
+      },
+      {
+        name: 'badge',
+        type: 'string | number',
+        default: "''",
+        values: null,
+        description: 'Count or short label at the end of the row.',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Dim and ignore clicks.',
+      },
+    ],
+    events: [{ name: 'click', payload: 'MouseEvent', description: 'The item was chosen.' }],
+    slots: [
+      { name: 'default', description: 'Label.' },
+      { name: 'suffix', description: 'Trailing content, replacing the badge.' },
+    ],
+    examples: [
+      {
+        title: 'States',
+        description: 'Active, with a badge, and disabled.',
+        code: `<div class="w-64 space-y-0.5">
+  <UiSidebarItem icon="mdi:view-grid" active>Dashboard</UiSidebarItem>
+  <UiSidebarItem icon="mdi:sync" :badge="12">Apps</UiSidebarItem>
+  <UiSidebarItem icon="mdi:lock" disabled>Locked</UiSidebarItem>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: 'page-header',
+    base: 'PageHeader',
+    name: 'UiPageHeader',
+    category: 'application',
+    icon: 'mdi:page-layout-header',
+    summary: 'Title, badges, description and actions at the top of a page.',
+    description:
+      'The title block of an application page. Actions sit to the right on wide screens and wrap below the title on narrow ones. The heading is an h1 by default; lower it with `level` inside a section that already has one.',
+    props: [
+      { name: 'title', type: 'string', default: "''", values: null, description: 'Page title.' },
+      {
+        name: 'description',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'One line explaining the page.',
+      },
+      {
+        name: 'level',
+        type: 'number',
+        default: '1',
+        values: ['1', '2', '3'],
+        description: 'Heading level of the title.',
+      },
+      {
+        name: 'bordered',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Draw a rule below the header.',
+      },
+    ],
+    events: [],
+    slots: [
+      { name: 'title', description: 'Rich title content.' },
+      { name: 'meta', description: 'Inline content after the title, such as badges.' },
+      { name: 'description', description: 'Rich description.' },
+      { name: 'breadcrumb', description: 'Content above the title, usually a UiBreadcrumb.' },
+      { name: 'actions', description: 'Buttons for the page’s primary actions.' },
+    ],
+    examples: [
+      {
+        title: 'With breadcrumb, badge and an action',
+        description: 'The common shape of a detail page.',
+        code: `<UiPageHeader title="Numori Notes" description="Collaborative notes." :level="2" bordered>
+  <template #breadcrumb><UiBreadcrumb :items="[{ label: 'Apps', href: '#' }, { label: 'notes' }]" /></template>
+  <template #meta><UiBadge color="green">Active</UiBadge></template>
+  <template #actions><UiButton size="sm" variant="outline" color="gray">Refresh</UiButton></template>
+</UiPageHeader>`,
+      },
+    ],
+  },
+  {
+    slug: 'tabs',
+    base: 'Tabs',
+    name: 'UiTabs',
+    category: 'application',
+    icon: 'mdi:tab',
+    summary: 'Accessible tabs with keyboard navigation.',
+    description:
+      'The WAI-ARIA tabs pattern: tablist, tab and tabpanel roles, a single tab stop, and arrow keys, Home and End to move between tabs, skipping disabled ones. The panel renders the default slot with the active value; set `:panel="false"` when the tabs only navigate and the content is rendered elsewhere, for example by a router.',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Value of the active tab.',
+      },
+      {
+        name: 'tabs',
+        type: 'array',
+        default: '—',
+        required: true,
+        values: null,
+        description: 'Tabs, each `{ value, label, icon?, badge?, disabled? }`.',
+      },
+      {
+        name: 'ariaLabel',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Accessible name of the tab list.',
+      },
+      {
+        name: 'variant',
+        type: 'string',
+        default: "'line'",
+        values: ['line', 'pill'],
+        description: 'Visual style.',
+      },
+      {
+        name: 'panel',
+        type: 'boolean',
+        default: 'true',
+        values: null,
+        description: 'Render a tabpanel holding the default slot.',
+      },
+      {
+        name: 'panelClass',
+        type: 'string',
+        default: "'pt-6'",
+        values: null,
+        description: 'Classes for the panel.',
+      },
+    ],
+    events: [
+      { name: 'update:modelValue', payload: 'string', description: 'The selected tab’s value.' },
+    ],
+    slots: [{ name: 'default', description: 'Panel content. Scope: `{ active }`.' }],
+    examples: [
+      {
+        title: 'Line tabs',
+        description: 'Focus a tab and use the arrow keys. The disabled tab is skipped.',
+        code: `<UiTabs
+  :model-value="state.tab || 'overview'"
+  aria-label="App sections"
+  :tabs="[
+    { value: 'overview', label: 'Overview', icon: 'mdi:view-grid' },
+    { value: 'keys', label: 'Keys', badge: 2 },
+    { value: 'off', label: 'Unavailable', disabled: true },
+    { value: 'danger', label: 'Danger zone' },
+  ]"
+  @update:model-value="state.tab = $event"
+>
+  <template #default="{ active }">
+    <p class="text-sm text-gray-500">Showing: {{ active }}</p>
+  </template>
+</UiTabs>`,
+      },
+      {
+        title: 'Pill tabs as a switch',
+        description: 'No panel: the tabs drive something else on the page.',
+        code: `<UiTabs
+  variant="pill"
+  :panel="false"
+  :model-value="state.period || 'week'"
+  :tabs="[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }]"
+  @update:model-value="state.period = $event"
+/>`,
+      },
+    ],
+  },
+  {
+    slug: 'stat-card',
+    base: 'StatCard',
+    name: 'UiStatCard',
+    category: 'application',
+    icon: 'mdi:card-text-outline',
+    summary: 'One headline number for a dashboard.',
+    description:
+      'Label, value, an optional tinted icon, a trend delta and a hint, on a UiCard. While loading, a placeholder of the same height keeps a grid of cards from jumping. The delta is green going up and red going down unless deltaColor says otherwise, for metrics where up is bad.',
+    props: [
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'What the number measures.',
+      },
+      {
+        name: 'value',
+        type: 'string | number',
+        default: "''",
+        values: null,
+        description: 'The number.',
+      },
+      { name: 'hint', type: 'string', default: "''", values: null, description: 'Secondary line.' },
+      {
+        name: 'icon',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'MDI icon in a tinted tile.',
+      },
+      {
+        name: 'color',
+        type: 'string',
+        default: "'primary'",
+        values: ['primary', 'success', 'warning', 'error', 'gray'],
+        description: 'Icon tile tint.',
+      },
+      {
+        name: 'delta',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Change to show, e.g. "+12%".',
+      },
+      {
+        name: 'trend',
+        type: 'string',
+        default: "'flat'",
+        values: ['up', 'down', 'flat'],
+        description: 'Direction of the change.',
+      },
+      {
+        name: 'deltaColor',
+        type: 'string',
+        default: "'auto'",
+        values: ['auto', 'green', 'red', 'gray'],
+        description: 'Delta colour; auto follows the trend.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Show a placeholder.',
+      },
+    ],
+    events: [],
+    slots: [
+      { name: 'value', description: 'Rich value content.' },
+      { name: 'default', description: 'Extra content in the footer line.' },
+    ],
+    examples: [
+      {
+        title: 'A row of stats',
+        description: 'Including an up-is-bad metric and a loading card.',
+        code: `<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <UiStatCard label="Connections" :value="128" icon="mdi:sync" delta="+12" trend="up" hint="vs. an hour ago" />
+  <UiStatCard label="Documents" value="4,210" icon="mdi:note-text-outline" color="success" />
+  <UiStatCard label="Denials" :value="3" icon="mdi:shield-lock-outline" color="error" delta="+2" trend="up" delta-color="red" />
+  <UiStatCard label="Loading" :value="0" loading />
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: 'empty-state',
+    base: 'EmptyState',
+    name: 'UiEmptyState',
+    category: 'application',
+    icon: 'mdi:inbox-outline',
+    summary: 'What a list shows when there is nothing in it yet.',
+    description:
+      'An icon, a short title, one line of explanation and the action that fixes it. Say why it is empty and what to do next, not only that it is empty.',
+    props: [
+      {
+        name: 'title',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Short statement of the state.',
+      },
+      {
+        name: 'description',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Why, or what to do.',
+      },
+      {
+        name: 'icon',
+        type: 'string',
+        default: "'mdi:inbox-outline'",
+        values: null,
+        description: 'MDI icon.',
+      },
+      {
+        name: 'compact',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Tighter padding, for cards and tables.',
+      },
+      {
+        name: 'bordered',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Dashed outline.',
+      },
+      {
+        name: 'headingTag',
+        type: 'string',
+        default: "'h3'",
+        values: ['h2', 'h3', 'h4', 'p'],
+        description: 'Element used for the title.',
+      },
+    ],
+    events: [],
+    slots: [
+      { name: 'default', description: 'Actions.' },
+      { name: 'icon', description: 'Custom icon content.' },
+      { name: 'description', description: 'Rich description.' },
+    ],
+    examples: [
+      {
+        title: 'With an action',
+        description: 'Standalone on a page, with a dashed outline.',
+        code: `<UiEmptyState
+  bordered
+  icon="mdi:sync"
+  title="No apps yet"
+  description="Register an app to give its clients a place to sync."
+>
+  <UiButton size="sm">New app</UiButton>
+</UiEmptyState>`,
+      },
+    ],
+  },
+  {
+    slug: 'description-list',
+    base: 'DescriptionList',
+    name: 'UiDescriptionList',
+    category: 'application',
+    icon: 'mdi:format-list-text',
+    summary: 'Label and value pairs as a real <dl>.',
+    description:
+      'For a record’s details or a service’s settings. Inline (label beside value), stacked, or a two-column grid. Empty values render emptyText, so a missing setting reads as deliberate. The #value slot renders badges, links or copy fields.',
+    props: [
+      {
+        name: 'items',
+        type: 'array',
+        default: '—',
+        required: true,
+        values: null,
+        description: 'Pairs, each `{ label, value, key?, hint?, mono? }`.',
+      },
+      {
+        name: 'layout',
+        type: 'string',
+        default: "'inline'",
+        values: ['inline', 'stacked', 'grid'],
+        description: 'Arrangement of each pair.',
+      },
+      {
+        name: 'divided',
+        type: 'boolean',
+        default: 'true',
+        values: null,
+        description: 'Dividers between rows.',
+      },
+      {
+        name: 'emptyText',
+        type: 'string',
+        default: "'—'",
+        values: null,
+        description: 'Shown in place of an empty value.',
+      },
+    ],
+    events: [],
+    slots: [{ name: 'value', description: 'Custom value content. Scope: `{ item, value }`.' }],
+    examples: [
+      {
+        title: 'Settings with a custom value',
+        description: 'Monospace for ids, a hint under a label, and a badge through the slot.',
+        code: `<UiDescriptionList
+  :items="[
+    { label: 'App id', value: 'notes', mono: true },
+    { key: 'status', label: 'Status', value: 'Active' },
+    { label: 'Audience', value: null, hint: 'Optional app/aud claim' },
+  ]"
+>
+  <template #value="{ item, value }">
+    <UiBadge v-if="item.key === 'status'" color="green">{{ value }}</UiBadge>
+    <template v-else>{{ value ?? '—' }}</template>
+  </template>
+</UiDescriptionList>`,
+      },
+    ],
+  },
+  {
+    slug: 'pagination',
+    base: 'Pagination',
+    name: 'UiPagination',
+    category: 'application',
+    icon: 'mdi:page-next-outline',
+    summary: 'Page controls with a "21–40 of 134" summary.',
+    description:
+      'Shows the first and last page, the current page and its neighbours, collapsing the rest into gaps, so the control stays the same width however many pages there are. Bind v-model:page; every label is a prop for localisation.',
+    props: [
+      {
+        name: 'page',
+        type: 'number',
+        default: '1',
+        values: null,
+        description: 'Current page, 1-based.',
+      },
+      {
+        name: 'pageSize',
+        type: 'number',
+        default: '20',
+        values: null,
+        description: 'Items per page.',
+      },
+      {
+        name: 'total',
+        type: 'number',
+        default: '—',
+        required: true,
+        values: null,
+        description: 'Total items.',
+      },
+      {
+        name: 'siblings',
+        type: 'number',
+        default: '1',
+        values: null,
+        description: 'Pages shown either side of the current one.',
+      },
+      {
+        name: 'showSummary',
+        type: 'boolean',
+        default: 'true',
+        values: null,
+        description: 'Show the summary text.',
+      },
+      {
+        name: 'formatSummary',
+        type: 'function',
+        default: 'from–to of total',
+        values: null,
+        description: 'Builds the summary text.',
+      },
+      {
+        name: 'formatPageLabel',
+        type: 'function',
+        default: "'Page n'",
+        values: null,
+        description: 'Accessible label per page.',
+      },
+      {
+        name: 'previousLabel',
+        type: 'string',
+        default: "'Previous page'",
+        values: null,
+        description: 'Previous button label.',
+      },
+      {
+        name: 'nextLabel',
+        type: 'string',
+        default: "'Next page'",
+        values: null,
+        description: 'Next button label.',
+      },
+      {
+        name: 'ariaLabel',
+        type: 'string',
+        default: "'Pagination'",
+        values: null,
+        description: 'Landmark name.',
+      },
+    ],
+    events: [{ name: 'update:page', payload: 'number', description: 'The requested page.' }],
+    slots: [],
+    examples: [
+      {
+        title: 'Many pages',
+        description: 'Click through; the gaps move with the current page.',
+        code: `<UiPagination :page="state.page || 5" :page-size="20" :total="534" @update:page="state.page = $event" />`,
+      },
+    ],
+  },
+  {
+    slug: 'copy-field',
+    base: 'CopyField',
+    name: 'UiCopyField',
+    category: 'application',
+    icon: 'mdi:content-copy',
+    summary: 'A read-only value with a copy button, and masking for secrets.',
+    description:
+      'For connect URLs, ids, API keys and generated secrets. With `secret` the value is masked until revealed, and the real text is not in the page while masked, so a screen share does not leak it. Copying works either way.',
+    props: [
+      {
+        name: 'value',
+        type: 'string',
+        default: '—',
+        required: true,
+        values: null,
+        description: 'The text to show and copy.',
+      },
+      {
+        name: 'secret',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Mask until revealed.',
+      },
+      {
+        name: 'revealed',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'For v-model:revealed.',
+      },
+      {
+        name: 'mono',
+        type: 'boolean',
+        default: 'true',
+        values: null,
+        description: 'Monospace text.',
+      },
+      {
+        name: 'wrap',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Wrap long values.',
+      },
+      {
+        name: 'size',
+        type: 'string',
+        default: "'md'",
+        values: ['sm', 'md'],
+        description: 'Control size.',
+      },
+      {
+        name: 'showCopyText',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Show the copy label beside the icon.',
+      },
+      {
+        name: 'copyLabel',
+        type: 'string',
+        default: "'Copy'",
+        values: null,
+        description: 'Copy button label.',
+      },
+      {
+        name: 'copiedLabel',
+        type: 'string',
+        default: "'Copied'",
+        values: null,
+        description: 'Label after copying.',
+      },
+      {
+        name: 'revealLabel',
+        type: 'string',
+        default: "'Reveal'",
+        values: null,
+        description: 'Reveal button label.',
+      },
+      {
+        name: 'hideLabel',
+        type: 'string',
+        default: "'Hide'",
+        values: null,
+        description: 'Hide button label.',
+      },
+      {
+        name: 'hiddenLabel',
+        type: 'string',
+        default: "'Hidden value'",
+        values: null,
+        description: 'Read in place of a masked value.',
+      },
+    ],
+    events: [
+      { name: 'copy', payload: 'string', description: 'The value was copied.' },
+      {
+        name: 'update:revealed',
+        payload: 'boolean',
+        description: 'The secret was revealed or hidden.',
+      },
+    ],
+    slots: [],
+    examples: [
+      {
+        title: 'A URL and a secret',
+        description: 'The secret is masked until you press the eye.',
+        code: `<div class="max-w-md space-y-3">
+  <UiCopyField value="wss://crdt.example.com/notes" />
+  <UiCopyField value="7f3c9a0e1b2d4c5f6a7b8c9d0e1f2a3b" secret show-copy-text />
+</div>`,
       },
     ],
   },

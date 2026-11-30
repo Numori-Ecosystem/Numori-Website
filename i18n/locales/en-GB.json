@@ -423,7 +423,7 @@
     },
     "sheets": {
       "tagline": "Spreadsheets without a copilot",
-      "summary": "A fast, collaborative spreadsheet with a familiar formula language, encrypted documents and no assistant guessing at your intent.",
+      "summary": "A fast, collaborative spreadsheet with a familiar formula language and no assistant guessing at your intent.",
       "perks": {
         "1": {
           "title": "Formulas you already know",
@@ -431,7 +431,7 @@
         },
         "2": {
           "title": "Collaboration without a middleman",
-          "body": "Real-time editing over the same encrypted sync layer the rest of the suite uses."
+          "body": "Real-time editing through Numori CRDT, the sync service the rest of the suite uses. Collaborative documents there are not end-to-end encrypted yet; encrypting them is the plan."
         },
         "3": {
           "title": "Quick on large sheets",
@@ -534,12 +534,12 @@
       }
     },
     "crdt": {
-      "tagline": "The sync layer, and it cannot read a thing",
-      "summary": "The conflict-free replication service every Numori app syncs through. It relays encrypted changes between your devices without ever holding a key.",
+      "tagline": "Real-time collaboration for Numori apps",
+      "summary": "The conflict-free replication service Numori apps use for real-time collaboration. Collaborative documents are not end-to-end encrypted yet, so the server holds them in readable form. Our public instance runs with content viewing switched off, and encrypting these documents end to end is the goal.",
       "perks": {
         "1": {
-          "title": "Zero-knowledge relay",
-          "body": "The server moves encrypted operations around. It has no keys and therefore no view of your content."
+          "title": "What it can see, stated plainly",
+          "body": "Collaborative documents reach the server unencrypted today. On the public Numori service the admin interface cannot display them; that setting is published at /transparency, and the code that enforces it is public under the AGPL. End-to-end encryption of collaborative documents is planned, not shipped."
         },
         "2": {
           "title": "Merges without losing edits",
@@ -551,7 +551,7 @@
         },
         "4": {
           "title": "Run your own",
-          "body": "A single container, documented configuration, and clients that will happily point at your server instead of ours."
+          "body": "A single container with an admin dashboard: add apps, rotate keys and see who is connected, from the browser. On your own server, whether administrators may view document content is your decision, and every view is logged."
         }
       }
     },
@@ -705,7 +705,7 @@
       "2": "Unlimited devices and unlimited sync",
       "3": "Uptime monitoring and an update dashboard, included",
       "4": "Complete version history, kept indefinitely",
-      "5": "End-to-end encryption throughout",
+      "5": "End-to-end encrypted sync, with real-time collaboration the exception for now",
       "6": "Full export in open formats, whenever you like",
       "7": "Sharing, collaboration and offline use",
       "8": "Direct email support, identical at every price",
@@ -733,7 +733,7 @@
       "features": {
         "1": "Every app that runs on your device, in full",
         "2": "Hosted sync across unlimited devices",
-        "3": "End-to-end encryption on everything",
+        "3": "End-to-end encrypted sync, with real-time collaboration the exception for now",
         "4": "Full export in open formats",
         "5": "Documentation and the community forum",
         "6": "No expiry, no card, no nagging"
