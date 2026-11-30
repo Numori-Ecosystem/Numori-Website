@@ -1,4 +1,10 @@
-import { CATEGORIES, STATUSES, products as catalogue, findProduct, repoUrl } from '~/data/products'
+import {
+  STATUSES,
+  USABLE_STATUSES,
+  products as catalogue,
+  findProduct,
+  repoUrl,
+} from '~/data/products'
 
 /**
  * Joins the language-independent product catalogue to the active locale's copy.
@@ -8,7 +14,7 @@ import { CATEGORIES, STATUSES, products as catalogue, findProduct, repoUrl } fro
  * never has to know the shape of a translation key.
  *
  * @example
- * const { featured, decorate, perksOf } = useProducts()
+ * const { usable, upcoming, decorate, perksOf } = useProducts()
  */
 export const useProducts = () => {
   const { t, te } = useI18n()
@@ -18,7 +24,8 @@ export const useProducts = () => {
    * Adds the translated strings and resolved links to a raw catalogue entry.
    *
    * @param {object} product Entry from the product catalogue.
-   * @returns {object} The entry plus `tagline`, `summary`, `to`, `repoUrl`, `statusLabel` and `statusHint`.
+   * @returns {object} The entry plus `tagline`, `summary`, `to`, `repoUrl`, `statusLabel`,
+   *   `statusHint` and, for products that have one, `screenshot` as `{ src, alt }`.
    */
   const decorate = (product) => ({
     ...product,
@@ -37,6 +44,12 @@ export const useProducts = () => {
     // `repo` stays the repository *name* (e.g. 'Numori-Notes'); the full URL is
     // a separate field so both are available without one shadowing the other.
     repoUrl: repoUrl(product),
+    // `src: null` is a placeholder; ProductScreenshot shows the description in
+    // its place. The same text becomes the alt text once a real image exists.
+    screenshot:
+      product.screenshot === undefined
+        ? undefined
+        : { src: product.screenshot, alt: t(`products.${product.slug}.screenshot`) },
   })
 
   /**
@@ -58,34 +71,27 @@ export const useProducts = () => {
   /** Every product, in catalogue order, with translations applied. */
   const all = computed(() => catalogue.map(decorate))
 
-  /** The subset shown on the home page. */
-  const featured = computed(() => all.value.filter((product) => product.featured))
+  /** Sorts most advanced first; `sort` is stable, so ties keep catalogue order. */
+  const rank = (product) => STATUSES.indexOf(product.status)
+  const byProgress = (a, b) => rank(a) - rank(b)
 
-  /** Categories paired with their products, skipping any that are empty. */
-  const grouped = computed(() =>
-    CATEGORIES.map((category) => ({
-      key: category,
-      title: t(`categories.${category}.title`),
-      description: t(`categories.${category}.description`),
-      products: all.value.filter((product) => product.category === category),
-    })).filter((group) => group.products.length > 0),
+  const isUsable = (product) => USABLE_STATUSES.includes(product.status)
+  const apps = computed(() => all.value.filter((product) => product.category === 'apps'))
+
+  /** Apps someone can use today. These lead the home page, the index and the menu. */
+  const usable = computed(() => apps.value.filter(isUsable).sort(byProgress))
+
+  /** Apps still being built or not started, most advanced first. */
+  const upcoming = computed(() =>
+    apps.value.filter((product) => !isUsable(product)).sort(byProgress),
   )
 
-  /** How many products are at each status, e.g. `{ alpha: 3, planned: 13, … }`. */
-  const statusCounts = Object.fromEntries(
-    STATUSES.map((status) => [
-      status,
-      catalogue.filter((product) => product.status === status).length,
-    ]),
-  )
-
-  /** Status keys with a translated label and a count, for the index filters. */
-  const statusOptions = computed(() =>
-    STATUSES.map((status) => ({
-      value: status,
-      label: t(`status.${status}`),
-      count: statusCounts[status],
-    })),
+  /**
+   * Platform services and developer building blocks, kept apart from the apps so
+   * someone looking for a notes app does not have to read past a CRDT server.
+   */
+  const forDevelopers = computed(() =>
+    all.value.filter((product) => product.category !== 'apps').sort(byProgress),
   )
 
   /**
@@ -110,25 +116,18 @@ export const useProducts = () => {
     const current = findProduct(slug)
     if (!current) return []
 
-    const rank = (product) => STATUSES.indexOf(product.status)
     const others = catalogue.filter((product) => product.slug !== slug)
     const sameCategory = others.filter((product) => product.category === current.category)
     const rest = others.filter((product) => product.category !== current.category)
 
-    return [
-      ...sameCategory.sort((a, b) => rank(a) - rank(b)),
-      ...rest.sort((a, b) => rank(a) - rank(b)),
-    ]
-      .slice(0, 3)
-      .map(decorate)
+    return [...sameCategory.sort(byProgress), ...rest.sort(byProgress)].slice(0, 3).map(decorate)
   }
 
   return {
     all,
-    featured,
-    grouped,
-    statusOptions,
-    statusCounts,
+    usable,
+    upcoming,
+    forDevelopers,
     total: catalogue.length,
     decorate,
     perksOf,

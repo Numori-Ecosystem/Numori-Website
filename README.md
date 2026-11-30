@@ -103,7 +103,7 @@ compose those primitives rather than hand-rolling markup:
 - `UiThemeToggle`, `UiCodeBlock` and `UiTable` are used directly. The first two
   began life here as `ThemeSwitcher` and `CodeBlock`; once they had earned their
   place they graduated into the design system, and the local copies were removed.
-  The home page's comparison uses `UiTable` in its comparison configuration (a
+  The About page's comparison uses `UiTable` in its comparison configuration (a
   row-header label column, one highlighted column, per-column tick/dash icons),
   which replaced the former `UiComparisonTable` in Numori UI 0.4.0. The header
   wires `UiThemeToggle` (stateless) to
@@ -172,10 +172,10 @@ Two steps, and the page builds itself.
   status: 'planned',              // alpha | preAlpha | development | planned
   access: 'local',                // local | account | infrastructure
   syncsWithAccount: true,         // does a free account add sync?
-  featured: false,                // show on the home page?
   platforms: ['web', 'android'],  // keys under `platforms.*` in the locales
   url: null,                      // live URL, or null when unshipped
   perks: 4,                       // how many perk entries you wrote
+  screenshot: null,               // optional: image path, or null for a placeholder
 }
 ```
 
@@ -195,7 +195,16 @@ Two steps, and the page builds itself.
 ```
 
 `/products/photos` and `/es-ES/products/photos` now exist, and the product appears
-in the index, the open-source table and the related-products grids.
+in the index, the header's products panel, the open-source table and the
+related-products grids. Apps at a usable status (`alpha`, `preAlpha`) are shown
+large on the home page and at the top of the index; the rest are listed under
+"Coming next". Platform and developer products have their own section.
+
+If the product has a `screenshot` field, add a `screenshot` string beside its
+`summary` describing what the image shows. While the field is `null` the site
+renders a dashed placeholder with that description written in it; set it to a
+path under `public/` and the real image replaces it, with the description as alt
+text.
 
 The `perks` count is declared in the data rather than discovered from the
 messages on purpose: vue-i18n resolves a missing key to the key path itself, so
@@ -203,15 +212,15 @@ looping blindly would print `products.photos.perks.5.title` on the page. Run
 `npm run check:locales` and it will tell you exactly which keys you missed.
 
 Statuses run `alpha` → `preAlpha` → `development` → `planned`, most advanced
-first. That order drives the products-index filter and the ranking in
-`related()`, so it matters. `planned` means the repository exists but is empty:
+first. That order drives the sorting on the home page, the products index and
+the header panel, and the ranking in `related()`, so it matters. `planned` means the repository exists but is empty:
 the open-source page lists those apart from the table and leaves them out of its
 repository count, and their product pages say there is no code yet. Move a
 product to `development` with its first real commit.
 There is deliberately no `beta` or `stable` yet — adding one is a claim about
 quality, to be made when it is true rather than kept warm in an enum.
 
-The status counts in the products-index note come from the data as well, so
+The counts in the products-index subtitle come from the data as well, so
 changing a status never leaves the copy behind.
 
 A status hint written for apps ("exports work") can read oddly on a library or a
@@ -571,8 +580,9 @@ Treated as part of "finished", not a later pass:
   not a JavaScript dropdown.
 - The mobile menu is a disclosure with `aria-expanded` / `aria-controls`; Escape
   closes it and returns focus to the toggle.
-- Filters are `aria-pressed` toggle buttons with the result count in a polite live
-  region, so filtering is announced.
+- The header's products panel is a disclosure too, not an ARIA menu: its items
+  are links, so Tab moves through them. Escape, a click outside or tabbing away
+  closes it.
 - The FAQ uses native `<details>`, so keyboard support and find-in-page come from
   the browser.
 - Comparison and repository tables are real tables with `<caption>`,

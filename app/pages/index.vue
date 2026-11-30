@@ -7,7 +7,7 @@
         a scroll-linked reveal would never fire. Staggered delays let it assemble
         top-down instead of arriving all at once.
       -->
-      <div class="container-page py-20 text-center sm:py-28">
+      <div class="container-page py-16 text-center sm:py-24">
         <p
           class="mb-5 inline-flex animate-rise-sm items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-3 py-1 text-sm font-medium text-primary-700 dark:border-primary-400/30 dark:bg-primary-400/10 dark:text-primary-300"
         >
@@ -36,12 +36,65 @@
         <div
           class="mt-10 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:300ms]"
         >
-          <ButtonLink :to="localePath('/products')" size="lg">
-            {{ $t('home.hero.ctaPrimary') }}
-          </ButtonLink>
+          <!-- The quickest way to see what Numori is: open the app that is live. -->
+          <ExternalButton v-if="live" :href="live.url" size="lg">
+            {{ $t('home.hero.ctaPrimary', { name: live.name }) }}
+          </ExternalButton>
 
-          <ButtonLink :to="localePath('/about')" variant="outline" color="gray" size="lg">
+          <ButtonLink :to="localePath('/products')" variant="outline" color="gray" size="lg">
             {{ $t('home.hero.ctaSecondary') }}
+          </ButtonLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Use it today ──────────────────────────────────────── -->
+    <!--
+      Straight after the hero, because the apps are what people came to see. Only
+      apps someone can use today get the large treatment; the rest follow as a
+      compact list so nothing unbuilt looks as finished as something that runs.
+    -->
+    <section :aria-labelledby="ids.ready" class="container-page py-section">
+      <SectionHeading
+        :id="ids.ready"
+        class="reveal"
+        :title="$t('home.products.readyTitle')"
+        :subtitle="$t('home.products.readySubtitle')"
+      />
+
+      <div class="flex flex-col gap-16 sm:gap-20">
+        <ProductShowcase
+          v-for="(product, index) in usable"
+          :key="product.slug"
+          class="reveal"
+          :product="product"
+          :reverse="index % 2 === 1"
+        />
+      </div>
+    </section>
+
+    <!-- ─── Coming next ───────────────────────────────────────── -->
+    <section
+      :aria-labelledby="ids.next"
+      class="border-y border-gray-200 bg-gray-50 py-section dark:border-gray-800 dark:bg-gray-950"
+    >
+      <div class="container-page">
+        <SectionHeading
+          :id="ids.next"
+          class="reveal"
+          :title="$t('home.products.nextTitle')"
+          :subtitle="$t('home.products.nextSubtitle')"
+        />
+
+        <ul class="reveal-stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <li v-for="product in upcoming" :key="product.slug">
+            <ProductTile :product="product" />
+          </li>
+        </ul>
+
+        <div class="mt-10 text-center">
+          <ButtonLink :to="localePath('/products')" variant="outline" color="gray">
+            {{ $t('home.products.cta', { count: total }) }}
           </ButtonLink>
         </div>
       </div>
@@ -66,51 +119,6 @@
           />
         </li>
       </ul>
-    </section>
-
-    <!-- ─── Featured products ─────────────────────────────────── -->
-    <section
-      :aria-labelledby="ids.products"
-      class="border-y border-gray-200 bg-gray-50 py-section dark:border-gray-800 dark:bg-gray-950"
-    >
-      <div class="container-page">
-        <SectionHeading
-          :id="ids.products"
-          class="reveal"
-          :title="$t('home.products.title')"
-          :subtitle="$t('home.products.subtitle')"
-        />
-
-        <ul class="reveal-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <li v-for="product in featured" :key="product.slug">
-            <ProductCard :product="product" />
-          </li>
-        </ul>
-
-        <div class="mt-10 text-center">
-          <ButtonLink :to="localePath('/products')" variant="outline" color="gray">
-            {{ $t('home.products.cta', { count: total }) }}
-          </ButtonLink>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── Comparison ────────────────────────────────────────── -->
-    <section :aria-labelledby="ids.comparison" class="container-page py-section">
-      <SectionHeading
-        :id="ids.comparison"
-        class="reveal"
-        :title="$t('home.comparison.title')"
-        :subtitle="$t('home.comparison.subtitle')"
-      />
-
-      <UiTable
-        class="reveal"
-        :caption="$t('home.comparison.caption')"
-        hide-caption
-        :columns="comparisonColumns"
-        :rows="comparisonRows"
-      />
     </section>
 
     <!-- ─── Latest posts ──────────────────────────────────────── -->
@@ -185,13 +193,18 @@
 
 <script setup>
 /**
- * Home page: the pitch, the six commitments, the products we are furthest along
- * with, an honest comparison, and the latest writing.
+ * Home page: a short pitch with a direct way into the live app, the apps people
+ * can use today, what is coming next, the six commitments, and the latest
+ * writing. The comparison with a typical suite lives on the About page, so the
+ * products come before any argument.
  */
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { public: runtime } = useRuntimeConfig()
-const { featured, total } = useProducts()
+const { usable, upcoming, total } = useProducts()
+
+/** The first app with a live URL, for the hero button. */
+const live = computed(() => usable.value.find((product) => product.url))
 
 usePageSeo({
   title: t('home.meta.title'),
@@ -205,8 +218,8 @@ usePageSeo({
 const ids = {
   principles: useId(),
   donate: useId(),
-  products: useId(),
-  comparison: useId(),
+  ready: useId(),
+  next: useId(),
   blog: useId(),
 }
 
@@ -219,32 +232,6 @@ const principles = [
   { key: 'craft', icon: 'mdi:hammer-wrench' },
   { key: 'portable', icon: 'mdi:export-variant' },
 ]
-
-const COMPARISON_KEYS = ['source', 'ai', 'tracking', 'pricing', 'selfHosting', 'export']
-
-const comparisonColumns = computed(() => [
-  { key: 'feature', header: true },
-  {
-    key: 'primary',
-    label: t('home.comparison.columnNumori'),
-    highlight: true,
-    icon: 'mdi:check-circle',
-  },
-  {
-    key: 'secondary',
-    label: t('home.comparison.columnTypical'),
-    icon: 'mdi:minus-circle-outline',
-  },
-])
-
-const comparisonRows = computed(() =>
-  COMPARISON_KEYS.map((key) => ({
-    key,
-    feature: t(`home.comparison.rows.${key}.feature`),
-    primary: t(`home.comparison.rows.${key}.numori`),
-    secondary: t(`home.comparison.rows.${key}.typical`),
-  })),
-)
 
 const { data: posts } = await usePostList({ limit: 3 })
 </script>

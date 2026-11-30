@@ -12,6 +12,12 @@
   "nav": {
     "home": "Home",
     "products": "Products",
+    "menu": {
+      "useToday": "Use it today",
+      "comingNext": "Coming next",
+      "forDevelopers": "For developers",
+      "all": "All products and services"
+    },
     "pricing": "Pricing",
     "blog": "Blog",
     "about": "About",
@@ -31,6 +37,7 @@
     "viewSource": "View source",
     "viewOnGithub": "View on GitHub",
     "openApp": "Open the app",
+    "buildFromSource": "Build it from source",
     "seeAllProducts": "See all products",
     "seeAllPosts": "All posts",
     "backToProducts": "Back to products",
@@ -45,7 +52,8 @@
     "by": "By {author}",
     "opensInNewTab": "opens in a new tab",
     "loading": "Loading",
-    "aboutProduct": "About {name}"
+    "aboutProduct": "About {name}",
+    "imagePlaceholder": "Image placeholder"
   },
   "theme": {
     "label": "Theme",
@@ -66,8 +74,7 @@
     "alphaHint": "Usable today, and rough. Expect bugs, missing corners and the occasional breaking change. Your data is safe — exports work — but do not make it the only copy of anything yet.",
     "preAlphaHint": "Very early. It runs, but pieces are missing and things change without warning. Worth a look if you like watching software get built; not yet worth depending on.",
     "developmentHint": "Being built. Not ready to install yet — the repository is public so you can follow along, and the description below is our intent rather than a finished product.",
-    "plannedHint": "Not started yet. The repository is reserved and empty, and the description below is what we intend to build.",
-    "honestNote": "Nothing here is finished: {alpha} in alpha, {preAlpha} in pre-alpha, {development} being built and {planned} not started yet. Every card says which, and none of them says \"coming soon\" to mean \"we have not started\"."
+    "plannedHint": "Not started yet. The repository is reserved and empty, and the description below is what we intend to build."
   },
   "categories": {
     "label": "Category",
@@ -123,8 +130,8 @@
       "title": "Software that minds its own business",
       "subtitle": "Notes, mail, calendar, files, tasks and more. Built properly, priced fairly, and with no interest whatsoever in what you keep inside them.",
       "note": "No AI assistants. No tracking. No adverts. Not now, not later.",
-      "ctaPrimary": "Explore the products",
-      "ctaSecondary": "Read the manifesto"
+      "ctaPrimary": "Try {name}",
+      "ctaSecondary": "See everything we make"
     },
     "principles": {
       "title": "What we actually promise",
@@ -155,49 +162,11 @@
       }
     },
     "products": {
-      "title": "One ecosystem, not a bundle of acquisitions",
-      "subtitle": "Everything shares one account, one design system and one set of rules. Here are the pieces we are building first.",
+      "readyTitle": "Use it today",
+      "readySubtitle": "Early versions, rough in places and already useful.",
+      "nextTitle": "Coming next",
+      "nextSubtitle": "The rest of the family shares the same account, design and rules. Each one says how far along it is.",
       "cta": "See all {count} products and services"
-    },
-    "comparison": {
-      "title": "How this differs from the usual arrangement",
-      "subtitle": "A fair comparison against how a large privacy suite is typically put together, not against any one company.",
-      "caption": "Numori compared with a typical large privacy suite",
-      "columnFeature": "",
-      "columnNumori": "Numori",
-      "columnTypical": "The usual arrangement",
-      "rows": {
-        "source": {
-          "feature": "Open source",
-          "numori": "The entire ecosystem, clients and servers",
-          "typical": "Clients only, and often not all of them"
-        },
-        "ai": {
-          "feature": "AI features",
-          "numori": "None, as a matter of policy",
-          "typical": "Added yearly, usually on by default"
-        },
-        "tracking": {
-          "feature": "Tracking",
-          "numori": "None, including on this website",
-          "typical": "Product analytics and marketing pixels"
-        },
-        "pricing": {
-          "feature": "Pricing",
-          "numori": "One subscription, every product",
-          "typical": "Per-product tiers that add up quickly"
-        },
-        "selfHosting": {
-          "feature": "Self-hosting",
-          "numori": "Supported and documented",
-          "typical": "Enterprise plans, if at all"
-        },
-        "export": {
-          "feature": "Getting your data out",
-          "numori": "Open formats, one click, no support ticket",
-          "typical": "Partial exports in proprietary formats"
-        }
-      }
     },
     "blog": {
       "title": "From the blog",
@@ -223,12 +192,13 @@
     },
     "index": {
       "title": "Products and services",
-      "subtitle": "{count} pieces, one account, one set of rules. None of it is finished, and every card says exactly how far along it is.",
-      "filterLabel": "Filter by status",
-      "filterAll": "Everything",
-      "countAll": "Showing all {count} products",
-      "countFiltered": "Showing {count} of {total} products",
-      "empty": "Nothing matches that filter."
+      "subtitle": "{ready} apps you can try today and {upcoming} more on the way. They all share one account and one set of rules.",
+      "readyTitle": "Try it today",
+      "readyBody": "Early versions you can use now. Expect rough edges, and keep your own copy of anything important.",
+      "nextTitle": "On the way",
+      "nextBody": "Being built or not started yet. Each card says which.",
+      "devTitle": "For developers and self-hosters",
+      "devBody": "The services the apps run on and the building blocks they are made from. All open source, and free to run yourself."
     },
     "page": {
       "perks": "What makes it different",
@@ -246,6 +216,7 @@
     "notes": {
       "tagline": "Notes that do the maths for you",
       "summary": "A plain-text notepad with a natural-language calculator built into every line. Write \"48 GBP in EUR\" or \"12% of 340\" and the answer appears beside it, no separate calculator needed.",
+      "screenshot": "The Notes editor on a laptop. A list of notes runs down the left. The open note has lines such as \"48 GBP in EUR\" and \"12% of 340\", and each answer sits in a column to the right of its line.",
       "perks": {
         "1": {
           "title": "A calculator that reads English",
@@ -269,6 +240,7 @@
     "clips": {
       "tagline": "A clipboard with a memory and a filter",
       "summary": "A clipboard manager that keeps your history on your machine, recognises code and formats it properly, and refuses to record anything from the apps you tell it to ignore.",
+      "screenshot": "The Clips history window. A search box sits above a list of recent copies: a link, a paragraph of text and a code snippet shown with syntax highlighting. A side panel lists the apps Clips has been told to ignore.",
       "perks": {
         "1": {
           "title": "Nothing leaves the device by default",
@@ -938,6 +910,46 @@
         "body": "Every app exports everything, in formats other software can read, without a support ticket. If we have to trap you to keep you, we have already failed at the actual job."
       },
       "title": "The manifesto"
+    },
+    "comparison": {
+      "title": "How this differs from the usual arrangement",
+      "subtitle": "A fair comparison against how a large privacy suite is typically put together, not against any one company.",
+      "caption": "Numori compared with a typical large privacy suite",
+      "columnFeature": "",
+      "columnNumori": "Numori",
+      "columnTypical": "The usual arrangement",
+      "rows": {
+        "source": {
+          "feature": "Open source",
+          "numori": "The entire ecosystem, clients and servers",
+          "typical": "Clients only, and often not all of them"
+        },
+        "ai": {
+          "feature": "AI features",
+          "numori": "None, as a matter of policy",
+          "typical": "Added yearly, usually on by default"
+        },
+        "tracking": {
+          "feature": "Tracking",
+          "numori": "None, including on this website",
+          "typical": "Product analytics and marketing pixels"
+        },
+        "pricing": {
+          "feature": "Pricing",
+          "numori": "One subscription, every product",
+          "typical": "Per-product tiers that add up quickly"
+        },
+        "selfHosting": {
+          "feature": "Self-hosting",
+          "numori": "Supported and documented",
+          "typical": "Enterprise plans, if at all"
+        },
+        "export": {
+          "feature": "Getting your data out",
+          "numori": "Open formats, one click, no support ticket",
+          "typical": "Partial exports in proprietary formats"
+        }
+      }
     },
     "who": {
       "title": "Who is building it",

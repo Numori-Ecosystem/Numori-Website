@@ -6,6 +6,28 @@ deployed site, so changes land under **Unreleased** rather than versioned tags.
 
 ## [Unreleased]
 
+### Changed
+
+- **The products come first.** The home page now opens with a button straight
+  into Numori Notes, then shows the apps you can use today (Notes and Clips)
+  as large blocks with a screenshot and a direct way in, then lists everything
+  coming next as compact tiles. The six principles follow the products, and
+  the comparison table moved to the About page.
+- **The products page is grouped by what you can do** with each product: "Try
+  it today", "On the way", and "For developers and self-hosters". This
+  replaces the status filter, whose options were release stages, and the
+  notice above it, which repeated the site banner.
+- **"Products" in the header opens a panel** listing every product, so any of
+  them is one click from any page. On mobile, the usable apps are listed
+  under "Products" in the menu.
+- **Screenshot placeholders.** Notes and Clips show a dashed box describing the
+  screenshot that will go there. Setting `screenshot` in the catalogue to an
+  image path swaps in the real image, with the description as its alt text.
+- Product pages no longer repeat the status a third time in the sidebar; the
+  badge under the title and the notice in the main column remain.
+- The banner's "See what's ready" link now jumps to the "Try it today"
+  section.
+
 ### Fixed
 
 - **The open-source page no longer counts empty repositories as open

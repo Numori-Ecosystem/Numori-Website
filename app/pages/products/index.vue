@@ -3,118 +3,92 @@
     <PageHeader
       wash
       :title="$t('products.index.title')"
-      :subtitle="$t('products.index.subtitle', { count: total })"
-    >
-      <UiAlert color="gray" icon="mdi:information-outline" size="sm" class="mt-8 max-w-2xl">
-        {{ $t('status.honestNote', statusCounts) }}
-      </UiAlert>
-    </PageHeader>
+      :subtitle="
+        $t('products.index.subtitle', { ready: usable.length, upcoming: upcoming.length })
+      "
+    />
 
-    <div class="container-page py-12">
-      <!-- ─── Status filter ─────────────────────────────────────── -->
-      <div class="flex flex-wrap items-center gap-3">
-        <h2 :id="filterId" class="text-sm font-semibold text-gray-700 dark:text-gray-300">
-          {{ $t('products.index.filterLabel') }}
-        </h2>
-
-        <div role="group" :aria-labelledby="filterId" class="flex flex-wrap gap-2">
-          <button
-            v-for="option in filters"
-            :key="option.value ?? 'all'"
-            type="button"
-            :aria-pressed="active === option.value ? 'true' : 'false'"
-            class="rounded-full border px-3 py-1.5 text-sm font-medium transition-all duration-200 active:scale-95"
-            :class="
-              active === option.value
-                ? 'border-primary-500 bg-primary-500 text-white shadow-sm'
-                : 'border-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:border-gray-500 dark:hover:bg-gray-800'
-            "
-            @click="active = option.value"
-          >
-            {{ option.label }}
-            <span class="opacity-70">({{ option.count }})</span>
-          </button>
-        </div>
-      </div>
-
+    <div class="container-page flex flex-col gap-20 py-12 sm:py-16">
+      <!-- ─── Try it today ──────────────────────────────────────── -->
       <!--
-        Announces the result count after a filter change. Without it, pressing a
-        filter visibly changes the grid and says nothing to a screen-reader user.
+        A fixed id rather than useId(): the work-in-progress banner's "See what's
+        ready" link points straight here.
       -->
-      <p aria-live="polite" class="mt-4 text-sm text-gray-500 dark:text-gray-400">
-        {{ countLabel }}
-      </p>
+      <section aria-labelledby="ready">
+        <div class="reveal mb-10 max-w-2xl">
+          <h2 id="ready" class="text-2xl font-bold sm:text-3xl">
+            {{ $t('products.index.readyTitle') }}
+          </h2>
+          <p class="mt-2 text-gray-600 dark:text-gray-400">{{ $t('products.index.readyBody') }}</p>
+        </div>
 
-      <!-- ─── Grouped results ───────────────────────────────────── -->
-      <div v-if="visibleGroups.length" class="mt-10 flex flex-col gap-14">
-        <section v-for="group in visibleGroups" :key="group.key" :aria-labelledby="`group-${group.key}`">
-          <div class="reveal mb-6">
-            <h2 :id="`group-${group.key}`" class="text-xl font-bold">{{ group.title }}</h2>
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{{ group.description }}</p>
-          </div>
+        <div class="flex flex-col gap-16 sm:gap-20">
+          <ProductShowcase
+            v-for="(product, index) in usable"
+            :key="product.slug"
+            class="reveal"
+            :product="product"
+            :reverse="index % 2 === 1"
+          />
+        </div>
+      </section>
 
-          <ul class="reveal-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <li v-for="product in group.products" :key="product.slug">
-              <ProductCard :product="product" />
-            </li>
-          </ul>
-        </section>
-      </div>
+      <!-- ─── On the way ────────────────────────────────────────── -->
+      <section :aria-labelledby="ids.next">
+        <div class="reveal mb-6 max-w-2xl">
+          <h2 :id="ids.next" class="text-2xl font-bold">{{ $t('products.index.nextTitle') }}</h2>
+          <p class="mt-2 text-gray-600 dark:text-gray-400">{{ $t('products.index.nextBody') }}</p>
+        </div>
 
-      <p v-else class="mt-10 text-gray-600 dark:text-gray-400">
-        {{ $t('products.index.empty') }}
-      </p>
+        <ul class="reveal-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <li v-for="product in upcoming" :key="product.slug">
+            <ProductCard :product="product" compact />
+          </li>
+        </ul>
+      </section>
+
+      <!-- ─── For developers ────────────────────────────────────── -->
+      <section :aria-labelledby="ids.developers">
+        <div class="reveal mb-6 max-w-2xl">
+          <h2 :id="ids.developers" class="text-2xl font-bold">
+            {{ $t('products.index.devTitle') }}
+          </h2>
+          <p class="mt-2 text-gray-600 dark:text-gray-400">{{ $t('products.index.devBody') }}</p>
+        </div>
+
+        <ul class="reveal-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <li v-for="product in forDevelopers" :key="product.slug">
+            <ProductCard :product="product" compact />
+          </li>
+        </ul>
+      </section>
     </div>
   </div>
 </template>
 
 <script setup>
 /**
- * Products index: every product and service, grouped by category, with a
- * client-side status filter.
+ * Products index, ordered by what a visitor can do with each product.
  *
- * The filter is a group of toggle buttons carrying `aria-pressed` rather than a
- * set of links, because it narrows the current view instead of navigating. The
- * result count sits in a polite live region so the change is announced.
+ * Apps that can be used today come first, each with a screenshot and a direct
+ * way in. Apps still being built or not yet started follow as compact cards, and
+ * the platform services and developer libraries close the page in their own
+ * section, so someone looking for an app never has to read past a CRDT server.
+ *
+ * This replaced a status filter whose options were development stages ("Alpha",
+ * "Pre-alpha"), which asked visitors to know our release vocabulary before they
+ * could find anything. The status still shows on every card.
  */
 const { t } = useI18n()
-// The honesty note quotes how many products sit at each status, so the counts
-// come from the catalogue rather than being written into the copy.
-const { grouped, statusOptions, statusCounts, total } = useProducts()
+const { usable, upcoming, forDevelopers } = useProducts()
 
 usePageSeo({
   title: t('products.meta.title'),
   description: t('products.meta.description'),
 })
 
-const filterId = useId()
-
-/** `null` means "no filter". */
-const active = ref(null)
-
-const filters = computed(() => [
-  { value: null, label: t('products.index.filterAll'), count: total },
-  ...statusOptions.value,
-])
-
-const visibleGroups = computed(() =>
-  grouped.value
-    .map((group) => ({
-      ...group,
-      products: active.value
-        ? group.products.filter((product) => product.status === active.value)
-        : group.products,
-    }))
-    .filter((group) => group.products.length > 0),
-)
-
-const visibleCount = computed(() =>
-  visibleGroups.value.reduce((sum, group) => sum + group.products.length, 0),
-)
-
-const countLabel = computed(() =>
-  active.value
-    ? t('products.index.countFiltered', { count: visibleCount.value, total })
-    : t('products.index.countAll', { count: total }),
-)
+const ids = {
+  next: useId(),
+  developers: useId(),
+}
 </script>

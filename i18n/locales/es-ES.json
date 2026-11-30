@@ -12,6 +12,12 @@
   "nav": {
     "home": "Inicio",
     "products": "Productos",
+    "menu": {
+      "useToday": "Para usar hoy",
+      "comingNext": "Lo que viene",
+      "forDevelopers": "Para desarrolladores",
+      "all": "Todos los productos y servicios"
+    },
     "pricing": "Precios",
     "blog": "Blog",
     "about": "Nosotros",
@@ -31,6 +37,7 @@
     "viewSource": "Ver el código",
     "viewOnGithub": "Ver en GitHub",
     "openApp": "Abrir la aplicación",
+    "buildFromSource": "Compilarla desde el código",
     "seeAllProducts": "Ver todos los productos",
     "seeAllPosts": "Todas las entradas",
     "backToProducts": "Volver a productos",
@@ -45,7 +52,8 @@
     "by": "Por {author}",
     "opensInNewTab": "se abre en una pestaña nueva",
     "loading": "Cargando",
-    "aboutProduct": "Sobre {name}"
+    "aboutProduct": "Sobre {name}",
+    "imagePlaceholder": "Imagen provisional"
   },
   "theme": {
     "label": "Tema",
@@ -66,8 +74,7 @@
     "alphaHint": "Ya se puede usar, y está en bruto. Espera errores, rincones sin terminar y algún cambio que rompa cosas. Tus datos están a salvo (la exportación funciona), pero todavía no lo dejes como única copia de nada.",
     "preAlphaHint": "Muy temprano. Funciona, pero faltan piezas y las cosas cambian sin avisar. Merece un vistazo si te gusta ver cómo se construye el software; todavía no merece que dependas de él.",
     "developmentHint": "En construcción. Aún no se puede instalar: el repositorio es público para que puedas seguirlo, y lo que describimos abajo es nuestra intención, no un producto terminado.",
-    "plannedHint": "Aún no hemos empezado. El repositorio está reservado y vacío, y lo que describimos abajo es lo que queremos construir.",
-    "honestNote": "Nada de esto está terminado: {alpha} en alfa, {preAlpha} en pre-alfa, {development} en construcción y {planned} sin empezar. Cada tarjeta dice en qué punto está, y ninguna dice «próximamente» para no decir «no hemos empezado»."
+    "plannedHint": "Aún no hemos empezado. El repositorio está reservado y vacío, y lo que describimos abajo es lo que queremos construir."
   },
   "categories": {
     "label": "Categoría",
@@ -123,8 +130,8 @@
       "title": "Software que se ocupa de lo suyo",
       "subtitle": "Notas, correo, calendario, archivos, tareas y mucho más. Bien hechos, a un precio justo y sin ningún interés en lo que guardas dentro.",
       "note": "Sin asistentes de IA. Sin seguimiento. Sin publicidad. Ni ahora, ni después.",
-      "ctaPrimary": "Explorar los productos",
-      "ctaSecondary": "Leer el manifiesto"
+      "ctaPrimary": "Probar {name}",
+      "ctaSecondary": "Ver todo lo que hacemos"
     },
     "principles": {
       "title": "Lo que prometemos de verdad",
@@ -155,49 +162,11 @@
       }
     },
     "products": {
-      "title": "Un ecosistema, no un montón de adquisiciones",
-      "subtitle": "Todo comparte una cuenta, un sistema de diseño y unas mismas reglas. Estas son las piezas que estamos construyendo primero.",
+      "readyTitle": "Para usar hoy",
+      "readySubtitle": "Versiones tempranas, con asperezas y ya útiles.",
+      "nextTitle": "Lo que viene",
+      "nextSubtitle": "El resto de la familia comparte la misma cuenta, el mismo diseño y las mismas reglas. Cada una indica en qué punto está.",
       "cta": "Ver los {count} productos y servicios"
-    },
-    "comparison": {
-      "title": "En qué se diferencia esto de lo habitual",
-      "subtitle": "Una comparación honesta con la forma en que suele montarse una gran suite de privacidad, no con ninguna empresa concreta.",
-      "caption": "Numori comparado con una gran suite de privacidad habitual",
-      "columnFeature": "",
-      "columnNumori": "Numori",
-      "columnTypical": "Lo habitual",
-      "rows": {
-        "source": {
-          "feature": "Código abierto",
-          "numori": "Todo el ecosistema, clientes y servidores",
-          "typical": "Solo los clientes, y no siempre todos"
-        },
-        "ai": {
-          "feature": "Funciones de IA",
-          "numori": "Ninguna, por norma",
-          "typical": "Se añaden cada año, casi siempre activadas"
-        },
-        "tracking": {
-          "feature": "Seguimiento",
-          "numori": "Ninguno, tampoco en esta web",
-          "typical": "Analíticas de producto y píxeles de marketing"
-        },
-        "pricing": {
-          "feature": "Precio",
-          "numori": "Una suscripción, todos los productos",
-          "typical": "Planes por producto que se acumulan rápido"
-        },
-        "selfHosting": {
-          "feature": "Autoalojamiento",
-          "numori": "Soportado y documentado",
-          "typical": "Solo en planes de empresa, si acaso"
-        },
-        "export": {
-          "feature": "Recuperar tus datos",
-          "numori": "Formatos abiertos, un clic, sin abrir un ticket",
-          "typical": "Exportaciones parciales en formatos propietarios"
-        }
-      }
     },
     "blog": {
       "title": "Del blog",
@@ -223,12 +192,13 @@
     },
     "index": {
       "title": "Productos y servicios",
-      "subtitle": "{count} piezas, una cuenta y unas mismas reglas. Nada está terminado, y cada tarjeta dice exactamente en qué punto está.",
-      "filterLabel": "Filtrar por estado",
-      "filterAll": "Todo",
-      "countAll": "Mostrando los {count} productos",
-      "countFiltered": "Mostrando {count} de {total} productos",
-      "empty": "No hay nada que coincida con ese filtro."
+      "subtitle": "{ready} aplicaciones que ya puedes probar y {upcoming} más en camino. Todas comparten una cuenta y unas mismas reglas.",
+      "readyTitle": "Para probar hoy",
+      "readyBody": "Versiones tempranas que ya puedes usar. Cuenta con asperezas y guarda tu propia copia de todo lo importante.",
+      "nextTitle": "En camino",
+      "nextBody": "En construcción o sin empezar todavía. Cada tarjeta dice cuál.",
+      "devTitle": "Para desarrolladores y autoalojamiento",
+      "devBody": "Los servicios sobre los que funcionan las aplicaciones y las piezas con las que están hechas. Todo es código abierto y puedes ejecutarlo tú mismo."
     },
     "page": {
       "perks": "Qué lo hace distinto",
@@ -246,6 +216,7 @@
     "notes": {
       "tagline": "Notas que hacen los cálculos por ti",
       "summary": "Un bloc de notas en texto plano con una calculadora de lenguaje natural en cada línea. Escribe «48 GBP en EUR» o «12% de 340» y la respuesta aparece al lado, sin abrir una calculadora aparte.",
+      "screenshot": "El editor de Notes en un portátil. A la izquierda, una lista de notas. La nota abierta tiene líneas como «48 GBP en EUR» y «12% de 340», y cada resultado aparece en una columna a la derecha de su línea.",
       "perks": {
         "1": {
           "title": "Una calculadora que entiende lo que escribes",
@@ -269,6 +240,7 @@
     "clips": {
       "tagline": "Un portapapeles con memoria y con filtro",
       "summary": "Un gestor de portapapeles que guarda el historial en tu equipo, reconoce el código y lo formatea bien, y se niega a registrar nada de las aplicaciones que le indiques.",
+      "screenshot": "La ventana de historial de Clips. Arriba, un cuadro de búsqueda; debajo, lo último que has copiado: un enlace, un párrafo de texto y un fragmento de código con resaltado de sintaxis. Un panel lateral muestra las aplicaciones que Clips tiene que ignorar.",
       "perks": {
         "1": {
           "title": "Por defecto nada sale del dispositivo",
@@ -938,6 +910,46 @@
         "body": "Todas las aplicaciones lo exportan todo, en formatos que otros programas pueden leer y sin abrir un ticket. Si tenemos que atraparte para retenerte, ya hemos fracasado en el trabajo de verdad."
       },
       "title": "El manifiesto"
+    },
+    "comparison": {
+      "title": "En qué se diferencia esto de lo habitual",
+      "subtitle": "Una comparación honesta con la forma en que suele montarse una gran suite de privacidad, no con ninguna empresa concreta.",
+      "caption": "Numori comparado con una gran suite de privacidad habitual",
+      "columnFeature": "",
+      "columnNumori": "Numori",
+      "columnTypical": "Lo habitual",
+      "rows": {
+        "source": {
+          "feature": "Código abierto",
+          "numori": "Todo el ecosistema, clientes y servidores",
+          "typical": "Solo los clientes, y no siempre todos"
+        },
+        "ai": {
+          "feature": "Funciones de IA",
+          "numori": "Ninguna, por norma",
+          "typical": "Se añaden cada año, casi siempre activadas"
+        },
+        "tracking": {
+          "feature": "Seguimiento",
+          "numori": "Ninguno, tampoco en esta web",
+          "typical": "Analíticas de producto y píxeles de marketing"
+        },
+        "pricing": {
+          "feature": "Precio",
+          "numori": "Una suscripción, todos los productos",
+          "typical": "Planes por producto que se acumulan rápido"
+        },
+        "selfHosting": {
+          "feature": "Autoalojamiento",
+          "numori": "Soportado y documentado",
+          "typical": "Solo en planes de empresa, si acaso"
+        },
+        "export": {
+          "feature": "Recuperar tus datos",
+          "numori": "Formatos abiertos, un clic, sin abrir un ticket",
+          "typical": "Exportaciones parciales en formatos propietarios"
+        }
+      }
     },
     "who": {
       "title": "Quién lo está construyendo",

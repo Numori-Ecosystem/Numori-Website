@@ -20,7 +20,7 @@
       <span>{{ $t('banner.text') }}</span>
 
       <NuxtLink
-        :to="localePath('/products')"
+        :to="{ path: localePath('/products'), hash: '#ready' }"
         class="rounded font-semibold underline decoration-2 underline-offset-2 transition-opacity hover:opacity-75"
       >
         {{ $t('banner.cta') }}

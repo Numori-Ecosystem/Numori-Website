@@ -30,6 +30,25 @@
         </ol>
       </section>
 
+      <!-- ─── Comparison ──────────────────────────────────────── -->
+      <!-- Moved here from the home page, which now leads with the apps themselves. -->
+      <section :aria-labelledby="ids.comparison" class="mt-14">
+        <h2 :id="ids.comparison" class="reveal text-2xl font-bold sm:text-3xl">
+          {{ $t('about.comparison.title') }}
+        </h2>
+        <p class="reveal mt-3 leading-relaxed text-gray-600 dark:text-gray-400">
+          {{ $t('about.comparison.subtitle') }}
+        </p>
+
+        <UiTable
+          class="reveal mt-8"
+          :caption="$t('about.comparison.caption')"
+          hide-caption
+          :columns="comparisonColumns"
+          :rows="comparisonRows"
+        />
+      </section>
+
       <!-- ─── Who ───────────────────────────────────────────────── -->
       <section
         :aria-labelledby="ids.who"
@@ -84,6 +103,7 @@ usePageSeo({
 const ids = {
   manifesto: useId(),
   who: useId(),
+  comparison: useId(),
 }
 
 const MANIFESTO_COUNT = 7
@@ -93,6 +113,32 @@ const manifesto = computed(() =>
     key: index + 1,
     title: t(`about.manifesto.${index + 1}.title`),
     body: t(`about.manifesto.${index + 1}.body`),
+  })),
+)
+
+const COMPARISON_KEYS = ['source', 'ai', 'tracking', 'pricing', 'selfHosting', 'export']
+
+const comparisonColumns = computed(() => [
+  { key: 'feature', header: true },
+  {
+    key: 'primary',
+    label: t('about.comparison.columnNumori'),
+    highlight: true,
+    icon: 'mdi:check-circle',
+  },
+  {
+    key: 'secondary',
+    label: t('about.comparison.columnTypical'),
+    icon: 'mdi:minus-circle-outline',
+  },
+])
+
+const comparisonRows = computed(() =>
+  COMPARISON_KEYS.map((key) => ({
+    key,
+    feature: t(`about.comparison.rows.${key}.feature`),
+    primary: t(`about.comparison.rows.${key}.numori`),
+    secondary: t(`about.comparison.rows.${key}.typical`),
   })),
 )
 </script>

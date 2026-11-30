@@ -44,6 +44,8 @@
             {{ product.summary }}
           </p>
 
+          <ProductScreenshot v-if="product.screenshot" v-bind="product.screenshot" class="mt-8" />
+
           <!-- Honesty banner: never describe unshipped software as if it exists. -->
           <div class="mt-8">
             <PlaceholderNotice
@@ -119,23 +121,11 @@
 
         <!-- ─── Sidebar ───────────────────────────────────────────── -->
         <aside class="flex flex-col gap-8 lg:sticky lg:top-24 lg:self-start">
-          <section :aria-labelledby="ids.status">
-            <h2
-              :id="ids.status"
-              class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400"
-            >
-              {{ $t('status.label') }}
-            </h2>
-
-            <p class="mt-3 flex items-center gap-2">
-              <StatusBadge :status="product.status" size="sm" />
-            </p>
-
-            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
-              {{ product.statusHint }}
-            </p>
-          </section>
-
+          <!--
+            No status block here: the badge sits under the title and the notice in
+            the main column already explains it. Repeating it a third time made the
+            caveat louder than the product.
+          -->
           <section :aria-labelledby="ids.access">
             <h2
               :id="ids.access"
@@ -265,7 +255,6 @@ const isUsable = computed(() => USABLE_STATUSES.includes(product.value.status))
 const ids = {
   perks: useId(),
   source: useId(),
-  status: useId(),
   access: useId(),
   account: useId(),
   platforms: useId(),

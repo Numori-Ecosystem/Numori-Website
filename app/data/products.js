@@ -16,9 +16,9 @@
 export const GITHUB_ORG = 'https://github.com/Numori-Ecosystem'
 
 /**
- * Lifecycle stages, ordered most advanced first. That order drives the filter on
- * the products index and the ranking in `useProducts().related()`, so it is
- * load-bearing rather than cosmetic.
+ * Lifecycle stages, ordered most advanced first. That order drives the sorting on
+ * the home page, the products index and the header menu, and the ranking in
+ * `useProducts().related()`, so it is load-bearing rather than cosmetic.
  *
  * - `alpha`       — usable, and rough. Bugs and breaking changes expected.
  * - `preAlpha`    — runs, but incomplete and changing without warning.
@@ -33,7 +33,8 @@ export const STATUSES = ['alpha', 'preAlpha', 'development', 'planned']
 
 /**
  * Statuses a visitor can actually install and use today. Drives whether a product
- * page shows a "try it, but" note or a "this is a placeholder" one.
+ * page shows a "try it, but" note or a "this is a placeholder" one, and which apps
+ * the home page, products index and header menu put first.
  */
 export const USABLE_STATUSES = ['alpha', 'preAlpha']
 
@@ -81,7 +82,11 @@ export const ACCESS_LEVELS = ['local', 'account', 'infrastructure']
  *   features — almost always cross-device sync. Distinct from `access: 'account'`,
  *   which means the app cannot run without one at all. When true,
  *   `products.<slug>.account` must exist in every locale.
- * @property {boolean} featured Whether it appears on the home page.
+ * @property {string|null} [screenshot] Path under `public/` to a screenshot. `null`
+ *   shows a placeholder describing the image instead; leave the field out for
+ *   products with nothing to show yet. The description lives in
+ *   `products.<slug>.screenshot` in every locale and becomes the alt text once
+ *   a real image is added.
  * @property {string[]} platforms Platform keys, translated via `platforms.<key>`.
  * @property {string|null} url Live product URL, or null when not yet shipped.
  * @property {number} perks How many perk strings exist for this product.
@@ -100,10 +105,10 @@ export const products = [
     status: 'alpha',
     access: 'local',
     syncsWithAccount: true,
-    featured: true,
     platforms: ['web', 'android', 'ios', 'macos', 'windows', 'linux'],
     url: 'https://notes.numori.app',
     perks: 4,
+    screenshot: null,
   },
   {
     slug: 'clips',
@@ -115,10 +120,10 @@ export const products = [
     status: 'preAlpha',
     access: 'local',
     syncsWithAccount: true,
-    featured: true,
     platforms: ['android', 'ios', 'macos', 'windows', 'linux'],
     url: null,
     perks: 4,
+    screenshot: null,
   },
   {
     slug: 'mail',
@@ -134,7 +139,6 @@ export const products = [
     // will be its own catalogue entry rather than a paid tier of this one.
     access: 'local',
     syncsWithAccount: true,
-    featured: true,
     // Deliberately no 'web': a browser cannot speak IMAP, so a webmail version
     // would need our server to proxy it, which would make it a hosted service.
     platforms: ['android', 'ios', 'macos', 'windows', 'linux'],
@@ -151,7 +155,6 @@ export const products = [
     status: 'planned',
     // Drive is the storage quota itself, so it needs an account to attach it to.
     access: 'account',
-    featured: true,
     platforms: ['web', 'android', 'ios', 'macos', 'windows', 'linux'],
     url: null,
     perks: 4,
@@ -166,7 +169,6 @@ export const products = [
     status: 'planned',
     access: 'local',
     syncsWithAccount: true,
-    featured: true,
     platforms: ['web', 'android', 'ios', 'macos', 'windows', 'linux'],
     url: null,
     perks: 4,
@@ -181,7 +183,6 @@ export const products = [
     status: 'planned',
     access: 'local',
     syncsWithAccount: true,
-    featured: true,
     platforms: ['web', 'android', 'ios', 'macos', 'windows', 'linux'],
     url: null,
     perks: 4,
@@ -197,7 +198,6 @@ export const products = [
     // Messages have to be held for a recipient who is offline, so a server is
     // involved and it needs to know whose messages these are.
     access: 'account',
-    featured: false,
     platforms: ['web', 'android', 'ios', 'macos', 'windows', 'linux'],
     url: null,
     perks: 4,
@@ -212,7 +212,6 @@ export const products = [
     status: 'planned',
     access: 'local',
     syncsWithAccount: true,
-    featured: false,
     platforms: ['web', 'android', 'ios', 'browser'],
     url: null,
     perks: 4,
@@ -227,7 +226,6 @@ export const products = [
     status: 'planned',
     access: 'local',
     syncsWithAccount: true,
-    featured: false,
     platforms: ['web', 'macos', 'windows', 'linux'],
     url: null,
     perks: 4,
@@ -242,7 +240,6 @@ export const products = [
     status: 'planned',
     // A form is a public URL that has to stay up and collect replies for someone.
     access: 'account',
-    featured: false,
     platforms: ['web'],
     url: null,
     perks: 4,
@@ -257,7 +254,6 @@ export const products = [
     status: 'planned',
     access: 'local',
     syncsWithAccount: true,
-    featured: false,
     platforms: ['web', 'android', 'ios', 'macos', 'windows', 'linux'],
     url: null,
     perks: 4,
@@ -271,7 +267,6 @@ export const products = [
     category: 'apps',
     status: 'planned',
     access: 'local',
-    featured: false,
     platforms: ['web', 'macos', 'windows', 'linux'],
     url: null,
     perks: 4,
@@ -287,7 +282,6 @@ export const products = [
     category: 'platform',
     status: 'planned',
     access: 'infrastructure',
-    featured: false,
     platforms: ['service'],
     url: null,
     perks: 4,
@@ -301,7 +295,6 @@ export const products = [
     category: 'platform',
     status: 'alpha',
     access: 'infrastructure',
-    featured: false,
     platforms: ['service', 'selfHosted'],
     url: null,
     perks: 4,
@@ -320,7 +313,6 @@ export const products = [
     status: 'planned',
     // Checks run while your machine is off, so a server does the work on your behalf.
     access: 'account',
-    featured: false,
     platforms: ['web', 'service', 'selfHosted'],
     url: null,
     perks: 4,
@@ -336,7 +328,6 @@ export const products = [
     category: 'developer',
     status: 'alpha',
     access: 'infrastructure',
-    featured: false,
     platforms: ['library'],
     url: null,
     perks: 4,
@@ -350,7 +341,6 @@ export const products = [
     category: 'developer',
     status: 'planned',
     access: 'infrastructure',
-    featured: false,
     platforms: ['library'],
     url: null,
     perks: 4,
@@ -370,7 +360,6 @@ export const products = [
     // is a first-class option, which is why 'selfHosted' is listed.
     // A free account is enough to use the hosted one.
     access: 'account',
-    featured: false,
     platforms: ['service', 'selfHosted'],
     url: null,
     perks: 4,

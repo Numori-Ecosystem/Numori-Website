@@ -259,6 +259,16 @@
     margin: 0;
   }
 
+  /* Header products panel: group labels and the dense product links. */
+  .menu-heading {
+    @apply text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400;
+  }
+  .menu-link {
+    @apply flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-gray-700 transition-colors;
+    @apply hover:bg-gray-100 hover:text-gray-900;
+    @apply dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-50;
+  }
+
   /* Card hover: a small lift, and the border picks up the accent. */
   .card-interactive {
     @apply transition-[transform,box-shadow,border-color] duration-300;

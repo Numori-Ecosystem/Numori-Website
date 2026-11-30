@@ -25,7 +25,7 @@
           {{ product.name }}
         </NuxtLink>
       </h3>
-      <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ product.tagline }}</p>
+      <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">{{ product.tagline }}</p>
     </div>
 
     <p v-if="!compact" class="line-clamp-3 text-sm text-gray-600 dark:text-gray-400">
