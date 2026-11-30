@@ -40,6 +40,11 @@ export const UI_COMPONENT_CATEGORIES = [
     title: 'Application & dashboard',
     description: 'The frame of an app and the pieces admin screens are made of.',
   },
+  {
+    key: 'lists',
+    title: 'Layout & lists',
+    description: 'Resizable panes, long lists, trees and loading placeholders.',
+  },
 ]
 
 /**
@@ -1353,9 +1358,9 @@ export const uiComponents = [
     name: 'UiModal',
     category: 'overlays',
     icon: 'mdi:dock-window',
-    summary: 'A teleported, mobile-aware dialog.',
+    summary: 'A teleported, mobile-aware, accessible dialog.',
     description:
-      'A centred dialog that teleports to the body, goes fullscreen on mobile by default and respects safe-area insets. Control visibility with the `show` prop and listen for `close`.',
+      'A centred dialog that teleports to the body, goes fullscreen on mobile by default and respects safe-area insets. Control visibility with the `show` prop and listen for `close`. The panel is a real `role="dialog"` with `aria-modal`: focus moves inside when it opens, Tab and Shift+Tab wrap within it, Escape closes it, and focus returns to whatever opened it. With stacked modals only the top one responds.',
     props: [
       {
         name: 'show',
@@ -1406,24 +1411,47 @@ export const uiComponents = [
         values: null,
         description: 'Backdrop padding classes.',
       },
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        values: null,
+        description:
+          'Accessible name for the dialog. Prefer `labelledby` when there is a visible heading.',
+      },
+      {
+        name: 'labelledby',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Id of the element that names the dialog, usually its heading.',
+      },
+      {
+        name: 'closeOnEscape',
+        type: 'boolean',
+        default: 'true',
+        values: null,
+        description: 'Whether Escape closes the modal. Ignored when `persistent` is set.',
+      },
     ],
     events: [
       {
         name: 'close',
         payload: 'void',
-        description: 'Emitted on backdrop click or back gesture (unless persistent).',
+        description: 'Emitted on backdrop click, Escape or the back gesture (unless persistent).',
       },
     ],
     slots: [{ name: 'default', description: 'Modal content.' }],
     examples: [
       {
         title: 'Open on click',
-        description: 'Toggle the show prop and close on the emitted event.',
+        description:
+          'Toggle the show prop and close on the emitted event. Press Escape, or Tab through the buttons: focus stays inside until the dialog closes, then returns to the button that opened it.',
         code: `<div>
   <UiButton @click="state.open = true">Open modal</UiButton>
-  <UiModal :show="state.open" max-width="md" @close="state.open = false">
+  <UiModal :show="state.open" max-width="md" labelledby="delete-title" @close="state.open = false">
     <div class="p-6">
-      <h3 class="text-lg font-semibold">Delete project?</h3>
+      <h3 id="delete-title" class="text-lg font-semibold">Delete project?</h3>
       <p class="mt-2 text-sm text-gray-500">This cannot be undone.</p>
       <div class="mt-6 flex justify-end gap-2">
         <UiButton variant="ghost" color="gray" @click="state.open = false">Cancel</UiButton>
@@ -1452,13 +1480,13 @@ export const uiComponents = [
       {
         title: 'Persistent, centred on mobile',
         description:
-          'persistent ignores backdrop clicks; fullscreen-mobile false keeps it a centred dialog on small screens instead of filling them.',
+          'persistent ignores backdrop clicks and Escape; fullscreen-mobile false keeps it a centred dialog on small screens instead of filling them.',
         code: `<div>
   <UiButton variant="outline" @click="state.p = true">Open persistent</UiButton>
   <UiModal :show="state.p" persistent :fullscreen-mobile="false" @close="state.p = false">
     <div class="p-6">
       <h3 class="text-lg font-semibold">Persistent</h3>
-      <p class="mt-2 text-sm text-gray-500">Clicking the backdrop does nothing — close it with the button.</p>
+      <p class="mt-2 text-sm text-gray-500">Clicking the backdrop or pressing Escape does nothing — close it with the button.</p>
       <div class="mt-6 flex justify-end"><UiButton @click="state.p = false">Got it</UiButton></div>
     </div>
   </UiModal>
@@ -2448,9 +2476,9 @@ export const uiComponents = [
     name: 'UiAvatar',
     category: 'display',
     icon: 'mdi:account-circle-outline',
-    summary: 'A circular avatar with an icon fallback.',
+    summary: 'A circular avatar with initials or an icon fallback.',
     description:
-      'Shows an image, or a fallback icon when there is none, in five sizes with two colours and an optional ring.',
+      'Shows an image, then initials, then a fallback icon, in five sizes with two colours and an optional ring. An image that fails to load falls back instead of showing a broken glyph. Without an image the avatar is `role="img"` named by `alt`, so pass the person’s name there.',
     props: [
       { name: 'src', type: 'string', default: "''", values: null, description: 'Image URL.' },
       {
@@ -2458,7 +2486,14 @@ export const uiComponents = [
         type: 'string',
         default: "'Avatar'",
         values: null,
-        description: 'Alt text for the image.',
+        description: 'Alt text for the image, and the accessible name when there is none.',
+      },
+      {
+        name: 'initials',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Shown when there is no image. Trimmed to two characters and upper-cased.',
       },
       {
         name: 'size',
@@ -2502,6 +2537,16 @@ export const uiComponents = [
   <UiAvatar size="md" />
   <UiAvatar size="lg" ring />
   <UiAvatar size="xl" color="gray" fallback-icon="mdi:robot-outline" />
+</div>`,
+      },
+      {
+        title: 'Initials',
+        description:
+          'Initials sit between the image and the icon, and are what a broken image falls back to.',
+        code: `<div class="flex flex-wrap items-center gap-3">
+  <UiAvatar initials="JD" alt="Jane Doe" />
+  <UiAvatar initials="ab" alt="Ana Belén" color="gray" />
+  <UiAvatar size="lg" initials="NB" alt="Numa Bell" ring />
 </div>`,
       },
     ],
@@ -4356,6 +4401,479 @@ export const uiComponents = [
         code: `<div class="max-w-md space-y-3">
   <UiCopyField value="wss://crdt.example.com/notes" />
   <UiCopyField value="7f3c9a0e1b2d4c5f6a7b8c9d0e1f2a3b" secret show-copy-text />
+</div>`,
+      },
+    ],
+  },
+  // ── Layout & lists ──────────────────────────────────────────────
+  {
+    slug: 'split-pane',
+    base: 'SplitPane',
+    name: 'UiSplitPane',
+    category: 'lists',
+    icon: 'mdi:view-split-vertical',
+    summary: 'Two panes with a draggable, keyboard-operable splitter.',
+    description:
+      'The start pane has a size in pixels and the end pane takes the rest. Drag the splitter, or focus it and use the arrow keys (Shift for five steps), Home and End for the limits, and Enter to collapse to `min` and back; double-click resets. It follows the WAI-ARIA window splitter pattern, so assistive technology can read and change the split. The component fills its parent, so give the parent a size. Panes nest.',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'number',
+        default: 'undefined',
+        values: null,
+        description: 'Start pane size in pixels, for `v-model`. Unset to manage it internally.',
+      },
+      {
+        name: 'defaultSize',
+        type: 'number',
+        default: '320',
+        values: null,
+        description: 'Initial size when uncontrolled, and the size double-click resets to.',
+      },
+      {
+        name: 'min',
+        type: 'number',
+        default: '160',
+        values: null,
+        description: 'Smallest start pane size.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        default: '800',
+        values: null,
+        description: 'Largest start pane size.',
+      },
+      {
+        name: 'endMin',
+        type: 'number',
+        default: '240',
+        values: null,
+        description: 'Smallest size the end pane may be squeezed to.',
+      },
+      {
+        name: 'direction',
+        type: 'string',
+        default: "'horizontal'",
+        values: ['horizontal', 'vertical'],
+        description: 'Side by side, or stacked.',
+      },
+      {
+        name: 'step',
+        type: 'number',
+        default: '16',
+        values: null,
+        description: 'Arrow-key step in pixels. Shift multiplies it by five.',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        default: "'Resize panes'",
+        values: null,
+        description: 'Accessible name for the splitter.',
+      },
+    ],
+    events: [
+      {
+        name: 'update:modelValue',
+        payload: 'number',
+        description: 'The start pane resized, on every change while dragging.',
+      },
+      {
+        name: 'resize-end',
+        payload: 'number',
+        description: 'A drag or key press finished. Persist the size here, not on every pixel.',
+      },
+    ],
+    slots: [
+      { name: 'start', description: 'The sized pane. Scope: `{ size }`.' },
+      { name: 'end', description: 'The flexible pane.' },
+    ],
+    examples: [
+      {
+        title: 'A list beside a reader',
+        description: 'Drag the divider, or Tab to it and press the arrow keys, Home, End or Enter.',
+        code: `<div class="h-56 w-full overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
+  <UiSplitPane v-model="state.size" :default-size="220" :min="140" :max="420" :end-min="160" label="Resize list">
+    <template #start="{ size }">
+      <div class="h-full bg-white p-4 text-sm dark:bg-gray-900">List · {{ size }}px</div>
+    </template>
+    <template #end>
+      <div class="h-full p-4 text-sm">Reader</div>
+    </template>
+  </UiSplitPane>
+</div>`,
+      },
+      {
+        title: 'Nested, three panes',
+        description: 'A vertical split inside the end pane of a horizontal one.',
+        code: `<div class="h-64 w-full overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
+  <UiSplitPane :default-size="180" :min="120" :max="300" label="Resize sidebar">
+    <template #start>
+      <div class="h-full bg-white p-4 text-sm dark:bg-gray-900">Folders</div>
+    </template>
+    <template #end>
+      <UiSplitPane direction="vertical" :default-size="110" :min="60" :max="180" :end-min="60" label="Resize preview">
+        <template #start><div class="h-full p-4 text-sm">Messages</div></template>
+        <template #end><div class="h-full p-4 text-sm">Preview</div></template>
+      </UiSplitPane>
+    </template>
+  </UiSplitPane>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: 'virtual-list',
+    base: 'VirtualList',
+    name: 'UiVirtualList',
+    category: 'lists',
+    icon: 'mdi:format-list-bulleted',
+    summary: 'A long list that renders only the rows near the viewport.',
+    description:
+      'Rows have a fixed height, which makes every position a multiplication rather than a measurement: scrolling never jumps and `scrollToIndex` is exact. Ten thousand rows put about thirty in the DOM. Each rendered row carries `aria-setsize` and `aria-posinset`, so a screen reader still hears "item 412 of 9,000". Keyboard movement between rows is left to you, because it means different things in a picker and an inbox.',
+    props: [
+      {
+        name: 'items',
+        type: 'Array',
+        default: '[]',
+        values: null,
+        description: 'The rows to render.',
+      },
+      {
+        name: 'itemHeight',
+        type: 'number',
+        default: '48',
+        values: null,
+        description: 'Height of every row in pixels.',
+      },
+      {
+        name: 'itemKey',
+        type: 'string | Function',
+        default: "'id'",
+        values: null,
+        description: 'Row key property, or `(item, index) => key`. Falls back to the index.',
+      },
+      {
+        name: 'overscan',
+        type: 'number',
+        default: '8',
+        values: null,
+        description: 'Extra rows rendered above and below the viewport.',
+      },
+      {
+        name: 'initialHeight',
+        type: 'number',
+        default: '800',
+        values: null,
+        description: 'Viewport height assumed before measurement and on the server.',
+      },
+      {
+        name: 'endThreshold',
+        type: 'number',
+        default: '5',
+        values: null,
+        description: 'How many rows from the bottom `end-reached` fires.',
+      },
+      {
+        name: 'role',
+        type: 'string',
+        default: "'list'",
+        values: null,
+        description: 'ARIA role of the scroll container. Use `listbox` for selection.',
+      },
+      {
+        name: 'itemRole',
+        type: 'string',
+        default: "'listitem'",
+        values: null,
+        description: 'ARIA role of each row wrapper. Use `option` with a listbox.',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Accessible name for the list.',
+      },
+      {
+        name: 'multiselectable',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'With `role="listbox"`, announce that several rows can be selected.',
+      },
+      {
+        name: 'focusable',
+        type: 'boolean',
+        default: 'true',
+        values: null,
+        description: 'Make the scroll container a tab stop so keyboard users can scroll it.',
+      },
+    ],
+    events: [
+      {
+        name: 'range',
+        payload: '{ start: number, end: number }',
+        description: 'The rendered index range changed (end exclusive). Use it to prefetch.',
+      },
+      {
+        name: 'end-reached',
+        payload: 'void',
+        description: 'Scrolled within `endThreshold` rows of the bottom. Use it to page.',
+      },
+      { name: 'scroll', payload: 'Event', description: 'The list scrolled.' },
+    ],
+    slots: [
+      { name: 'default', description: 'One row. Scope: `{ item, index }`.' },
+      { name: 'empty', description: 'Shown when `items` is empty.' },
+    ],
+    examples: [
+      {
+        title: 'Ten thousand rows',
+        description:
+          'Scroll as far as you like: only the rows on screen exist in the page. The buttons call the exposed scrollToIndex.',
+        code: `<div class="w-full max-w-md space-y-3">
+  <UiVirtualList
+    ref="list"
+    :items="Array.from({ length: 10000 }, (_, i) => ({ id: i, name: 'Message ' + (i + 1).toLocaleString('en-GB') }))"
+    :item-height="44"
+    label="Messages"
+    class="h-64 rounded-xl border border-gray-200 dark:border-gray-800"
+  >
+    <template #default="{ item }">
+      <div class="flex h-full items-center border-b border-gray-100 px-4 text-sm dark:border-gray-800">
+        {{ item.name }}
+      </div>
+    </template>
+  </UiVirtualList>
+  <div class="flex gap-2">
+    <UiButton size="sm" variant="outline" color="gray" @click="$refs.list.scrollToIndex(0, 'start')">Top</UiButton>
+    <UiButton size="sm" variant="outline" color="gray" @click="$refs.list.scrollToIndex(4999, 'center')">Message 5,000</UiButton>
+    <UiButton size="sm" variant="outline" color="gray" @click="$refs.list.scrollToIndex(9999, 'end')">Bottom</UiButton>
+  </div>
+</div>`,
+      },
+      {
+        title: 'Empty',
+        description: 'The empty slot replaces the list when there is nothing to show.',
+        code: `<UiVirtualList :items="[]" class="h-40 w-full max-w-md rounded-xl border border-gray-200 dark:border-gray-800">
+  <template #empty>
+    <UiEmptyState compact title="No messages" description="This folder is empty." />
+  </template>
+</UiVirtualList>`,
+      },
+    ],
+  },
+  {
+    slug: 'tree',
+    base: 'Tree',
+    name: 'UiTree',
+    category: 'lists',
+    icon: 'mdi:file-tree-outline',
+    summary: 'A nested, collapsible, keyboard-navigable tree.',
+    description:
+      'The WAI-ARIA tree view, for folders, outlines and file browsers. The whole tree is one tab stop. Up and Down move between visible rows, Right expands or enters a branch, Left collapses or goes to the parent, Home and End jump to the ends, Enter or Space selects, `*` expands every sibling, and typing jumps to a matching label. Drag and drop is opt-in: rows can be dragged, and can accept drops from the tree or from elsewhere. The tree emits `drop` and leaves moving the data to you.',
+    props: [
+      {
+        name: 'nodes',
+        type: 'Array',
+        default: '[]',
+        values: null,
+        description: 'Root nodes: `{ id, label, icon?, badge?, disabled?, children? }`.',
+      },
+      {
+        name: 'modelValue',
+        type: 'string | number | null',
+        default: 'null',
+        values: null,
+        description: 'Id of the selected node, for `v-model`.',
+      },
+      {
+        name: 'expanded',
+        type: 'Array',
+        default: 'undefined',
+        values: null,
+        description: 'Expanded ids, for `v-model:expanded`. Unset to manage it internally.',
+      },
+      {
+        name: 'defaultExpanded',
+        type: 'Array',
+        default: '[]',
+        values: null,
+        description: 'Ids expanded initially when `expanded` is not bound.',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Accessible name for the tree.',
+      },
+      {
+        name: 'indent',
+        type: 'number',
+        default: '16',
+        values: null,
+        description: 'Indentation per level, in pixels.',
+      },
+      {
+        name: 'draggable',
+        type: 'boolean',
+        default: 'false',
+        values: null,
+        description: 'Let rows be dragged.',
+      },
+      {
+        name: 'droppable',
+        type: 'boolean | Function',
+        default: 'false',
+        values: null,
+        description: 'Let rows accept drops: `true`, or a predicate `(node, event) => boolean`.',
+      },
+    ],
+    events: [
+      {
+        name: 'update:modelValue',
+        payload: 'string | number',
+        description: 'A node was selected (its id).',
+      },
+      {
+        name: 'update:expanded',
+        payload: 'Array',
+        description: 'The set of expanded ids changed.',
+      },
+      { name: 'select', payload: 'object', description: 'A node was selected (the node).' },
+      {
+        name: 'drop',
+        payload: '{ node, event, sourceId }',
+        description:
+          'Something was dropped on a row. `sourceId` is set when it was a row of this tree.',
+      },
+      {
+        name: 'contextmenu',
+        payload: '{ node, event }',
+        description: 'A row was right-clicked.',
+      },
+    ],
+    slots: [
+      {
+        name: 'item',
+        description:
+          'Replaces a row’s icon, label and badge (the disclosure arrow stays). Scope: `{ node, level, expanded, selected }`.',
+      },
+    ],
+    examples: [
+      {
+        title: 'Folders',
+        description:
+          'Click a row, then try the arrow keys, Home, End, `*`, or type the first letters of a folder.',
+        code: `<div class="w-full max-w-xs space-y-3">
+  <UiTree
+    v-model="state.folder"
+    :default-expanded="['work']"
+    label="Folders"
+    :nodes="[
+      { id: 'inbox', label: 'Inbox', icon: 'mdi:inbox-outline', badge: 12 },
+      { id: 'work', label: 'Work', icon: 'mdi:folder-outline', children: [
+        { id: 'clients', label: 'Clients', icon: 'mdi:folder-outline', badge: 2 },
+        { id: 'archive', label: 'Archive', icon: 'mdi:folder-outline', children: [
+          { id: 'archive-2025', label: '2025', icon: 'mdi:folder-outline' },
+        ] },
+      ] },
+      { id: 'receipts', label: 'Receipts', icon: 'mdi:folder-outline' },
+      { id: 'shared', label: 'Shared (read only)', icon: 'mdi:folder-outline', disabled: true },
+    ]"
+  />
+  <p class="text-xs text-gray-500 dark:text-gray-400">Selected: {{ state.folder || 'nothing' }}</p>
+</div>`,
+      },
+      {
+        title: 'Drag and drop',
+        description:
+          'Drag a folder onto another. Hovering a closed branch opens it. The tree reports the drop; it does not move anything itself.',
+        code: `<div class="w-full max-w-xs space-y-3">
+  <UiTree
+    label="Movable folders"
+    draggable
+    droppable
+    :default-expanded="['projects']"
+    :nodes="[
+      { id: 'projects', label: 'Projects', icon: 'mdi:folder-outline', children: [
+        { id: 'alpha', label: 'Alpha', icon: 'mdi:folder-outline' },
+        { id: 'beta', label: 'Beta', icon: 'mdi:folder-outline' },
+      ] },
+      { id: 'later', label: 'Later', icon: 'mdi:folder-outline' },
+    ]"
+    @drop="state.log = 'Dropped ' + $event.sourceId + ' on ' + $event.node.label"
+  />
+  <p class="text-xs text-gray-500 dark:text-gray-400">{{ state.log || 'Nothing dropped yet' }}</p>
+</div>`,
+      },
+    ],
+  },
+  {
+    slug: 'skeleton',
+    base: 'Skeleton',
+    name: 'UiSkeleton',
+    category: 'lists',
+    icon: 'mdi:dots-horizontal-circle-outline',
+    summary: 'A placeholder shaped like the content about to load.',
+    description:
+      'Text lines (the last one shorter), rectangles and circles, sized with ordinary classes. The pulse stops for anyone who prefers reduced motion. Skeletons are hidden from assistive technology by default; give one a `label` and it becomes a polite status message instead. Label one per region, not every line.',
+    props: [
+      {
+        name: 'variant',
+        type: 'string',
+        default: "'text'",
+        values: ['text', 'rect', 'circle'],
+        description: 'Shape of the placeholder.',
+      },
+      {
+        name: 'lines',
+        type: 'number',
+        default: '1',
+        values: null,
+        description: 'Number of lines for `variant="text"`.',
+      },
+      {
+        name: 'gap',
+        type: 'string',
+        default: "'md'",
+        values: ['sm', 'md', 'lg'],
+        description: 'Spacing between text lines.',
+      },
+      {
+        name: 'animated',
+        type: 'boolean',
+        default: 'true',
+        values: null,
+        description: 'Pulse while waiting. Always off under `prefers-reduced-motion`.',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        values: null,
+        description: 'Announce the placeholder as a loading status with this text.',
+      },
+    ],
+    events: [],
+    slots: [],
+    examples: [
+      {
+        title: 'Rows while they load',
+        description: 'A circle for the avatar, two text lines beside it, and one labelled region.',
+        code: `<div class="w-full max-w-md space-y-4">
+  <div class="flex items-center gap-3">
+    <UiSkeleton variant="circle" class="size-9" />
+    <UiSkeleton :lines="2" class="flex-1" />
+  </div>
+  <div class="flex items-center gap-3">
+    <UiSkeleton variant="circle" class="size-9" />
+    <UiSkeleton :lines="2" class="flex-1" />
+  </div>
+  <UiSkeleton variant="rect" class="h-24" label="Loading message" />
 </div>`,
       },
     ],

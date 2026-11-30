@@ -14,7 +14,7 @@ cookie banner.
   build step. See [Content database](#content-database) if you would rather use
   the default driver.
 - [`numori-ui`](https://www.npmjs.com/package/numori-ui) — the design system. It
-  is consumed from the npm registry (`"numori-ui": "^0.5.0"`), so a plain
+  is consumed from the npm registry (`"numori-ui": "^0.6.0"`), so a plain
   `npm install` pulls it in; no sibling checkout is required.
 
 To work on the design system and this site together, link a local checkout:
@@ -565,9 +565,10 @@ Treated as part of "finished", not a later pass:
 Automated checks catch a fraction of real problems, so please also tab through a
 page and try it with a screen reader before shipping a change.
 
-Known gap inherited from the design system: `UiModal` does not yet trap focus, set
-`role="dialog"` / `aria-modal`, or close on Escape. This site avoids `UiModal`
-until that is fixed upstream.
+`UiModal` has been a full dialog since Numori UI 0.6.0: `role="dialog"` and
+`aria-modal`, a focus trap, Escape to close and focus returned to the opener. The
+site's own pages still use no modal, but the manual's previews now behave the way
+the documentation describes.
 
 ## Content database
 

@@ -26,6 +26,11 @@ deployed site, so changes land under **Unreleased** rather than versioned tags.
 
 ### Added
 
+- **UI manual: the Numori UI 0.6.0 components** — `UiSplitPane`,
+  `UiVirtualList`, `UiTree` and `UiSkeleton` — in a new "Layout & lists"
+  category, each with live, keyboard-operable examples. `UiAvatar`'s page gains
+  the `initials` prop and an example; `UiModal`'s gains `label`, `labelledby` and
+  `close-on-escape`, and its description now covers focus handling and Escape.
 - **UI manual: the eleven Numori UI 0.5.0 components** — `UiAppShell`,
   `UiSidebar`, `UiSidebarGroup`, `UiSidebarItem`, `UiPageHeader`, `UiTabs`,
   `UiStatCard`, `UiEmptyState`, `UiDescriptionList`, `UiPagination` and
@@ -36,6 +41,10 @@ deployed site, so changes land under **Unreleased** rather than versioned tags.
 
 ### Changed
 
+- **Upgraded to Numori UI 0.6.0** (dependency now `"numori-ui": "^0.6.0"`). No
+  breaking changes. `UiModal` now traps focus and closes on Escape, so the
+  README's "known gap" note is replaced. `UiTree`'s disclosure chevron was
+  already in the client icon bundle; the other new components draw no icons.
 - **Upgraded to Numori UI 0.5.0** (dependency now `"numori-ui": "^0.5.0"`). A
   drop-in upgrade with no breaking changes. The icons the new components draw
   internally (the shell's menu button, table sort arrows, pagination chevrons,

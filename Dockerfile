@@ -4,7 +4,7 @@
 # numori-website — fully prerendered static site, served by nginx.
 #
 # numori-ui is consumed from the npm registry (package.json declares
-# "numori-ui": "^0.5.0"), so the build is a plain `npm ci` + `nuxt generate`
+# "numori-ui": "^0.6.0"), so the build is a plain `npm ci` + `nuxt generate`
 # with no sibling repository to vendor. A hand-written Dockerfile is kept rather
 # than a zero-config buildpack for two reasons that survive that change:
 # @nuxt/content is configured to use Node's built-in node:sqlite (Node >= 22.5)
