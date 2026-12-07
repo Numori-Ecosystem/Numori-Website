@@ -8,6 +8,26 @@ deployed site, so changes land under **Unreleased** rather than versioned tags.
 
 ### Changed
 
+- **Numori Mail says what it does now.** It speaks IMAP, POP3, JMAP and
+  Exchange (EWS), not only IMAP and SMTP; Outlook.com, Microsoft 365 and
+  Gmail sign in on their own page; Exchange ActiveSync is planned, once
+  Microsoft's licence is in place. Two perks are new (one inbox or each on
+  its own; notifications without a push server), and the encryption perk
+  says how keys are kept: OpenPGP keys made on the device, S/MIME
+  certificates imported to it, neither synced. Mail stays "In
+  development", because no installable builds are published yet, but its
+  notice now says it is built and tested and can be built from the source,
+  rather than calling the page our intent. Products can override the
+  notice's title and text (`products.<slug>.placeholderTitle` /
+  `placeholderBody`).
+- **Pricing admits its one paid feature.** Google sign-in in Numori Mail
+  needs a paid plan, because Google charges for the yearly security
+  assessment (CASA) it requires. The pricing subtitle, the three levels,
+  the "included" list, the no-tiers note, the home page's pricing principle
+  and the "every app" answer now say so, and a new question explains why
+  (Gmail still works on every plan with an app password; Microsoft sign-in
+  is free; we aim to make Google sign-in free too).
+
 - **The products come first.** The home page now opens with a button straight
   into Numori Notes, then shows the apps you can use today (Notes and Clips)
   as large blocks with a screenshot and a direct way in, then lists everything

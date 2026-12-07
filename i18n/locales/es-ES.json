@@ -150,7 +150,7 @@
       },
       "priced": {
         "title": "Un precio de servicio básico",
-        "body": "Una suscripción cubre todo el ecosistema. El precio depende de cuánto almacenamiento necesitas y de cuántas personas lo comparten: sin planes por producto, sin funciones reservadas para un precio más alto y sin «consulta con ventas»."
+        "body": "Una suscripción cubre todo el ecosistema. El precio depende de cuánto almacenamiento necesitas y de cuántas personas lo comparten: sin planes por producto, sin funciones reservadas para un precio más alto (la única excepción, por ahora, es el inicio de sesión con Google en Numori Mail, porque Google cobra por la auditoría que exige) y sin «consulta con ventas»."
       },
       "craft": {
         "title": "Oficio antes que novedades",
@@ -263,11 +263,11 @@
     },
     "mail": {
       "tagline": "Un cliente de correo que es solo un cliente de correo",
-      "summary": "Un cliente rápido y privado para el buzón que ya tienes: cualquier cuenta IMAP o SMTP, sea de quien sea. Sin ningún asistente ofreciéndose a escribir tus respuestas y sin ningún motor leyendo tu correspondencia. Más adelante llegará un servicio de correo alojado por Numori, con un precio aparte del almacenamiento.",
+      "summary": "Un cliente rápido y privado para el buzón que ya tienes: IMAP, POP3, JMAP o Exchange, sea de quien sea, y las cuentas de Gmail y de Microsoft inician sesión en su propia página. Sin ningún asistente ofreciéndose a escribir tus respuestas y sin ningún motor leyendo tu correspondencia. Más adelante llegará un servicio de correo alojado por Numori, con un precio aparte del almacenamiento.",
       "perks": {
         "1": {
           "title": "Funciona con el buzón que ya tienes",
-          "body": "IMAP y SMTP estándar, así que habla con tu proveedor actual, con la cuenta del trabajo o con tu propio servidor. Nada que migrar y ninguna dirección que cambiar."
+          "body": "IMAP, POP3, JMAP y Exchange (EWS), con SMTP para enviar, así que habla con tu proveedor actual, con la cuenta del trabajo o con tu propio servidor. Outlook.com, Microsoft 365 y Gmail inician sesión en su propia página. Exchange ActiveSync necesita una licencia de Microsoft; tenemos previsto añadirlo."
         },
         "2": {
           "title": "Todas tus cuentas, ya puestas en el siguiente dispositivo",
@@ -279,10 +279,20 @@
         },
         "4": {
           "title": "Cifrado con claves que tienes tú",
-          "body": "OpenPGP y S/MIME, con claves generadas y guardadas en tu dispositivo, no depositadas en un proveedor al que se le pueda exigir que las entregue."
+          "body": "OpenPGP y S/MIME, compatibles con GnuPG, Thunderbird, Outlook y Apple Mail. Las claves OpenPGP se crean en tu dispositivo y los certificados S/MIME se importan a él, y ambos se quedan ahí protegidos por tu contraseña: nunca se sincronizan ni se depositan en un proveedor al que se le pueda exigir que los entregue."
+        },
+        "5": {
+          "title": "Todas tus bandejas, juntas o por separado",
+          "body": "Lee cada cuenta por su lado o todas en una sola bandeja de entrada, con cada mensaje marcado con el color de su cuenta. La búsqueda, las marcas y el archivado funcionan en todas a la vez."
+        },
+        "6": {
+          "title": "Notificaciones sin servidor de avisos",
+          "body": "El correo nuevo lo detecta la propia app, y en el móvil una comprobación en segundo plano mientras está cerrada, así que ningún servidor de Numori sabe cuándo te llega correo ni de quién. Las notificaciones pueden ocultar el remitente y el asunto en la pantalla de bloqueo."
         }
       },
-      "account": "Inicia sesión una vez y todos los buzones que hayas configurado ya estarán listos en tu siguiente dispositivo. Sin añadir seis cuentas a mano en un móvil nuevo y sin exportar ajustes entre equipos."
+      "account": "Inicia sesión una vez y todos los buzones que hayas configurado ya estarán listos en tu siguiente dispositivo. Sin añadir seis cuentas a mano en un móvil nuevo y sin exportar ajustes entre equipos.",
+      "placeholderTitle": "Hecho, aún sin publicar",
+      "placeholderBody": "Numori Mail está hecho y probado en escritorio, Android e iOS, pero todavía no hay versiones para instalar: por ahora puedes compilarlo desde el código fuente. Las descargas llegarán con la primera versión, y entonces esta página tendrá capturas."
     },
     "drive": {
       "tagline": "Almacenamiento que no puede leer lo que almacena",
@@ -628,7 +638,7 @@
       "description": "Pagas por el almacenamiento y por cuántas personas lo comparten, nunca por funciones. Toda cuenta de Numori incluye todas las aplicaciones, el mismo soporte y ninguna plataforma reservada para un precio más alto. La mayoría de las aplicaciones no necesitan suscripción."
     },
     "title": "Paga por espacio y cuentas. Nunca por funciones.",
-    "subtitle": "Mueve el control. Dos cosas cambian el precio: cuánto almacenamiento necesitas y cuántas personas lo comparten. Todas las aplicaciones, todas las funciones y el mismo soporte están en todos los planes, pagues dos euros o veinte.",
+    "subtitle": "Mueve el control. Dos cosas cambian el precio: cuánto almacenamiento necesitas y cuántas personas lo comparten. Todas las aplicaciones, todas las funciones y el mismo soporte están en todos los planes, pagues dos euros o veinte. Hay una excepción por ahora, el inicio de sesión con Google en Numori Mail, que se explica abajo.",
     "draftNotice": {
       "title": "Estas cifras no son definitivas",
       "body": "La mayor parte del ecosistema está aún en construcción, así que toma esta página como una declaración de intenciones. Publicaremos los precios definitivos antes de pedirle dinero a nadie, y no se los subiremos a quien se haya suscrito antes."
@@ -673,7 +683,7 @@
       },
       "3": {
         "label": "Pagando",
-        "body": "Añade almacenamiento, soporte directo por correo y cuentas adicionales para que otras personas compartan tu espacio. No añade aplicaciones ni funciones: todas están ya en el plan gratuito."
+        "body": "Añade almacenamiento, soporte directo por correo y plazas extra para que otras personas compartan tu cuota. No añade ninguna app, y de momento solo una función: el inicio de sesión con Google en Numori Mail, que se explica en las preguntas de abajo. Todo lo demás ya está en el nivel gratuito."
       },
       "title": "Tres niveles, y solo el último cuesta algo",
       "subtitle": "Casi todas las aplicaciones funcionan antes de que te registres en nada. Una cuenta añade las partes que necesitan un servidor que las recuerde. Pagar añade sitio y nuestro tiempo."
@@ -690,11 +700,11 @@
       "9": "Todas las funciones que publiquemos de ahora en adelante",
       "10": "Cuentas adicionales, tantas como permita tu almacenamiento",
       "title": "Incluido a cualquier precio, también en el más barato",
-      "subtitle": "Esta lista no cambia al mover el control. No existe una versión de Numori con más funciones dentro, ni un nivel de soporte por encima del que ya tienes."
+      "subtitle": "Esta lista no cambia al mover el control. No existe una versión de Numori con más funciones dentro, ni un nivel de soporte por encima del que ya tienes. La única excepción, de momento, es el inicio de sesión con Google en Numori Mail, que se explica abajo."
     },
     "noFeatureTiers": {
       "title": "No hay un plan superior al que vendernos",
-      "body": "Casi todas las suites reparten funciones entre distintos precios para tener siempre algo más que venderte: más dominios aquí, más historial allá, soporte «prioritario» si pagas lo suficiente. Nosotros no tenemos ese algo más. El almacenamiento es lo único que de verdad nos cuesta más cuanto más lo usas, así que es lo único que cobramos; y cuando las funciones no están en venta, la hoja de ruta deja de decidirse por lo que se puede retener."
+      "body": "Casi todas las suites reparten funciones entre distintos precios para tener siempre algo más que venderte: más dominios aquí, más historial allá, soporte «prioritario» si pagas lo suficiente. Nosotros no tenemos ese algo más. El almacenamiento es lo único que de verdad nos cuesta más cuanto más lo usas, así que es lo único que cobramos; y cuando las funciones no están en venta, la hoja de ruta deja de decidirse por lo que se puede retener. La única excepción es el inicio de sesión con Google en Numori Mail, porque Google cobra por la auditoría que exige; las preguntas de abajo lo explican."
     },
     "support": {
       "title": "Pagar compra almacenamiento y nuestro tiempo",
@@ -774,7 +784,7 @@
       },
       "5": {
         "q": "¿El plan gratuito tiene de verdad todas las aplicaciones?",
-        "a": "Sí, todas. Nueve funcionan sin ninguna cuenta; cinco necesitan una cuenta y basta con la gratuita. Lo que limita el plan gratuito es el sitio (2 GB), y te da documentación y foro en lugar de nuestro buzón, además de una sola cuenta. No se retiene ninguna aplicación ni ninguna función."
+        "a": "Sí, todas. Nueve funcionan sin ninguna cuenta; cinco necesitan una cuenta y basta con la gratuita. Lo que limita el plan gratuito es el sitio (2 GB), y te da documentación y foro en lugar de nuestro buzón, además de una sola cuenta. No se retiene ninguna aplicación, y solo una función: el inicio de sesión con Google en Numori Mail, que se explica abajo."
       },
       "6": {
         "q": "¿Está incluido el alojamiento de correo?",
@@ -799,6 +809,10 @@
       "11": {
         "q": "¿Cuántas personas pueden compartir una suscripción?",
         "a": "Escala con el almacenamiento, a razón de unos 25 GB por persona: cuatro personas con 100 GB, veinte con 500 GB, cuarenta con 1 TB y hasta un tope de cincuenta. El tope no es un límite técnico (4 TB darían para 163), pero a partir de unas cincuenta personas ya eres una organización que quiere un contrato de encargado del tratamiento, inicio de sesión único y un tiempo de respuesta de soporte comprometido, y eso es otro producto, no un número más grande en un control deslizante."
+      },
+      "12": {
+        "q": "¿Por qué el inicio de sesión con Google en Numori Mail es solo para cuentas de pago?",
+        "a": "Porque es la única función que viene con una factura. Google exige que toda app que lea Gmail mediante su propia página de inicio de sesión supere una evaluación de seguridad (CASA) hecha por un laboratorio independiente, repetida cada año, y cuesta lo mismo la use una persona o mil. Las cuentas de pago la cubren. Gmail sigue funcionando en todos los planes con una contraseña de aplicación, y el inicio de sesión de Microsoft para Outlook.com y Microsoft 365 es gratuito. Queremos que el de Google también lo sea."
       },
       "title": "Las preguntas incómodas"
     }

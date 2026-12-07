@@ -50,8 +50,9 @@
           <div class="mt-8">
             <PlaceholderNotice
               v-if="!isUsable"
-              :title="$t('products.page.placeholderTitle')"
+              :title="product.placeholderTitle ?? $t('products.page.placeholderTitle')"
               :body="
+                product.placeholderBody ??
                 $t(
                   product.status === 'planned'
                     ? 'products.page.plannedBody'

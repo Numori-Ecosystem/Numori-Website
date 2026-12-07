@@ -34,7 +34,15 @@ export const useProducts = () => {
     statusLabel: t(`status.${product.status}`),
     // What the status means for this product. The generic hints are written for
     // apps ("exports work"), which reads oddly on a library or a sync service, so
-    // a product may override its hint with `products.<slug>.statusHint`.
+    // a product may override its hint with `products.<slug>.statusHint`, and a
+    // product in development its placeholder notice with
+    // `products.<slug>.placeholderBody` (built, but not installable yet).
+    placeholderTitle: te(`products.${product.slug}.placeholderTitle`)
+      ? t(`products.${product.slug}.placeholderTitle`)
+      : null,
+    placeholderBody: te(`products.${product.slug}.placeholderBody`)
+      ? t(`products.${product.slug}.placeholderBody`)
+      : null,
     statusHint: te(`products.${product.slug}.statusHint`)
       ? t(`products.${product.slug}.statusHint`)
       : t(`status.${product.status}Hint`),

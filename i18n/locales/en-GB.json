@@ -150,7 +150,7 @@
       },
       "priced": {
         "title": "Priced like a utility",
-        "body": "One subscription covers the entire ecosystem. The price follows how much storage you need and how many people share it — no per-product tiers, no feature withheld for a higher price, and no \"contact sales\"."
+        "body": "One subscription covers the entire ecosystem. The price follows how much storage you need and how many people share it — no per-product tiers, no feature withheld for a higher price (the one exception for now is Google sign-in in Numori Mail, because Google charges for the audit it requires), and no \"contact sales\"."
       },
       "craft": {
         "title": "Craft over churn",
@@ -263,11 +263,11 @@
     },
     "mail": {
       "tagline": "An email client that is only an email client",
-      "summary": "A fast, private client for the mailbox you already have — any IMAP or SMTP account, whoever runs it. No assistant offering to write your replies and no engine reading your post. A Numori-hosted mail service will follow later, priced separately from storage.",
+      "summary": "A fast, private client for the mailbox you already have — IMAP, POP3, JMAP or Exchange, whoever runs it, with Gmail and Microsoft accounts signing in on their own page. No assistant offering to write your replies and no engine reading your post. A Numori-hosted mail service will follow later, priced separately from storage.",
       "perks": {
         "1": {
           "title": "Works with the mailbox you already have",
-          "body": "Standard IMAP and SMTP, so it talks to your current provider, your work account or your own server. Nothing to migrate and no address to change."
+          "body": "IMAP, POP3, JMAP and Exchange (EWS), with SMTP for sending, so it talks to your current provider, your work account or your own server. Outlook.com, Microsoft 365 and Gmail sign in on their own page. Exchange ActiveSync needs a licence from Microsoft; we plan to add it."
         },
         "2": {
           "title": "Every account, already there on the next device",
@@ -279,10 +279,20 @@
         },
         "4": {
           "title": "Encryption whose keys you hold",
-          "body": "OpenPGP and S/MIME, with keys generated and kept on your device — not escrowed with a provider who could be compelled to hand them over."
+          "body": "OpenPGP and S/MIME, compatible with GnuPG, Thunderbird, Outlook and Apple Mail. OpenPGP keys are made on your device and S/MIME certificates imported to it, and both stay there behind your passphrase — never synced, and not escrowed with a provider who could be compelled to hand them over."
+        },
+        "5": {
+          "title": "Every inbox, together or apart",
+          "body": "Read each account on its own, or all of them in one inbox, with every message marked in its account’s colour. Search, flags and archiving work across them all."
+        },
+        "6": {
+          "title": "Notifications without a push server",
+          "body": "New mail is noticed by the app itself, and on phones by a background check while it is closed, so no Numori server learns when you get mail or from whom. Notifications can leave out the sender and subject for the lock screen."
         }
       },
-      "account": "Sign in once and every mailbox you have configured is already set up on your next device. No adding six accounts by hand on a new phone, and no exporting settings between machines."
+      "account": "Sign in once and every mailbox you have configured is already set up on your next device. No adding six accounts by hand on a new phone, and no exporting settings between machines.",
+      "placeholderTitle": "Built, not released yet",
+      "placeholderBody": "Numori Mail is built and tested on the desktop, Android and iOS, but there are no installable builds yet: for now you can build it from the source. Downloads come with the first release, and this page will gain screenshots then."
     },
     "drive": {
       "tagline": "Storage that cannot read what it stores",
@@ -628,7 +638,7 @@
       "description": "Pay for storage and for how many people share it — never for features. Every Numori account gets every app, the same support, and no platform locked behind a higher price. Most of the apps need no subscription at all."
     },
     "title": "Pay for space and seats. Never for features.",
-    "subtitle": "Move the slider. Two things change the price: how much storage you need, and how many of you share it. Every app, every feature and the same support are in every plan, whether you pay two pounds or twenty.",
+    "subtitle": "Move the slider. Two things change the price: how much storage you need, and how many of you share it. Every app, every feature and the same support are in every plan, whether you pay two pounds or twenty. One exception for now, Google sign-in in Numori Mail, is explained below.",
     "draftNotice": {
       "title": "These numbers are not final",
       "body": "Most of the ecosystem is still being built, so treat this page as our intent. We will publish final pricing before anyone is asked to pay, and we will not raise it on people who signed up earlier."
@@ -673,7 +683,7 @@
       },
       "3": {
         "label": "Paying",
-        "body": "Adds storage, direct email support, and extra seats so other people can share your quota. It adds no apps and no features — every one of those is already in the free tier."
+        "body": "Adds storage, direct email support, and extra seats so other people can share your quota. It adds no apps, and one feature for now: Google sign-in in Numori Mail, explained in the questions below. Everything else is already in the free tier."
       },
       "title": "Three levels, and only the last one costs anything",
       "subtitle": "Most apps work before you have registered for anything. An account adds the parts that need a server to remember them. Paying adds room and our time."
@@ -690,11 +700,11 @@
       "9": "Every feature we ship from now on",
       "10": "Extra seats, as many as your storage allows",
       "title": "Included at every price, including the cheapest",
-      "subtitle": "This list does not change as you move the slider. There is no version of Numori with more features in it, and no support tier above the one you are already on."
+      "subtitle": "This list does not change as you move the slider. There is no version of Numori with more features in it, and no support tier above the one you are already on. The one exception for now is Google sign-in in Numori Mail, explained below."
     },
     "noFeatureTiers": {
       "title": "There is no higher tier to be upsold to",
-      "body": "Most suites spread features across price points so there is always a next thing to sell you: more domains here, longer version history there, “priority” support if you pay enough. We do not have a next thing. Storage is the only cost that genuinely grows when you use more of it, so storage is the only thing we charge for — and once features are not for sale, the roadmap stops being shaped by what can be withheld."
+      "body": "Most suites spread features across price points so there is always a next thing to sell you: more domains here, longer version history there, “priority” support if you pay enough. We do not have a next thing. Storage is the only cost that genuinely grows when you use more of it, so storage is the only thing we charge for — and once features are not for sale, the roadmap stops being shaped by what can be withheld. The one exception is Google sign-in in Numori Mail, because Google charges for the audit it requires; the questions below explain it."
     },
     "support": {
       "title": "Paying buys storage and our time",
@@ -774,7 +784,7 @@
       },
       "5": {
         "q": "So the free tier really has every app?",
-        "a": "Yes, every one. Nine work with no account at all; five need an account and a free account is enough. What the free tier limits is room — 2 GB — and it gives you documentation and the forum rather than our inbox, and a single seat. No app and no feature is held back."
+        "a": "Yes, every one. Nine work with no account at all; five need an account and a free account is enough. What the free tier limits is room — 2 GB — and it gives you documentation and the forum rather than our inbox, and a single seat. No app is held back, and only one feature: Google sign-in in Numori Mail, explained below."
       },
       "6": {
         "q": "Is email hosting included?",
@@ -799,6 +809,10 @@
       "11": {
         "q": "How many people can share one subscription?",
         "a": "It scales with storage, at roughly 25 GB each: four people on 100 GB, twenty on 500 GB, forty on 1 TB, up to a ceiling of fifty. The ceiling is not a technical limit — 4 TB would stretch to 163 — but past about fifty people you are an organisation that wants a data processing agreement, single sign-on and a support response time, and those are a different product rather than a bigger number on a slider."
+      },
+      "12": {
+        "q": "Why is Google sign-in in Numori Mail only for paying accounts?",
+        "a": "Because it is the one feature with a bill attached. Google requires every app that reads Gmail through Google’s own sign-in page to pass a security assessment (CASA) by an independent lab, repeated every year, and that costs the same whether one person uses it or a thousand. Paying accounts cover it. Gmail still works on every plan with an app password, and Microsoft sign-in for Outlook.com and Microsoft 365 is free. We aim to make Google sign-in free as well."
       },
       "title": "The awkward questions"
     }

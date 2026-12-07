@@ -133,8 +133,11 @@ export const products = [
     accent: 'sky',
     category: 'apps',
     status: 'development',
+    // Built and tested, but no installable builds are published yet, so it
+    // stays `development` (with its own placeholder notice) until they are.
+    //
     // A mail *client*, not a mail service: it talks to whatever mailbox you
-    // already have over IMAP/SMTP, so it needs nothing from us. A Numori-hosted
+    // already have (IMAP, POP3, JMAP, Exchange), so it needs nothing from us. A Numori-hosted
     // mailbox is a separate product with its own pricing, and when it exists it
     // will be its own catalogue entry rather than a paid tier of this one.
     access: 'local',
@@ -143,7 +146,7 @@ export const products = [
     // would need our server to proxy it, which would make it a hosted service.
     platforms: ['android', 'ios', 'macos', 'windows', 'linux'],
     url: null,
-    perks: 4,
+    perks: 6,
   },
   {
     slug: 'drive',

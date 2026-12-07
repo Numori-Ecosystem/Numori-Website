@@ -466,7 +466,7 @@ const noAccountCount = computed(() => noAccountProducts.value.length)
 const accountCount = computed(() => accountProducts.value.length)
 const appCount = computed(() => catalogue.filter((product) => product.category === 'apps').length)
 
-const FAQ_COUNT = 11
+const FAQ_COUNT = 12
 
 const faq = computed(() =>
   Array.from({ length: FAQ_COUNT }, (_, index) => ({
