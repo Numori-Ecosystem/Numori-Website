@@ -196,7 +196,7 @@
     },
     "select": {
       "summary": "Selector personalizado con búsqueda, grupos, iconos y carga.",
-      "description": "Un selector desplegable con un cuadro de búsqueda opcional, opciones agrupadas o en lista plana, iconos por opción y un estado de carga. Las opciones pueden ser primitivos u objetos `{ value, label, icon?, group? }`. El panel se teletransporta para que no lo recorte el overflow.",
+      "description": "Un selector desplegable con un cuadro de búsqueda opcional, opciones agrupadas o en lista plana, iconos por opción y un estado de carga. Las opciones pueden ser primitivos u objetos `{ value, label, icon?, group? }`. El panel se teletransporta para que no lo recorte el overflow. Sigue el patrón WAI-ARIA de combobox de solo selección: Abajo, Arriba, Intro o Espacio lo abren; Abajo, Arriba, Inicio y Fin se mueven; Intro o Espacio eligen; Escape lo cierra; al escribir salta a la opción que coincide.",
       "props": {
         "modelValue": "El valor seleccionado (v-model).",
         "options": "Primitivos u objetos `{ value, label, icon?, subtitle?, group? }`. Una clave `group` cambia el panel a secciones agrupadas.",
@@ -289,11 +289,11 @@
     },
     "toggle": {
       "summary": "Un interruptor de encendido/apagado.",
-      "description": "Un interruptor para ajustes booleanos, en dos tamaños y tres colores, con un modo de solo lectura.",
+      "description": "Un interruptor para ajustes booleanos, en dos tamaños y tres colores, con un modo de solo lectura para mostrar un estado que controla lo que lo rodea.",
       "props": {
         "modelValue": "Estado de encendido/apagado (v-model).",
         "disabled": "Desactiva el interruptor.",
-        "readonly": "Impide los cambios, pero mantiene el estilo normal.",
+        "readonly": "Muestra el estado sin ser un control: oculto para las tecnologías de apoyo y fuera del orden de tabulación, para usarlo dentro de una fila de interruptor cuya fila es el interruptor.",
         "size": "Tamaño del interruptor.",
         "color": "Color activo."
       },
@@ -783,7 +783,7 @@
     },
     "list-menu-item": {
       "summary": "Una fila dentro de un menú de lista.",
-      "description": "Una fila de lista con icono, etiqueta, una indicación opcional y una zona final. Puede comportarse como un enlace (con chevron), una fila de interruptor o una fila de selección, y admite un estilo destructivo.",
+      "description": "Una fila de lista con icono, etiqueta, una indicación opcional y una zona final. Puede comportarse como un enlace (con chevron), una fila de interruptor o una fila de selección, y admite un estilo destructivo. Una fila de interruptor es en sí el interruptor (`role=\"switch\"`), así que pon un UiToggle `readonly` en su sufijo; una fila de selección abre su select al hacer clic en cualquier parte, y el teclado va al select.",
       "props": {
         "icon": "Icono MDI inicial.",
         "iconClass": "Clase para el icono.",

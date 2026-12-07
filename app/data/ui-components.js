@@ -765,7 +765,7 @@ export const uiComponents = [
     icon: 'mdi:form-dropdown',
     summary: 'Custom select with search, grouping, icons and loading.',
     description:
-      'A dropdown select with an optional search box, grouped or flat options, per-option icons and a loading state. Options may be primitives or `{ value, label, icon?, group? }` objects. The panel is teleported so it escapes overflow clipping.',
+      'A dropdown select with an optional search box, grouped or flat options, per-option icons and a loading state. Options may be primitives or `{ value, label, icon?, group? }` objects. The panel is teleported so it escapes overflow clipping. It follows the WAI-ARIA select-only combobox pattern: Down, Up, Enter or Space open it; Down, Up, Home and End move; Enter or Space choose; Escape closes; typing jumps to the matching option.',
     props: [
       {
         name: 'modelValue',
@@ -856,6 +856,7 @@ export const uiComponents = [
   v-model="state.tool"
   searchable
   placeholder="Pick a tool"
+  aria-label="Tool"
   :options="[
     { value: 'pen', label: 'Pen', icon: 'mdi:pen', group: 'Drawing' },
     { value: 'eraser', label: 'Eraser', icon: 'mdi:eraser', group: 'Drawing' },
@@ -870,6 +871,7 @@ export const uiComponents = [
         code: `<UiSelect
   v-model="state.lang"
   placeholder="Language"
+  aria-label="Language"
   :options="['English', 'Español', 'Français']"
   class="max-w-xs"
 />`,
@@ -880,6 +882,7 @@ export const uiComponents = [
         code: `<UiSelect
   v-model="state.member"
   placeholder="Assign to"
+  aria-label="Assign to"
   :options="[
     { value: 'ada', label: 'Ada Lovelace', subtitle: 'Owner', icon: 'mdi:account' },
     { value: 'alan', label: 'Alan Turing', subtitle: 'Editor', icon: 'mdi:account' },
@@ -891,17 +894,17 @@ export const uiComponents = [
         title: 'Sizes',
         description: 'Three trigger sizes: xs, sm and md.',
         code: `<div class="flex flex-wrap items-start gap-3">
-  <UiSelect v-model="state.x" size="xs" :block="false" placeholder="Extra small" :options="['One', 'Two']" />
-  <UiSelect v-model="state.y" size="sm" :block="false" placeholder="Small" :options="['One', 'Two']" />
-  <UiSelect v-model="state.z" size="md" :block="false" placeholder="Medium" :options="['One', 'Two']" />
+  <UiSelect v-model="state.x" size="xs" :block="false" placeholder="Extra small" aria-label="Extra small" :options="['One', 'Two']" />
+  <UiSelect v-model="state.y" size="sm" :block="false" placeholder="Small" aria-label="Small" :options="['One', 'Two']" />
+  <UiSelect v-model="state.z" size="md" :block="false" placeholder="Medium" aria-label="Medium" :options="['One', 'Two']" />
 </div>`,
       },
       {
         title: 'Loading and disabled',
         description: 'A spinner with custom text while options load, and a disabled trigger.',
         code: `<div class="flex max-w-xs flex-col gap-3">
-  <UiSelect v-model="state.a" :options="[]" loading loading-text="Fetching…" />
-  <UiSelect v-model="state.b" :options="['Locked']" disabled placeholder="Disabled" />
+  <UiSelect v-model="state.a" :options="[]" loading loading-text="Fetching…" aria-label="Loading" />
+  <UiSelect v-model="state.b" :options="['Locked']" disabled placeholder="Disabled" aria-label="Disabled" />
 </div>`,
       },
     ],
@@ -1071,7 +1074,7 @@ export const uiComponents = [
     icon: 'mdi:toggle-switch-outline',
     summary: 'An on/off switch.',
     description:
-      'A switch for boolean settings, in two sizes and three colours, with a read-only mode.',
+      'A switch for boolean settings, in two sizes and three colours, with a read-only mode for showing a state that something around it controls.',
     props: [
       {
         name: 'modelValue',
@@ -1092,7 +1095,8 @@ export const uiComponents = [
         type: 'boolean',
         default: 'false',
         values: null,
-        description: 'Prevents changes but keeps normal styling.',
+        description:
+          'Shows the state without being a control: hidden from assistive technology and out of the tab order, for use inside a toggle row whose row is the switch.',
       },
       {
         name: 'size',
@@ -1121,8 +1125,8 @@ export const uiComponents = [
   <label class="flex items-center gap-2">
     <UiToggle v-model="state.on" /> Notifications
   </label>
-  <UiToggle v-model="state.a" color="green" />
-  <UiToggle v-model="state.b" color="red" />
+  <UiToggle v-model="state.a" color="green" aria-label="Green" />
+  <UiToggle v-model="state.b" color="red" aria-label="Red" />
 </div>`,
       },
       {
@@ -1132,7 +1136,7 @@ export const uiComponents = [
         code: `<div class="flex flex-wrap items-center gap-6">
   <label class="flex items-center gap-2 text-sm"><UiToggle v-model="state.sm" size="sm" /> Small</label>
   <label class="flex items-center gap-2 text-sm"><UiToggle v-model="state.md" size="md" /> Medium</label>
-  <label class="flex items-center gap-2 text-sm text-gray-400"><UiToggle v-model="state.d" disabled /> Disabled</label>
+  <label class="flex items-center gap-2 text-sm text-gray-500"><UiToggle v-model="state.d" disabled /> Disabled</label>
   <label class="flex items-center gap-2 text-sm"><UiToggle :model-value="true" readonly /> Read-only</label>
 </div>`,
       },
@@ -2596,7 +2600,7 @@ export const uiComponents = [
     icon: 'mdi:format-list-text',
     summary: 'A row inside a list menu.',
     description:
-      'A list row with an icon, a label, an optional hint and a trailing area. It can behave as a link (with a chevron), a toggle row, or a select row, and supports a destructive style.',
+      'A list row with an icon, a label, an optional hint and a trailing area. It can behave as a link (with a chevron), a toggle row, or a select row, and supports a destructive style. A toggle row is itself the switch (`role="switch"`), so put a `readonly` UiToggle in its suffix; a select row opens its select when clicked anywhere, and the keyboard goes to the select.',
     props: [
       {
         name: 'icon',
@@ -2700,7 +2704,7 @@ export const uiComponents = [
   </UiListMenuItem>
   <UiListMenuItem icon="mdi:palette-outline" clickable>
     Theme
-    <template #suffix><span class="text-xs text-gray-400">System</span></template>
+    <template #suffix><span class="text-xs text-gray-500 dark:text-gray-400">System</span></template>
   </UiListMenuItem>
 </UiListMenu>`,
       },
