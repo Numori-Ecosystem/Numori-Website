@@ -1229,7 +1229,7 @@ export const uiComponents = [
         title: 'Disabled',
         description: 'A disabled slider holds its value and ignores interaction.',
         code: `<div class="max-w-sm">
-  <div class="mb-1 flex items-center justify-between text-sm text-gray-400 dark:text-gray-500">
+  <div class="mb-1 flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
     <span>Locked</span>
     <span class="font-mono">40</span>
   </div>

@@ -36,7 +36,7 @@
       <div v-if="!translated" class="mb-10">
         <UiAlert color="blue" icon="mdi:translate" bordered size="md" role="note">
           <p class="font-semibold">{{ $t('blog.missingTranslation.title') }}</p>
-          <p class="mt-1 text-sm opacity-90">{{ $t('blog.missingTranslation.body') }}</p>
+          <p class="mt-1 text-sm">{{ $t('blog.missingTranslation.body') }}</p>
         </UiAlert>
       </div>
 

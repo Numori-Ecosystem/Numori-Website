@@ -39,7 +39,7 @@
 
         <!-- Visible stops, so the scale is legible without dragging the handle. -->
         <ul
-          class="mt-2 flex justify-between text-xs text-gray-500 dark:text-gray-500"
+          class="mt-2 flex justify-between text-xs text-gray-500 dark:text-gray-400"
           aria-hidden="true"
         >
           <li v-for="stop in stops" :key="stop.label" class="tabular-nums">

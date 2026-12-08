@@ -24,8 +24,9 @@ export const ACCENTS = {
     glow: 'from-success-400/20',
   },
   amber: {
-    tile: 'bg-warning-100 text-warning-700 dark:bg-warning-400/15 dark:text-warning-300',
-    text: 'text-warning-700 dark:text-warning-300',
+    tile: 'bg-warning-100 text-warning-800 dark:bg-warning-400/15 dark:text-warning-300',
+    // 800, not 700: warning-700 is 3.6:1 on white, below WCAG AA for text.
+    text: 'text-warning-800 dark:text-warning-300',
     ring: 'group-hover:border-warning-300 dark:group-hover:border-warning-400/40',
     glow: 'from-warning-400/20',
   },

@@ -94,7 +94,7 @@
                     <code class="text-xs text-gray-600 dark:text-gray-400">{{ prop.type }}</code>
                   </td>
                   <td class="px-4 py-3">
-                    <code class="text-xs text-gray-500 dark:text-gray-500">{{
+                    <code class="text-xs text-gray-500 dark:text-gray-400">{{
                       prop.default
                     }}</code>
                   </td>

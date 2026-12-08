@@ -397,6 +397,11 @@
     --tw-prose-counters: var(--color-gray-500);
   }
 
+  :where(.dark) .prose-numori {
+    --tw-prose-links: var(--color-primary-300);
+    --tw-prose-quote-borders: var(--color-primary-500);
+    --tw-prose-bullets: var(--color-primary-500);
+  }
   .prose-numori :where(a):not(:where(.not-prose *)) {
     @apply underline decoration-primary-400/50 decoration-2 underline-offset-2;
     @apply transition-colors hover:decoration-primary-500;

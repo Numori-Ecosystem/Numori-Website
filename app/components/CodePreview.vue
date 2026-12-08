@@ -15,7 +15,7 @@
       class="flex min-h-28 flex-wrap items-center gap-4 rounded-t-2xl bg-gray-50 p-6 dark:bg-gray-950/40"
       :class="center ? 'justify-center' : ''"
     >
-      <p v-if="failed" class="text-sm text-gray-400 dark:text-gray-500">
+      <p v-if="failed" class="text-sm text-gray-500 dark:text-gray-400">
         {{ $t('ui.previewUnavailable') }}
       </p>
       <component :is="demo" v-else />

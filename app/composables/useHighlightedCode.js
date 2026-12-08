@@ -26,7 +26,7 @@ export const useHighlightedCode = (code, lang) =>
       const { codeToHtml } = await import('shiki')
       return codeToHtml(code, {
         lang,
-        themes: { light: 'github-light', dark: 'github-dark' },
+        themes: { light: 'github-light', dark: 'github-dark-default' },
         defaultColor: false,
       })
     }

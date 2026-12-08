@@ -1,7 +1,7 @@
 <template>
   <UiAlert color="amber" icon="mdi:progress-wrench" bordered size="md" role="note">
     <p class="font-semibold">{{ title }}</p>
-    <p class="mt-1 text-sm opacity-90">{{ body }}</p>
+    <p class="mt-1 text-sm">{{ body }}</p>
   </UiAlert>
 </template>
 

@@ -6,6 +6,23 @@ deployed site, so changes land under **Unreleased** rather than versioned tags.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Accessibility: every page passes axe-core (WCAG 2.2 AA)** in light and
+  dark, 34 pages each.
+  - The logo links home are named by what they show ("Numori", plus a
+    hidden "— Home"), so voice control users can say what they see.
+  - Amber text (Clips' accent, the "in development" labels) uses
+    warning-800: warning-700 was 3.6:1 on white.
+  - The placeholder and translation notices no longer fade their text
+    below 4.5:1.
+  - Dark mode: footer text, the storage planner's scale and the manual's
+    prop defaults use gray-400; blog links are primary-300 (they stayed
+    primary-600, 2.8:1, because the dark prose colours lost to the light
+    ones); code uses `github-dark-default`, whose comments are readable.
+  - The blog's tag filter: the selected tag is primary-600 (white on 500
+    was 3.8:1), and counts no longer fade.
+
 ### Changed
 
 - **Numori UI 0.7.2.** Its selects work from the keyboard and announce

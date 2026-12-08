@@ -15,11 +15,11 @@
       <NuxtLink
         :to="localePath('/')"
         class="group rounded-lg"
-        :aria-label="`${$t('site.name')} — ${$t('nav.home')}`"
       >
         <BrandWordmark
           class="transition-transform duration-300 group-hover:scale-[1.03] group-active:scale-100"
         />
+        <span class="sr-only"> — {{ $t('nav.home') }}</span>
       </NuxtLink>
 
       <!-- Desktop navigation -->

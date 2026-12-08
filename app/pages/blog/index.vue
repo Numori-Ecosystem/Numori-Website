@@ -19,13 +19,13 @@
               class="rounded-full border px-3 py-1.5 text-sm font-medium transition-all duration-200 active:scale-95"
               :class="
                 activeTag === option.tag
-                  ? 'border-primary-500 bg-primary-500 text-white shadow-sm'
+                  ? 'border-primary-600 bg-primary-600 text-white shadow-sm'
                   : 'border-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:border-gray-500 dark:hover:bg-gray-800'
               "
               @click="activeTag = option.tag"
             >
               {{ option.label }}
-              <span class="opacity-70">({{ option.count }})</span>
+              <span class="font-normal">({{ option.count }})</span>
             </button>
           </div>
         </div>

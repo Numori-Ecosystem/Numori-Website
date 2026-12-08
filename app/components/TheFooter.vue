@@ -6,16 +6,16 @@
           <NuxtLink
             :to="localePath('/')"
             class="inline-block rounded-lg"
-            :aria-label="`${$t('site.name')} — ${$t('nav.home')}`"
           >
             <BrandWordmark />
+        <span class="sr-only"> — {{ $t('nav.home') }}</span>
           </NuxtLink>
 
           <p class="mt-4 max-w-sm text-sm text-gray-600 dark:text-gray-400">
             {{ $t('footer.tagline') }}
           </p>
 
-          <p class="mt-4 max-w-sm text-xs text-gray-500 dark:text-gray-500">
+          <p class="mt-4 max-w-sm text-xs text-gray-500 dark:text-gray-400">
             {{ $t('footer.noTracking') }}
           </p>
         </div>
@@ -62,7 +62,7 @@
       <div
         class="mt-12 flex flex-col gap-3 border-t border-gray-200 pt-6 sm:flex-row sm:items-center sm:justify-between dark:border-gray-800"
       >
-        <p class="text-xs text-gray-500 dark:text-gray-500">
+        <p class="text-xs text-gray-500 dark:text-gray-400">
           {{ $t('footer.rights', { year }) }}
         </p>
 
@@ -70,7 +70,7 @@
           :href="`${runtime.githubOrg}/Numori-Website`"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded text-xs text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-500 dark:hover:text-gray-200"
+          class="inline-flex items-center gap-1.5 rounded text-xs text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
         >
           <Icon name="mdi:github" class="size-4" aria-hidden="true" />
           {{ $t('footer.builtWith') }}
