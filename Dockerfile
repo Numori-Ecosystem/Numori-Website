@@ -24,12 +24,14 @@
 # dependencies; glibc is the better-supported target and avoids `npm ci` missing
 # a *-linux-x64-musl package. This stage is discarded, so its size is free.
 #
-# Node 22 is not arbitrary: @nuxt/content is configured with
-# `experimental.sqliteConnector: 'native'` so that installing never needs to
-# compile better-sqlite3, and the built-in node:sqlite module it uses instead
-# requires Node >= 22.5 (matching `engines` in package.json).
+# Node 26 is the current LTS and matches mise.toml, so the image builds with
+# the same major as local development. The floor that matters is lower:
+# @nuxt/content is configured with `experimental.sqliteConnector: 'native'` so
+# that installing never needs to compile better-sqlite3, and the built-in
+# node:sqlite module it uses instead requires Node >= 22.5 (matching `engines`
+# in package.json). Node 26 satisfies that.
 # ---------------------------------------------------------------------------
-FROM node:22-slim AS build
+FROM node:26-slim AS build
 
 # HUSKY=0 because `prepare` runs `husky`, and .dockerignore keeps .git out of
 # the build context — there is no repository here to install hooks into.

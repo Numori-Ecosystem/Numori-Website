@@ -203,6 +203,9 @@ export default defineNuxtConfig({
   },
 
   sitemap: {
+    // Keep the human-readable stylesheet (served by its own location block in
+    // nginx.conf). @nuxtjs/sitemap v9 turned it off by default.
+    xsl: true,
     autoLastmod: true,
     exclude: ['/**/legal/**'],
   },
