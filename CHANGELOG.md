@@ -25,12 +25,13 @@ deployed site, so changes land under **Unreleased** rather than versioned tags.
 
 ### Changed
 
-- **Numori UI 0.7.2.** Its selects work from the keyboard and announce
+- **Numori UI 0.7.3.** Its selects work from the keyboard and announce
   themselves as comboboxes, toggle rows are one switch, and secondary text
-  meets 4.5:1. The manual describes the select's keys, what `readonly` on
-  a toggle now means, and how toggle and select rows behave, in both
-  languages, and its select and toggle examples are labelled, as the
-  components need to be.
+  meets 4.5:1, now also in select placeholders, empty description list
+  values, the pagination ellipsis and sidebar group labels. The manual
+  describes the select's keys, what `readonly` on a toggle now means, and
+  how toggle and select rows behave, in both languages, and its select and
+  toggle examples are labelled, as the components need to be.
 
 - **Numori Mail says what it does now.** It speaks IMAP, POP3, JMAP and
   Exchange (EWS), not only IMAP and SMTP; Outlook.com, Microsoft 365 and
